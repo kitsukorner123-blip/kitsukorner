@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KitsuKorner – Upcoming POP UP PARADE Figures</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fbf6ee;--card:#fff;--ink:#2a1a1a;--muted:#7a6a6a;--line:#eadfd0;--red:#c8202f;--gold:#d99a1f;--ph1:#f3d9c2;--ph2:#f0b9a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17100f;--card:#241a19;--ink:#f6ece4;--muted:#b3a299;--line:#3a2b29;--red:#ef4a58;--gold:#f0b541;--ph1:#3b2523;--ph2:#5a2a2c}}
+:root[data-theme="dark"]{--bg:#17100f;--card:#241a19;--ink:#f6ece4;--muted:#b3a299;--line:#3a2b29;--red:#ef4a58;--gold:#f0b541;--ph1:#3b2523;--ph2:#5a2a2c}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+header{padding:36px 20px 20px;text-align:center}
+h1{margin:0;font-size:clamp(28px,6vw,44px);letter-spacing:.04em;background:linear-gradient(90deg,var(--red),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:8px auto 0;max-width:560px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;max-width:1000px;margin:0 auto;padding:0 20px 16px}
+.bar input,.bar select{flex:1 1 160px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;max-width:1000px;margin:0 auto;padding:0 20px 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:4/5;background:linear-gradient(160deg,var(--ph1),var(--ph2));display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:700;color:var(--red);opacity:.9}
+.ph img{width:100%;height:100%;object-fit:cover}
+.body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.series{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);font-weight:600}
+.name{font-weight:650;font-size:16px}
+.meta{font-size:13px;color:var(--muted)}
+.price{font-size:13px;font-weight:600}
+.actions{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.btn{flex:1;text-align:center;padding:9px 6px;border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--red);color:var(--red);background:transparent;cursor:pointer}
+.btn.primary{background:var(--red);color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 30px;max-width:640px;margin:0 auto}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+<h1>KITSU KORNER</h1>
+<p>Upcoming Good Smile POP UP PARADE figures. See something you like? Send us a message on Instagram or TikTok and we’ll take your pre-order.</p>
+</header>
+<div class="bar">
+<input id="q" type="search" placeholder="Search figure or series">
+<select id="mf"><option value="">All manufacturers</option></select>
+<select id="mo"><option value="">All release dates</option></select>
+</div>
+<div class="grid" id="grid"></div>
+<footer>Release dates are from manufacturer announcements and can change. Prices are given when you message us. Figure names and series belong to their respective owners.</footer>
+<div id="toast"></div>
+<script>
+// ==== EDIT THESE ====
+var INSTAGRAM = "YOUR_INSTAGRAM_HANDLE";
+var TIKTOK = "YOUR_TIKTOK_HANDLE";
+// Figures and photos live in figures.json. Put photo files in an images/ folder and set "img": "images/name.jpg".
+var FIGURES = [];
+// ====================
+function boot(){
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function key(r){var m=r.match(/([A-Z][a-z]{2}) (\d{4})/);return m?m[2]+"-"+("0"+(MON.indexOf(m[1])+1)).slice(-2):"9999";}
+var grid=document.getElementById("grid"),q=document.getElementById("q"),mf=document.getElementById("mf"),mo=document.getElementById("mo");
+FIGURES.sort(function(a,b){return key(a.r)<key(b.r)?-1:key(a.r)>key(b.r)?1:0;});
+function uniq(f){var o=[];FIGURES.forEach(function(x){var v=f(x);if(o.indexOf(v)<0)o.push(v);});return o;}
+uniq(function(x){return x.m;}).sort().forEach(function(v){mf.add(new Option(v,v));});
+uniq(function(x){return x.r;}).forEach(function(v){mo.add(new Option(v,v));});
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.className="on";setTimeout(function(){e.className="";},3200);}
+function dm(fig,where){
+var msg="Hi KitsuKorner! I’d like to pre-order: "+fig.n+" ("+fig.s+"). Could you share the price?";
+try{navigator.clipboard.writeText(msg).then(function(){toast("Message copied. Paste it in the chat.");},function(){toast("Send us: "+msg);});}catch(e){toast("Send us: "+msg);}
+var url=where==="ig"?"https://www.instagram.com/"+INSTAGRAM+"/":"https://www.tiktok.com/@"+TIKTOK;
+window.open(url,"_blank","noopener");
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function render(){
+var t=q.value.trim().toLowerCase(),list=FIGURES.filter(function(f){
+return (!t||(f.n+" "+f.s).toLowerCase().indexOf(t)>=0)&&(!mf.value||f.m===mf.value)&&(!mo.value||f.r===mo.value);});
+grid.innerHTML=list.length?"":'<div class="empty">No figures match your search.</div>';
+list.forEach(function(f){
+var c=document.createElement("div");c.className="card";
+c.innerHTML='<div class="ph">'+(f.img?'<img alt="'+esc(f.n)+'" src="'+esc(f.img)+'">':esc(f.s.charAt(0)))+'</div><div class="body"><div class="series">'+esc(f.s)+'</div><div class="name">'+esc(f.n)+'</div><div class="meta">'+esc(f.m)+' · '+esc(f.sc)+'</div><div class="meta">Release: '+esc(f.r)+'</div><div class="price">Message us for price</div><div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div></div>';
+c.querySelectorAll("button").forEach(function(b){b.onclick=function(){dm(f,b.getAttribute("data-w"));};});
+grid.appendChild(c);});
+}
+[q,mf,mo].forEach(function(e){e.addEventListener("input",render);});
+render();
+}
+fetch("figures.json").then(function(r){return r.json();}).then(function(d){FIGURES=d;boot();}).catch(function(){document.getElementById("grid").innerHTML='<div class="empty">Could not load figures.</div>';});
+</script>
+</body>
+</html>
