@@ -312,7 +312,7 @@ with open("figures.json", encoding="utf-8") as f:
     figures = json.load(f)
 for x in figures:
     x.setdefault("l", "POP UP PARADE")
-    x.setdefault("st", "preorder")  # status: "preorder" or "instock"
+    x["st"] = "preorder"  # every figure is a pre-order; "In stock" is no longer used
 with open("links.txt", encoding="utf-8") as f:
     urls = [l.strip() for l in f if l.strip().startswith("http")]
 print("links in links.txt:", len(urls))
@@ -434,7 +434,7 @@ for url in uniq_urls:
                 continue
             now = datetime.date.today()
             d0 = ym(date)
-            status = "preorder" if d0 and d0 > (now.year, now.month - 1) else "instock"
+            status = "preorder"  # never "instock"
         else:
             date = release(page) or (toy_date_for(name, toy) if line == "POP UP PARADE" else "")
             maker = maker_of(line, url, page)
@@ -551,7 +551,7 @@ for x in figures:
         print("REMOVED ", x["n"], "(not a figure)")
     elif x.get("url") in soldout_urls:
         print("REMOVED ", x["n"], "(sold out)")
-    elif d and d < this_month and x.get("st") != "instock":
+    elif d and d < this_month and not is_solaris(x.get("url")):
         print("REMOVED ", x["n"], "(release month passed)")
     else:
         kept.append(x)

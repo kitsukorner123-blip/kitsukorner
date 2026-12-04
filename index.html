@@ -154,7 +154,7 @@ window.open(url,"_blank","noopener");
 }
 function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function tags(f){return '<div class="tags"><span class="tag '+(f.st==="instock"?"in":"pre")+'">'+(f.st==="instock"?"In stock":"Pre-order")+'</span>'+(f.rr?'<span class="tag rr">Re-release</span>':'')+'</div>';}
+function tags(f){return '<div class="tags"><span class="tag pre">Pre-order</span>'+(f.rr?'<span class="tag rr">Re-release</span>':'')+'</div>';}
 function render(){
 var t=q.value.trim().toLowerCase(),list=FIGURES.filter(function(f){
 return (!t||(f.n+" "+f.s).toLowerCase().indexOf(t)>=0)&&(!ln.value||f.l===ln.value)&&(!mf.value||f.m===mf.value)&&(!mo.value||f.r===mo.value);}).sort(function(a,b){return ci(a.l)-ci(b.l);});
