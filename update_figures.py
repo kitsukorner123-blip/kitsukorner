@@ -40,6 +40,32 @@ def line_of(t, url):
     if re.search(r"\b1/\d{1,2}\b", t) or "scale figure" in tl: return "Scale figure"
     return "Other"
 
+
+def gallery(page, img, url):
+    """Collect every photo of the product, main picture first."""
+    txt = page.replace("\\/", "/").replace("\\u002F", "/").replace("\\u002f", "/").replace("&amp;", "&")
+    found = []
+    pid = re.search(r"/product/image/(\d+)/", img or "")
+    if pid:
+        found += re.findall(r"https://[\w.-]+/[\w./-]*?/product/image/%s/[\w.-]+\.(?:jpg|jpeg|png|webp)" % pid.group(1), txt)
+    # same folder as the main picture (other sites)
+    if img and "/" in img:
+        folder = re.escape(img.rsplit("/", 1)[0] + "/")
+        found += re.findall(r"%s[\w.-]+\.(?:jpg|jpeg|png|webp)" % folder, txt)
+    # extra tags: twitter:image, JSON-LD "image" lists
+    for m in re.finditer(r'<meta[^>]+(?:name|property)=["\'](?:twitter:image|og:image)["\'][^>]+content=["\']([^"\']+)', txt):
+        found.append(m.group(1))
+    for m in re.finditer(r'"image"\s*:\s*(\[[^\]]*\]|"[^"]+")', txt):
+        found += re.findall(r'https?://[^"\s]+\.(?:jpg|jpeg|png|webp)', m.group(1))
+    out, seen = [], set()
+    for u in ([img] if img else []) + found:
+        u = H.unescape(u).split("?")[0] if "?" in u and "goodsmile" not in u else H.unescape(u)
+        key = u.rsplit("/", 1)[-1].lower()
+        if u.startswith("http") and key not in seen and "ogp.png" not in u and "logo" not in key:
+            seen.add(key)
+            out.append(u)
+    return out[:10]
+
 def maker_of(line, url, page):
     if "goodsmile" in url: return "Good Smile Company"
     if line in ("S.H.Figuarts", "Ichiban Kuji"): return "Bandai Spirits"
@@ -111,13 +137,9 @@ for url in dict.fromkeys(urls):
         line = line_of(title, url)
         img = meta(page, "og:image")
         img = "" if "ogp.png" in img else img
-        imgs = []
-        pid = re.search(r"/product/image/(\d+)/", img)
-        if pid:
-            found = re.findall(r"https://www\.goodsmile\.com/gsc-webrevo-sdk-storage-prd/product/image/%s/[A-Za-z0-9]+\.(?:jpg|jpeg|png|webp)" % pid.group(1), page.replace("\\/", "/"))
-            imgs = list(dict.fromkeys([img] + found))[:8]
-        elif img:
-            imgs = [img]
+        imgs = gallery(page, img, url)
+        if len(imgs) < 2:
+            print("   only %d photo found for %s" % (len(imgs), name))
         s = re.search(r"search_title=\d+[\"'][^>]*>([^<]+)<", page)
         series = H.unescape(s.group(1)).strip() if s else ""
         date = release(page) or (toy_date_for(name, toy) if line == "POP UP PARADE" else "")
