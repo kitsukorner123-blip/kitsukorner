@@ -1,18 +1,20 @@
-# One figure per line: part of its name or link. Anything matching is never added and is removed from the site.
-Nanaka Shirakawa
-Isekai no Dorei Ichi
-Kohane Usazuka
-Nikukan Girl
-Nendoroid Oatchi
-# whole brand (adult label of B'full FOTS JAPAN)
+# Brands: every figure from these makers is skipped and removed
 maker: Insight
-# qSIX (spelling variants)
 maker: qSIX
 maker: q-six
-# more blocked brands
+maker: q six
 maker: Omaha
 maker: Orchid Seed
 maker: BINDing
 maker: Native
 maker: Nocturne
 maker: Daiki Kougyou
+
+# Figures: part of the name or link, one per line
+Nanaka Shirakawa
+Isekai no Dorei Ichi
+Kohane Usazuka
+Nikukan Girl
+Nendoroid Oatchi
+Reverse Bunny Girl Nicole
+Cow Momo
