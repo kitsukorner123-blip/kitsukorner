@@ -4,7 +4,7 @@ series, release date and main picture. Works best with Good Smile pages; other s
 from their standard page tags and may give less. Removes figures whose release month has passed."""
 import datetime, html as H, json, re, time, urllib.request
 
-HDR = {"User-Agent": "Mozilla/5.0 (KitsuKorner catalog updater)"}
+HDR = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9", "Accept": "text/html,application/xhtml+xml"}
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 def get(u):
@@ -51,7 +51,9 @@ def gallery(page, img, url):
     found = []
     pid = re.search(r"/product/image/(\d+)/", img or "")
     if pid:
-        found += re.findall(r"https://[\w.-]+/[\w./-]*?/product/image/%s/[\w.-]+\.(?:jpg|jpeg|png|webp)" % pid.group(1), txt)
+        base = img.split("product/image/")[0]
+        for fn in re.findall(r"product/image/%s/([\w.-]+\.(?:jpg|jpeg|png|webp))" % pid.group(1), txt):
+            found.append(base + "product/image/%s/%s" % (pid.group(1), fn))
     # same folder as the main picture (other sites)
     if img and "/" in img:
         folder = re.escape(img.rsplit("/", 1)[0] + "/")
@@ -69,6 +71,18 @@ def gallery(page, img, url):
             seen.add(key)
             out.append(u)
     return out[:10]
+
+_debugged = []
+def debug_page(page, name):
+    if _debugged:
+        return
+    _debugged.append(1)
+    print("   --- DEBUG for", name, "---")
+    print("   page length:", len(page), "| <img tags:", page.count("<img"), "| 'product/image' count:", page.count("product/image"),
+          "| next_f:", "next_f" in page, "| __NEXT_DATA__:", "__NEXT_DATA__" in page)
+    for m in list(re.finditer(r"product/image", page))[:6]:
+        print("   >>", page[max(0, m.start() - 60):m.start() + 140].replace("\n", " "))
+    print("   --- END DEBUG ---")
 
 def maker_of(line, url, page):
     if "goodsmile" in url: return "Good Smile Company"
@@ -144,6 +158,7 @@ for url in dict.fromkeys(urls):
         imgs = gallery(page, img, url)
         if len(imgs) < 2:
             print("   only %d photo found for %s" % (len(imgs), name))
+            debug_page(page, name)
         s = re.search(r"search_title=\d+[\"'][^>]*>([^<]+)<", page)
         series = H.unescape(s.group(1)).strip() if s else ""
         date = release(page) or (toy_date_for(name, toy) if line == "POP UP PARADE" else "")
@@ -155,7 +170,7 @@ for url in dict.fromkeys(urls):
             fig["url"] = url
             fig["l"] = line
             if img: fig["img"] = img
-            if imgs: fig["imgs"] = imgs
+            if imgs and len(imgs) >= len(fig.get("imgs") or []): fig["imgs"] = imgs
             if date:
                 fig["r"] = date
                 dated.add(slug(fig["n"]))
