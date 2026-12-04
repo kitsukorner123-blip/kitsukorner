@@ -6,7 +6,8 @@
   "sc": "POP UP PARADE L",
   "r": "Jan 2027",
   "img": "",
-  "url": ""
+  "url": "",
+  "l": "POP UP PARADE"
  },
  {
   "n": "Zero Two L Size",
@@ -15,7 +16,8 @@
   "sc": "POP UP PARADE L",
   "r": "Dec 2026",
   "img": "",
-  "url": ""
+  "url": "",
+  "l": "POP UP PARADE"
  },
  {
   "n": "Himmel",
@@ -24,7 +26,8 @@
   "sc": "POP UP PARADE",
   "r": "Feb 2027",
   "img": "",
-  "url": ""
+  "url": "",
+  "l": "POP UP PARADE"
  },
  {
   "n": "Coco L Size",
@@ -33,7 +36,8 @@
   "sc": "POP UP PARADE L",
   "r": "Feb 2027",
   "img": "",
-  "url": ""
+  "url": "",
+  "l": "POP UP PARADE"
  },
  {
   "n": "Polyester",
@@ -42,7 +46,8 @@
   "sc": "POP UP PARADE",
   "r": "Feb 2027",
   "img": "",
-  "url": ""
+  "url": "",
+  "l": "POP UP PARADE"
  },
  {
   "n": "Polyurethane",
@@ -51,7 +56,8 @@
   "sc": "POP UP PARADE",
   "r": "Feb 2027",
   "img": "",
-  "url": ""
+  "url": "",
+  "l": "POP UP PARADE"
  },
  {
   "n": "Vash the Stampede L Size",
@@ -60,7 +66,8 @@
   "sc": "POP UP PARADE L",
   "r": "Jun 2027",
   "img": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1140730/ba52d44996cef3f12f0ef5365a2baddd.jpg",
-  "url": "https://www.goodsmile.com/en/product/1140730/POP+UP+PARADE+Vash+the+Stampede+L+Size"
+  "url": "https://www.goodsmile.com/en/product/1140730/POP+UP+PARADE+Vash+the+Stampede+L+Size",
+  "l": "POP UP PARADE"
  },
  {
   "n": "SP Guts [Berserker -Sane-]",
@@ -69,7 +76,8 @@
   "sc": "POP UP PARADE SP",
   "r": "May 2027",
   "img": "",
-  "url": ""
+  "url": "",
+  "l": "POP UP PARADE"
  },
  {
   "n": "SP Griffith [Falcon of Light]",
@@ -78,7 +86,8 @@
   "sc": "POP UP PARADE SP",
   "r": "May 2027",
   "img": "",
-  "url": ""
+  "url": "",
+  "l": "POP UP PARADE"
  },
  {
   "n": "SP Hatsune Miku: GLOOMY Ver.",
@@ -87,7 +96,8 @@
   "sc": "POP UP PARADE SP",
   "r": "Jul 2027",
   "img": "",
-  "url": ""
+  "url": "",
+  "l": "POP UP PARADE"
  },
  {
   "n": "SP Caitlyn",
@@ -96,6 +106,17 @@
   "sc": "POP UP PARADE SP",
   "r": "Aug 2027",
   "img": "",
-  "url": ""
+  "url": "",
+  "l": "POP UP PARADE"
+ },
+ {
+  "n": "Infinity Studio \"Rebuild of Evangelion\" Asuka Langley 1/2 Scale",
+  "l": "Scale figure",
+  "s": "Rebuild of Evangelion",
+  "m": "Good Smile Company",
+  "sc": "1/2 scale",
+  "r": "TBA",
+  "img": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144991/qUSyzTtagFeJBXA13chk0WREH6bvwGdC.jpg",
+  "url": "https://www.goodsmile.com/en/product/1144991/Infinity+Studio+%22Rebuild+of+Evangelion%22+Asuka+Langley+1+2+Scale"
  }
 ]
