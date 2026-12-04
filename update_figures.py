@@ -84,6 +84,11 @@ def maker_blocked(m):
     t = slug(m or "")
     return bool(t) and any(("-" + b + "-") in ("-" + t + "-") for b in BLOCKED_MAKERS)  # brand anywhere in the maker text
 
+def url_brand_blocked(url):
+    # Solaris links end with the brand (e.g. ...-1-6-insight), so a blocked brand in the link counts too
+    t = slug((url or "").rstrip("/").split("/")[-1])
+    return bool(t) and any(("-" + b + "-") in ("-" + t + "-") for b in BLOCKED_MAKERS)
+
 def is_blocked(*texts):
     t = slug(" ".join(x or "" for x in texts))
     return any(b and b in t for b in BLOCKED)
@@ -388,6 +393,10 @@ for url in uniq_urls:
             print("SKIPPED  not a figure:", name)
             nonfig_urls.add(url)
             continue
+        if url_brand_blocked(url):
+            print("SKIPPED  blocked brand (in link):", name)
+            nonfig_urls.add(url)
+            continue
         if is_blocked(title, name, url):
             print("SKIPPED  blocked.txt:", name)
             nonfig_urls.add(url)
@@ -543,6 +552,8 @@ for x in figures:
         print("REMOVED ", x["n"], "(AmiAmi shop link)")
     elif maker_blocked(x.get("m")):
         print("REMOVED ", x["n"], "(blocked brand: %s)" % x.get("m"))
+    elif url_brand_blocked(x.get("url")):
+        print("REMOVED ", x["n"], "(blocked brand in link)")
     elif is_blocked(x["n"], x.get("url")):
         print("REMOVED ", x["n"], "(blocked.txt)")
     elif is_adult(x["n"], x.get("url"), x.get("s")):
