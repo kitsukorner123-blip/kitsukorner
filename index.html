@@ -50,8 +50,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 30px;m
 <div id="toast"></div>
 <script>
 // ==== EDIT THESE ====
-var INSTAGRAM = "YOUR_INSTAGRAM_HANDLE";
-var TIKTOK = "YOUR_TIKTOK_HANDLE";
+var INSTAGRAM = "kitsukorner";
+var TIKTOK = "kitsu.korner";
 // Figures and photos live in figures.json. Put photo files in an images/ folder and set "img": "images/name.jpg".
 var FIGURES = [];
 // ====================
@@ -70,6 +70,7 @@ try{navigator.clipboard.writeText(msg).then(function(){toast("Message copied. Pa
 var url=where==="ig"?"https://www.instagram.com/"+INSTAGRAM+"/":"https://www.tiktok.com/@"+TIKTOK;
 window.open(url,"_blank","noopener");
 }
+function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function render(){
 var t=q.value.trim().toLowerCase(),list=FIGURES.filter(function(f){
@@ -77,7 +78,7 @@ return (!t||(f.n+" "+f.s).toLowerCase().indexOf(t)>=0)&&(!mf.value||f.m===mf.val
 grid.innerHTML=list.length?"":'<div class="empty">No figures match your search.</div>';
 list.forEach(function(f){
 var c=document.createElement("div");c.className="card";
-c.innerHTML='<div class="ph">'+(f.img?'<img alt="'+esc(f.n)+'" src="'+esc(f.img)+'">':esc(f.s.charAt(0)))+'</div><div class="body"><div class="series">'+esc(f.s)+'</div><div class="name">'+esc(f.n)+'</div><div class="meta">'+esc(f.m)+' · '+esc(f.sc)+'</div><div class="meta">Release: '+esc(f.r)+'</div><div class="price">Message us for price</div><div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div></div>';
+c.innerHTML='<div class="ph">'+'<img alt="'+esc(f.n)+'" src="'+esc(f.img||('images/'+slug(f.n)+'.jpg'))+'" onerror="this.parentNode.textContent=this.getAttribute(\'data-l\')" data-l="'+esc(f.s.charAt(0))+'">'+'</div><div class="body"><div class="series">'+esc(f.s)+'</div><div class="name">'+esc(f.n)+'</div><div class="meta">'+esc(f.m)+' · '+esc(f.sc)+'</div><div class="meta">Release: '+esc(f.r)+'</div><div class="price">Message us for price</div><div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div></div>';
 c.querySelectorAll("button").forEach(function(b){b.onclick=function(){dm(f,b.getAttribute("data-w"));};});
 grid.appendChild(c);});
 }
