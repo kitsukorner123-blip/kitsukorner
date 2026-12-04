@@ -46,18 +46,23 @@ def scale_of(name):
     return "POP UP PARADE L" if "L Size" in name else "POP UP PARADE SP" if name.startswith("SP ") else "POP UP PARADE"
 
 def toy_dates():
-    """Release dates from the toy-people.com POP UP PARADE news page (used when Good Smile's page has none)."""
+    """Release dates from the toy-people.com POP UP PARADE news page (used when Good Smile's page has none).
+    Each announcement on that page shows its title and a "Scheduled Release" date."""
     out = []
     try:
         listing = get("https://www.toy-people.com/en/?tag=pop-up-parade")
-        links = list(dict.fromkeys(re.findall(r'href=["\'](?:https://www\.toy-people\.com)?(/en/\?p=\d+)["\']', listing)))
-        for h in links[:30]:
-            art = get("https://www.toy-people.com" + h)
-            time.sleep(1)
-            d = re.search(r"Scheduled Release[：:]\s*([A-Z][a-z]{2} \d{4})", art)
+        marks = [(m.start(), m.group(1)) for m in re.finditer(r'href=["\'](?:https://www\.toy-people\.com)?/en/\?p=(\d+)["\']', listing)]
+        firsts = []
+        for pos, pid in marks:
+            if not firsts or firsts[-1][1] != pid:
+                firsts.append((pos, pid))
+        for i, (pos, pid) in enumerate(firsts):
+            end = firsts[i + 1][0] if i + 1 < len(firsts) else len(listing)
+            text = H.unescape(re.sub(r"<[^>]+>", " ", listing[pos:end]))
+            d = re.search(r"Scheduled Release[：:]\s*([A-Z][a-z]{2} \d{4})", text)
             if d:
-                out.append((slug(title_of(art)), d.group(1)))
-        print("release dates read from news page:", len(out))
+                out.append((slug(text), d.group(1)))
+        print("release dates read from news page:", len(out), "of", len(firsts), "announcements")
     except Exception as e:
         print("news page not available:", e)
     return out
