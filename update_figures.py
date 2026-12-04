@@ -56,6 +56,7 @@ for h in re.findall(r'href=["\'](?:https://www\.toy-people\.com)?(/en/\?p=\d+)["
         links.append(h)
 print("articles found on listing page:", len(links))
 
+debug_left = 4
 for h in links[:MAX_ARTICLES]:
     try:
         art = get("https://www.toy-people.com" + h)
@@ -65,11 +66,16 @@ for h in links[:MAX_ARTICLES]:
             continue
         d = re.search(r"Scheduled Release[：:]\s*([A-Z][a-z]{2} \d{4})", art)
         date = d.group(1) if d else ""
-        g = re.search(r"https?://(?:www\.)?goodsmile\.(?:com|info)/en/product/\d+(?:/[^\"'\s<>#?]*)?", art)
-        if not g or g.group(0).endswith(("add-to-cart", "apply")):
+        gl = re.findall(r"https?://(?:www\.)?goodsmile\.(?:com|info)/[a-z\-]{2,7}/product/\d+", art)
+        gl = [u for u in gl if not u.endswith(("add-to-cart", "apply"))]
+        if not gl:
+            seen = [u for u in dict.fromkeys(re.findall(r'href=["\']([^"\']*(?:goodsmile|gsc|good-smile)[^"\']*)["\']', art, re.I))][:6]
             print("NO-LINK ", title[:70])
+            if debug_left > 0:
+                debug_left -= 1
+                print("   goodsmile-related hrefs on that page:", seen if seen else "none")
             continue
-        gs_url = g.group(0)
+        gs_url = re.sub(r"/[a-z\-]{2,7}/product/", "/en/product/", gl[0])
         gs = get(gs_url)
         time.sleep(1)
         name = clean_name(title_of(gs))
