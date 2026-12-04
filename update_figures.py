@@ -34,6 +34,8 @@ def clean_name(t):
     t = re.sub(r"^\(?Rerelease\)?\s*", "", t)
     return re.sub(r"^POP UP PARADE\s+", "", t).strip()
 
+NOT_FIGURE = r"\b(plush|plushie|acrylic|keychain|key chain|can badge|badge|sticker|mug|poster|tapestry|towel|cushion|pouch|rubber strap|charm|plastic model|model kit|moderoid|figure-rise|gashapon|blind box|clear file|tote|t-shirt|playmat|artbook|art book|dakimakura|trading card|booster|nendoroid more|parts)\b"
+
 def line_of(t, url):
     tl = t.lower()
     if "pop up parade" in tl: return "POP UP PARADE"
@@ -41,7 +43,7 @@ def line_of(t, url):
     if re.search(r"\bfigma\b", tl): return "figma"
     if "figuarts" in tl: return "S.H.Figuarts"
     if "ichiban" in tl or "一番くじ" in t or "1kuji" in url: return "Ichiban Kuji"
-    if re.search(r"\b1/\d{1,2}\b", t) or "scale figure" in tl: return "Scale figure"
+    if re.search(r"(?<![\d/.])1/\d{1,2}(?![\d/])", t) or "scale figure" in tl: return "Scale figure"
     return "Other"
 
 
@@ -140,6 +142,37 @@ def scale_of(line, name, title):
     r = re.search(r"\b1/\d{1,2}\b", title)
     return (r.group(0) + " scale") if r else line
 
+def is_solaris(url):
+    return "solarisjapan.com/products/" in (url or "")
+
+def solaris_info(page):
+    """Franchise / brand / release month from the details box of a Solaris Japan product page."""
+    t = H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page)))
+    b = re.search(r"\bFranchise .+? Brand (?!New\b)(.+?) (?:Release Date|Type|Dimensions|Material)\b", t) or \
+        re.search(r"\bBrand (?!New\b)(.+?) (?:Release Date|Type|Dimensions|Material)\b", t)
+    d = re.search(r"\bRelease Date (?:\d{1,2}\. )?([A-Z][a-z]{2})\.? (\d{4})", t)
+    maker = b.group(1).strip() if b and len(b.group(1)) <= 40 else ""
+    date = "%s %s" % (d.group(1), d.group(2)) if d and d.group(1) in MON else ""
+    return {"maker": maker, "date": date, "soldout": "Brand New - Sold Out" in t}
+
+def solaris_photos(page, img):
+    """All photos of one Solaris product, first photo first. Handles NAME_01, NAME_02 ... file names
+    and the random-looking file names (uuid) that newer products use."""
+    txt = page.replace("\\/", "/")
+    fn = (img or "").split("?")[0].rsplit("/", 1)[-1]
+    found = {}
+    m = re.match(r"([\w%-]+?)_\d+\.(?:jpg|jpeg|png|webp)$", fn)
+    u = re.match(r"([0-9a-f]{8})-([0-9a-f]{4}-[0-9a-f]{4})-[0-9a-f]{4}-[0-9a-f]{12}\.(?:jpg|jpeg|png|webp)$", fn)
+    if m:
+        for folder, f, n in re.findall(r"cdn/shop/(products|files)/(%s_(\d+)\.(?:jpg|jpeg|png|webp))" % re.escape(m.group(1)), txt):
+            found.setdefault(int(n), "https://solarisjapan.com/cdn/shop/%s/%s" % (folder, f))
+    elif u:  # same upload batch = same middle part and a close start part
+        base = int(u.group(1), 16)
+        for folder, f, t in re.findall(r"cdn/shop/(products|files)/(([0-9a-f]{8})-%s-[0-9a-f]{4}-[0-9a-f]{12}\.(?:jpg|jpeg|png|webp))" % re.escape(u.group(2)), txt):
+            if abs(int(t, 16) - base) <= 0x100000:
+                found.setdefault(int(t, 16), "https://solarisjapan.com/cdn/shop/%s/%s" % (folder, f))
+    return [found[k] for k in sorted(found)][:10] or ([img] if img else [])
+
 def release(page):
     m = re.search(r"Shipping\s*(\d{2})/(\d{4})", page) or re.search(r"Release Date:?\s*(\d{2})/(\d{4})", page)
     if m and 1 <= int(m.group(1)) <= 12:
@@ -182,6 +215,7 @@ with open("figures.json", encoding="utf-8") as f:
     figures = json.load(f)
 for x in figures:
     x.setdefault("l", "POP UP PARADE")
+    x.setdefault("st", "preorder")  # status: "preorder" or "instock"
 with open("links.txt", encoding="utf-8") as f:
     urls = [l.strip() for l in f if l.strip().startswith("http")]
 print("links in links.txt:", len(urls))
@@ -191,7 +225,11 @@ skipped_old = 0
 skipped_done = 0
 FULL = os.environ.get("FULL") == "1"  # set FULL=1 to re-scan every figure
 
+soldout_urls = set()
+nonfig_urls = set()
 for url in dict.fromkeys(urls):
+    if is_solaris(url):
+        url = url.split("?")[0]  # drop tracking bits such as ?oid=...&qid=...
     if pid_of(url) and int(pid_of(url)) < 1000000 and not any(pid_of(x.get("url")) == pid_of(url) for x in figures):
         skipped_old += 1  # old released product: don't even open the page
         continue
@@ -207,16 +245,41 @@ for url in dict.fromkeys(urls):
         if not name:
             print("NO-NAME ", url)
             continue
+        if re.search(NOT_FIGURE, (title + " " + name).lower()):
+            print("SKIPPED  not a figure:", name)
+            nonfig_urls.add(url)
+            continue
         line = line_of(title, url)
         img = meta(page, "og:image")
         img = "" if "ogp.png" in img else img
-        imgs = unique_photos(gallery(page, img, url))
+        sol = is_solaris(url)
+        if sol:
+            info = solaris_info(page)
+            name = re.sub(r"\s*\([^()]*\)\s*$", "", name)  # drop the "(Brand)" at the end
+            if info["soldout"]:
+                print("SKIPPED  sold out (brand new):", name)
+                soldout_urls.add(url)
+                continue
+            imgs = unique_photos(solaris_photos(page, img))
+            img = imgs[0] if imgs else img
+        else:
+            imgs = unique_photos(gallery(page, img, url))
         if len(imgs) < 2:
             print("   only %d photo found for %s" % (len(imgs), name))
             debug_page(page, name)
         s = re.search(r"search_title=\d+[\"'][^>]*>([^<]+)<", page)
         series = H.unescape(s.group(1)).strip() if s else ""
-        date = release(page) or (toy_date_for(name, toy) if line == "POP UP PARADE" else "")
+        if sol:
+            date = info["date"]
+            series = title.split(" - ")[0].strip()
+            maker = info["maker"] or "Solaris Japan"
+            now = datetime.date.today()
+            d0 = ym(date)
+            status = "preorder" if d0 and d0 > (now.year, now.month - 1) else "instock"
+        else:
+            date = release(page) or (toy_date_for(name, toy) if line == "POP UP PARADE" else "")
+            maker = maker_of(line, url, page)
+            status = "preorder"
         if not date:
             txt = re.sub(r"<[^>]+>", " ", page)
             print("   no date for", name, "- hints:", [m.strip() for m in re.findall(r".{0,30}\b20(?:26|27|28)\b.{0,30}", txt)[:3]])
@@ -231,13 +294,17 @@ for url in dict.fromkeys(urls):
                 fig["r"] = date
                 dated.add(slug(fig["n"]))
             if series and fig.get("s") in ("", "POP UP PARADE"): fig["s"] = series
+            if sol:
+                fig["st"] = status
+                fig["m"] = maker
             print("UPDATED ", "[%s]" % line, name, "|", date or "date not found", "|", "%d photos" % len(imgs) if imgs else "NO IMG")
         else:
             if pid_of(url) and int(pid_of(url)) < 1000000:
                 print("SKIPPED  old product (already released):", name)
                 continue
-            figures.append({"n": name, "l": line, "s": series or line, "m": maker_of(line, url, page),
-                            "sc": scale_of(line, name, title), "r": date or "TBA", "img": img, "imgs": imgs, "url": url, "pc": 1})
+            figures.append({"n": name, "l": line, "s": series or line, "m": maker,
+                            "sc": scale_of(line, name, title), "r": date or "TBA", "img": img, "imgs": imgs, "url": url, "pc": 1,
+                            "st": status})
             print("ADDED   ", "[%s]" % line, name, "|", date or "date not found", "|", "%d photos" % len(imgs) if imgs else "NO IMG")
     except Exception as e:
         print("FAIL    ", url, e)
@@ -248,6 +315,17 @@ for x in figures:
         if d and d != x.get("r"):
             print("DATE    ", x["n"], ":", x.get("r"), "->", d)
             x["r"] = d
+
+# fix figures that were put in the Scale figure section by the older, looser rule
+for x in figures:
+    if x.get("l") == "Scale figure" and not re.search(NOT_FIGURE, x["n"].lower()):
+        sc = x.get("sc") or ""
+        text = x["n"] + (" " + sc if re.search(r"1/\d", sc) else "")
+        new_line = line_of(text, x.get("url") or "")
+        if new_line != "Scale figure":
+            print("RECLASSIFIED", x["n"], ": Scale figure ->", new_line)
+            x["l"] = new_line
+            x["sc"] = new_line
 
 print("old products skipped without opening:", skipped_old)
 print("already scanned, skipped:", skipped_done)
@@ -277,7 +355,11 @@ for x in figures:
     d = ym(x.get("r"))
     if pid_of(x.get("url")) and int(pid_of(x.get("url"))) < 1000000:
         print("REMOVED ", x["n"], "(old product)")
-    elif d and d < this_month:
+    elif re.search(NOT_FIGURE, x["n"].lower()) or x.get("url") in nonfig_urls:
+        print("REMOVED ", x["n"], "(not a figure)")
+    elif x.get("url") in soldout_urls:
+        print("REMOVED ", x["n"], "(sold out)")
+    elif d and d < this_month and x.get("st") != "instock":
         print("REMOVED ", x["n"], "(release month passed)")
     else:
         kept.append(x)
