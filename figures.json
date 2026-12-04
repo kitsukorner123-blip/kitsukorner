@@ -1323,7 +1323,8 @@
   ],
   "url": "https://www.goodsmile.com/en/product/1147910",
   "pc": 1,
-  "st": "preorder"
+  "st": "preorder",
+  "rr": 1
  },
  {
   "n": "Nendoroid Tomo Ebizuka",
@@ -4483,7 +4484,7 @@
   "st": "preorder"
  },
  {
-  "n": "Azur Lane - Le Malin - 1/6 - Listless Lapin Ver. - 2026 Re-release",
+  "n": "Azur Lane - Le Malin - 1/6 - Listless Lapin Ver.",
   "l": "Scale figure",
   "s": "Azur Lane",
   "m": "Alter",
@@ -4495,7 +4496,8 @@
   ],
   "url": "https://solarisjapan.com/products/azur-lane-le-malin-1-6-listless-lapin-ver-alter",
   "pc": 1,
-  "st": "instock"
+  "st": "instock",
+  "rr": 1
  },
  {
   "n": "Azur Lane - Taihou - 1/6 - Nightpool",
@@ -4628,7 +4630,7 @@
   "n": "Azur Lane - Gouden Leeuw - 1/7",
   "l": "Scale figure",
   "s": "Azur Lane",
-  "m": "Good Smile Arts Shanghai / Good Smile Company",
+  "m": "Good Smile Company",
   "sc": "1/7 scale",
   "r": "Feb 2028",
   "img": "https://solarisjapan.com/cdn/shop/files/4f5bef5a-a2fa-4501-a64b-5bfb7a02ae80.jpg",
@@ -4685,7 +4687,7 @@
   "st": "preorder"
  },
  {
-  "n": "Azur Lane - Taihou - 1/7 - Phoenix's Spring Song Ver. - 2027 Re-release",
+  "n": "Azur Lane - Taihou - 1/7 - Phoenix's Spring Song Ver.",
   "l": "Scale figure",
   "s": "Azur Lane",
   "m": "Alter",
@@ -4697,13 +4699,14 @@
   ],
   "url": "https://solarisjapan.com/products/azur-lane-taihou-1-7-phoenixs-spring-song-ver-alter",
   "pc": 1,
-  "st": "preorder"
+  "st": "preorder",
+  "rr": 1
  },
  {
   "n": "Azur Lane - Oumi - 1/7",
   "l": "Scale figure",
   "s": "Azur Lane",
-  "m": "Good Smile Arts Shanghai / Good Smile Company",
+  "m": "Good Smile Company",
   "sc": "1/7 scale",
   "r": "Jan 2028",
   "img": "https://solarisjapan.com/cdn/shop/files/f1235cb9-25bf-40a6-955a-ebf9e89671eb.jpg",
@@ -4898,7 +4901,7 @@
   "n": "Azur Lane - Hakuhou - 1/7",
   "l": "Scale figure",
   "s": "Azur Lane",
-  "m": "Good Smile Arts Shanghai / Good Smile Company",
+  "m": "Good Smile Company",
   "sc": "1/7 scale",
   "r": "Mar 2028",
   "img": "https://solarisjapan.com/cdn/shop/files/76b01448-2edb-4b7c-aaa7-61a63da72b53.jpg",
@@ -5423,7 +5426,7 @@
   "n": "Azur Lane - Anchorage - LessMore - 1/8 - Private Quarters Ver.",
   "l": "Scale figure",
   "s": "Azur Lane",
-  "m": "Good Smile Arts Shanghai / Good Smile Company",
+  "m": "Good Smile Company",
   "sc": "1/8 scale",
   "r": "Jun 2027",
   "img": "https://solarisjapan.com/cdn/shop/files/d02b5dfb-18ed-4127-b6da-f35795a00047.jpg",
@@ -5513,7 +5516,7 @@
   "n": "Azur Lane - Gouden Leeuw - 1/7 - Light Equipment Ver.",
   "l": "Scale figure",
   "s": "Azur Lane",
-  "m": "Good Smile Arts Shanghai / Good Smile Company",
+  "m": "Good Smile Company",
   "sc": "1/7 scale",
   "r": "Feb 2028",
   "img": "https://solarisjapan.com/cdn/shop/files/45bcdaa3-bab3-4931-b0a4-852d7fdbb00e.jpg",
@@ -5525,7 +5528,7 @@
   "st": "preorder"
  },
  {
-  "n": "Ring - Yamamura Sadako - Bishoujo Statue - Horror Bishoujo - 1/7 - 2027 Re-release",
+  "n": "Ring - Yamamura Sadako - Bishoujo Statue - Horror Bishoujo - 1/7",
   "l": "Scale figure",
   "s": "Ring",
   "m": "Kotobukiya",
@@ -5542,13 +5545,14 @@
   ],
   "url": "https://solarisjapan.com/products/ring-yamamura-sadako-bishoujo-statue-horror-bishoujo-1-7-2027-re-release-kotobukiya",
   "pc": 1,
-  "st": "preorder"
+  "st": "preorder",
+  "rr": 1
  },
  {
   "n": "Hetalia World☆Stars - America - Nendoroid Doll",
   "l": "Nendoroid",
   "s": "Hetalia World☆Stars",
-  "m": "Orange Rouge as ManufacturerGood Smile Company",
+  "m": "Orange Rouge",
   "sc": "Nendoroid",
   "r": "Feb 2027",
   "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/65b96afd-8bea-4d6b-a6e1-885a8a56f749.jpg",
@@ -5567,7 +5571,7 @@
   "n": "Slow Damage - Towa - Nendoroid (#1575)",
   "l": "Nendoroid",
   "s": "Slow Damage",
-  "m": "Orange Rouge as ManufacturerGood Smile Company",
+  "m": "Orange Rouge",
   "sc": "Nendoroid",
   "r": "Feb 2027",
   "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/fdf3cb22-e1f7-4659-80fd-75240316c88d.jpg",
@@ -5602,7 +5606,7 @@
   "st": "preorder"
  },
  {
-  "n": "Biohazard Re:4 - Leon S. Kennedy - Nendoroid (#2337) - 2027 Re-release",
+  "n": "Biohazard Re:4 - Leon S. Kennedy - Nendoroid (#2337)",
   "l": "Nendoroid",
   "s": "Biohazard Re:4",
   "m": "Good Smile Company",
@@ -5617,10 +5621,11 @@
   ],
   "url": "https://solarisjapan.com/products/biohazard-re-4-leon-s-kennedy-nendoroid-2337-2027-re-release-good-smile-company",
   "pc": 1,
-  "st": "preorder"
+  "st": "preorder",
+  "rr": 1
  },
  {
-  "n": "Saya no Uta - Saya - Pop Up Parade - L - 2027 Re-release",
+  "n": "Saya no Uta - Saya - Pop Up Parade - L",
   "l": "POP UP PARADE",
   "s": "Saya no Uta",
   "m": "Good Smile Company",
@@ -5637,7 +5642,8 @@
   ],
   "url": "https://solarisjapan.com/products/saya-no-uta-saya-pop-up-parade-l-2027-re-release-good-smile-company",
   "pc": 1,
-  "st": "preorder"
+  "st": "preorder",
+  "rr": 1
  },
  {
   "n": "Genshin Impact - Sandrone - Gift+ - 1/8 - Mirrored Analysis Ver.",
@@ -5660,7 +5666,7 @@
   "st": "preorder"
  },
  {
-  "n": "Danganronpa: The Animation - Kirigiri Kyoko - Monokuma - 1/8 - 2027 Re-release",
+  "n": "Danganronpa: The Animation - Kirigiri Kyoko - Monokuma - 1/8",
   "l": "Scale figure",
   "s": "Danganronpa: The Animation",
   "m": "Phat! Company",
@@ -5676,10 +5682,11 @@
   ],
   "url": "https://solarisjapan.com/products/danganronpa-the-animation-kirigiri-kyoko-monokuma-1-8-2027-re-release-phat-company",
   "pc": 1,
-  "st": "preorder"
+  "st": "preorder",
+  "rr": 1
  },
  {
-  "n": "Tongari Boushi no Atelier - Coco - 1/6 - 2027 Re-release",
+  "n": "Tongari Boushi no Atelier - Coco - 1/6",
   "l": "Scale figure",
   "s": "Tongari Boushi no Atelier",
   "m": "QuesQ",
@@ -5696,7 +5703,8 @@
   ],
   "url": "https://solarisjapan.com/products/tongari-boushi-no-atelier-coco-1-6-2027-re-release-ques-q",
   "pc": 1,
-  "st": "preorder"
+  "st": "preorder",
+  "rr": 1
  },
  {
   "n": "Hetalia World☆Stars - England - Nendoroid Doll",
@@ -5758,7 +5766,7 @@
   "st": "instock"
  },
  {
-  "n": "Doki Doki Literature Club! - Sayori - Nendoroid (#2250) - 2026 Re-release",
+  "n": "Doki Doki Literature Club! - Sayori - Nendoroid (#2250)",
   "l": "Nendoroid",
   "s": "Doki Doki Literature Club!",
   "m": "Good Smile Company",
@@ -5774,7 +5782,8 @@
   ],
   "url": "https://solarisjapan.com/products/doki-doki-literature-club-sayori-nendoroid-2250-2026-re-release-good-smile-company",
   "pc": 1,
-  "st": "instock"
+  "st": "instock",
+  "rr": 1
  },
  {
   "n": "Synthesizer V - Kasane Teto - Pop Up Parade - Synthesizer V AI Ver., L",
@@ -5857,7 +5866,7 @@
   "st": "preorder"
  },
  {
-  "n": "Doki Doki Literature Club! - Yuri - Nendoroid (#2283) - 2026 Re-release",
+  "n": "Doki Doki Literature Club! - Yuri - Nendoroid (#2283)",
   "l": "Nendoroid",
   "s": "Doki Doki Literature Club!",
   "m": "Good Smile Company",
@@ -5872,7 +5881,8 @@
   ],
   "url": "https://solarisjapan.com/products/doki-doki-literature-club-yuri-nendoroid-2283-2026-re-release-good-smile-company",
   "pc": 1,
-  "st": "instock"
+  "st": "instock",
+  "rr": 1
  },
  {
   "n": "Genshin Impact - Nahida - Nendoroid (#3117)",
@@ -5915,7 +5925,7 @@
   "n": "Hikaru ga Shinda Natsu - Mincemeat - Tsujinaka Yoshiki - Nendoroid (#3156)",
   "l": "Nendoroid",
   "s": "Hikaru ga Shinda Natsu",
-  "m": "Orange Rouge as ManufacturerGood Smile Company",
+  "m": "Orange Rouge",
   "sc": "Nendoroid",
   "r": "Apr 2027",
   "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/b88cb5cc-d1d4-43ce-9157-2e2a74fe6298.jpg",
@@ -5966,7 +5976,7 @@
   "st": "preorder"
  },
  {
-  "n": "Cyberpunk: Edgerunners - Lucy - Pop Up Parade - L - 2027 Re-release",
+  "n": "Cyberpunk: Edgerunners - Lucy - Pop Up Parade - L",
   "l": "POP UP PARADE",
   "s": "Cyberpunk: Edgerunners",
   "m": "Good Smile Company",
@@ -5981,10 +5991,11 @@
   ],
   "url": "https://solarisjapan.com/products/cyberpunk-edgerunners-lucy-pop-up-parade-l-2027-re-release-good-smile-company",
   "pc": 1,
-  "st": "preorder"
+  "st": "preorder",
+  "rr": 1
  },
  {
-  "n": "Serial Experiments Lain - Iwakura Lain - Pop Up Parade - L - 2027 Re-release",
+  "n": "Serial Experiments Lain - Iwakura Lain - Pop Up Parade - L",
   "l": "POP UP PARADE",
   "s": "Serial Experiments Lain",
   "m": "Good Smile Company",
@@ -5999,7 +6010,8 @@
   ],
   "url": "https://solarisjapan.com/products/serial-experiments-lain-iwakura-lain-pop-up-parade-l-2027-re-release-good-smile-company",
   "pc": 1,
-  "st": "preorder"
+  "st": "preorder",
+  "rr": 1
  },
  {
   "n": "Rosuuri Channel - Rosuuri - 1/4 - Tenshi ver. - Deluxe Edition",
@@ -6021,10 +6033,10 @@
   "st": "preorder"
  },
  {
-  "n": "Kamisama Hajimemashita◎ - Tomoe - Nendoroid (#2443) - 2026 Re-release",
+  "n": "Kamisama Hajimemashita◎ - Tomoe - Nendoroid (#2443)",
   "l": "Nendoroid",
   "s": "Kamisama Hajimemashita◎",
-  "m": "Good Smile Arts Shanghai as ManufacturerGood Smile Company",
+  "m": "Good Smile Company",
   "sc": "Nendoroid",
   "r": "Dec 2026",
   "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/ada66aa0-123a-4541-bd06-fadc6a8cd5d8.jpg",
@@ -6038,13 +6050,14 @@
   ],
   "url": "https://solarisjapan.com/products/kamisama-hajimemashita-tomoe-nendoroid-2443-2026-re-release-good-smile-arts-shanghai-good-smile-company",
   "pc": 1,
-  "st": "instock"
+  "st": "instock",
+  "rr": 1
  },
  {
   "n": "Original - Eve - 1/6 - Joker ver.",
   "l": "Scale figure",
   "s": "Original",
-  "m": "Design Coco as ManufacturerMovic",
+  "m": "Design Coco",
   "sc": "1/6 scale",
   "r": "Sep 2027",
   "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/4ffddb5b-3f7c-4b08-b2b8-1404edbacd61-removebg-preview.png",
@@ -6120,7 +6133,7 @@
   "st": "preorder"
  },
  {
-  "n": "Kusuriya no Hitorigoto - Maomao - G.S. Collection - 1/7 - 2027 Re-release",
+  "n": "Kusuriya no Hitorigoto - Maomao - G.S. Collection - 1/7",
   "l": "Scale figure",
   "s": "Kusuriya no Hitorigoto",
   "m": "Good Smile Company",
@@ -6136,13 +6149,14 @@
   ],
   "url": "https://solarisjapan.com/products/kusuriya-no-hitorigoto-maomao-g-s-collection-1-7-2027-re-release-good-smile-company",
   "pc": 1,
-  "st": "preorder"
+  "st": "preorder",
+  "rr": 1
  },
  {
   "n": "Subarashiki Hibi ~Furenzoku Sonzai~ - Minakami Yuki - 1/7 - Deluxe Edition",
   "l": "Scale figure",
   "s": "Subarashiki Hibi ~Furenzoku Sonzai~",
-  "m": "Magi Arts",
+  "m": "MAGI ARTS",
   "sc": "1/7 scale",
   "r": "Feb 2027",
   "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/f2e4def3-4652-4648-9a5b-343a0ef44653.jpg",
@@ -6183,7 +6197,7 @@
   "st": "instock"
  },
  {
-  "n": "Sora no Otoshimono Final: Eien no Watashi no Torikago - Ikaros - 4-Leaves - 1/6 - 2026 Re-release",
+  "n": "Sora no Otoshimono Final: Eien no Watashi no Torikago - Ikaros - 4-Leaves - 1/6",
   "l": "Scale figure",
   "s": "Sora no Otoshimono Final: Eien no Watashi no Torikago",
   "m": "Kotobukiya",
@@ -6201,13 +6215,14 @@
   ],
   "url": "https://solarisjapan.com/products/sora-no-otoshimono-final-eien-no-watashi-no-torikago-ikaros-4-leaves-1-6-2026-re-release-kotobukiya",
   "pc": 1,
-  "st": "instock"
+  "st": "instock",
+  "rr": 1
  },
  {
-  "n": "Kamisama Hajimemashita◎ - Mamoru - Momozono Nanami - Nendoroid (#2784) - 2026 Re-release",
+  "n": "Kamisama Hajimemashita◎ - Mamoru - Momozono Nanami - Nendoroid (#2784)",
   "l": "Nendoroid",
   "s": "Kamisama Hajimemashita◎",
-  "m": "Good Smile Arts Shanghai as ManufacturerGood Smile Company",
+  "m": "Good Smile Company",
   "sc": "Nendoroid",
   "r": "Dec 2026",
   "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/5fc3af41-6d52-4d44-9a82-20a2625de2a7.jpg",
@@ -6220,29 +6235,8 @@
   ],
   "url": "https://solarisjapan.com/products/kamisama-hajimemashita-mamoru-momozono-nanami-nendoroid-2784-2026-re-release-good-smile-arts-shanghai-good-smile-company",
   "pc": 1,
-  "st": "instock"
- },
- {
-  "n": "Kobayashi-san chi no Maid Dragon - Ilulu - 1/5 - Band-Aid Style",
-  "l": "Scale figure",
-  "s": "Kobayashi-san chi no Maid Dragon",
-  "m": "Q-six",
-  "sc": "1/5 scale",
-  "r": "Dec 2026",
-  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/67e8e692-b814-4368-8928-99be41780293.jpg",
-  "imgs": [
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/67e8e692-b814-4368-8928-99be41780293.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/d2a93dc9-a79a-44fd-b358-902ba2941ac0.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/d2b1fae1-8f59-415e-9225-37f0935cb9f2.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/625e6722-734c-43c7-b37a-e6c351293a1f.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/24e0315f-282c-448f-a31b-af71a3331d90.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/69550db9-6761-4a69-a2a2-c3c8d2c35fbc.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/8a336c4b-0600-4007-815c-598cbaafc830.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/124ecd48-b869-4727-b9c7-11c5e33a7483.jpg"
-  ],
-  "url": "https://solarisjapan.com/products/kobayashi-san-chi-no-maid-dragon-ilulu-1-5-band-aid-style-q-six",
-  "pc": 1,
-  "st": "instock"
+  "st": "instock",
+  "rr": 1
  },
  {
   "n": "Zenless Zone Zero - Hoshimi Miyabi - Gift+ - 1/8 - Sparkling Wonderland Ver.",
@@ -6348,7 +6342,7 @@
   "n": "Arknights: Endfield - Perlica - 1/7",
   "l": "Scale figure",
   "s": "Arknights: Endfield",
-  "m": "Good Smile Arts Shanghai as ManufacturerGood Smile Company",
+  "m": "Good Smile Company",
   "sc": "1/7 scale",
   "r": "Jul 2027",
   "img": "https://solarisjapan.com/cdn/shop/files/3e0260e5-51e3-4146-b135-491ba4e29dad.jpg",
@@ -6407,27 +6401,6 @@
   "st": "preorder"
  },
  {
-  "n": "Original - Nanaka Shirakawa - 1/5",
-  "l": "Scale figure",
-  "s": "Original",
-  "m": "Solaris Japan",
-  "sc": "1/5 scale",
-  "r": "May 2027",
-  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/571f4fed-48d2-4ad4-80be-fa1f82d5b0ea.jpg",
-  "imgs": [
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/571f4fed-48d2-4ad4-80be-fa1f82d5b0ea.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/6de9e7e0-921f-47f8-881a-9ba1b5788c8e.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/b8077ba3-5b79-4180-b1c0-3d0676ffa0eb.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/a0390cc6-9287-4c55-8756-7db7eac7169b.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/73121ebc-77b6-44aa-889a-cd6bc1d4f600.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/9f6fc218-7a21-4b63-b131-8b1b105b1b9c.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/fd9b32ad-ff7b-452e-b60b-237db043d944.jpg"
-  ],
-  "url": "https://solarisjapan.com/products/original-nanaka-shirakawa-1-5-insight",
-  "pc": 1,
-  "st": "preorder"
- },
- {
   "n": "Angel Beats! - Tachibana Kanade - 1/6",
   "l": "Scale figure",
   "s": "Angel Beats!",
@@ -6443,28 +6416,6 @@
    "https://cdn.shopify.com/s/files/1/0318/2649/files/34b408a6-418b-46a1-8eec-8f6c18ade4bb.jpg"
   ],
   "url": "https://solarisjapan.com/products/angel-beats-tachibana-kanade-1-6-magi-arts",
-  "pc": 1,
-  "st": "preorder"
- },
- {
-  "n": "Original - Isekai no Dorei Ichi - Dark-skinned Succubus - 1/6",
-  "l": "Scale figure",
-  "s": "Original",
-  "m": "Insight",
-  "sc": "1/6 scale",
-  "r": "Jan 2027",
-  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/ec3fbce8-46eb-472d-9706-666f97ba0a5e.jpg",
-  "imgs": [
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/ec3fbce8-46eb-472d-9706-666f97ba0a5e.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/2582c84a-664c-43e8-958a-6669f8d079a9.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/1bc17750-a036-4dde-b3fe-327669f60d2e.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/8d78288c-9a93-4b1a-b3d6-2c2c9e2ba2d3.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/1a598001-2fd5-467f-985e-0143e01254e9.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/5355aefa-4579-4549-9324-0f6d26d126c8.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/4eec6999-4220-4c34-a0dd-befe9cc4be8d.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/9bc7688e-4dab-4b67-abbd-bb4981f0c96f.jpg"
-  ],
-  "url": "https://solarisjapan.com/products/original-isekai-no-dorei-ichi-dark-skinned-succubus-1-6-insight",
   "pc": 1,
   "st": "preorder"
  },
@@ -6489,31 +6440,10 @@
   "st": "preorder"
  },
  {
-  "n": "Original - Isekai no Dorei Ichi - Blue-skinned Demon - 1/6",
-  "l": "Scale figure",
-  "s": "Original",
-  "m": "Insight",
-  "sc": "1/6 scale",
-  "r": "Dec 2026",
-  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/7fd872c7-f03e-49ca-b927-3d7ef6e13dea.jpg",
-  "imgs": [
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/7fd872c7-f03e-49ca-b927-3d7ef6e13dea.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/944db52b-4b26-4e29-b08f-4dd60a786376.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/eda63c6c-2308-4931-87b2-6f2fadd7f11f.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/4c4561d6-e3b9-43bb-a18f-e3ccf1498f40.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/785c38f0-8a30-4994-9ec2-33b1ed03d356.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/e8dfaf2a-0ef7-4cd0-9922-aaa17d240dbc.jpg",
-   "https://cdn.shopify.com/s/files/1/0318/2649/files/0c625e98-8e24-4b19-af43-adab7f254669.jpg"
-  ],
-  "url": "https://solarisjapan.com/products/original-isekai-no-dorei-ichi-blue-skinned-demon-1-6-insight",
-  "pc": 1,
-  "st": "instock"
- },
- {
   "n": "Boku no Hero Academia - Mirko - Palette Masters - 1/8 - Hero Suit Ver., 2D Ver.",
   "l": "Scale figure",
   "s": "Boku no Hero Academia",
-  "m": "Bell Fine as ManufacturerTakara Tomy",
+  "m": "Bell Fine",
   "sc": "1/8 scale",
   "r": "Dec 2026",
   "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/4df2bbdc-9a3c-4b38-8e8f-ed544e433888.jpg",
@@ -6534,7 +6464,7 @@
   "n": "Duolingo - Duo - Nendoroid (#3187)",
   "l": "Nendoroid",
   "s": "Duolingo",
-  "m": "Good Smile Company, Good Smile Arts Shanghai",
+  "m": "Good Smile Company",
   "sc": "Nendoroid",
   "r": "Jun 2027",
   "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/d080da41-6e91-46b7-b25b-654660e8631a.jpg",
@@ -6593,7 +6523,7 @@
   "st": "preorder"
  },
  {
-  "n": "Umamusume: Pretty Derby - Tokai Teio - Nendoroid (#1995) - 2027 Re-release",
+  "n": "Umamusume: Pretty Derby - Tokai Teio - Nendoroid (#1995)",
   "l": "Nendoroid",
   "s": "Umamusume: Pretty Derby",
   "m": "Good Smile Company",
@@ -6608,10 +6538,11 @@
   ],
   "url": "https://solarisjapan.com/products/umamusume-pretty-derby-tokai-teio-nendoroid-1995-2027-re-release-good-smile-company",
   "pc": 1,
-  "st": "preorder"
+  "st": "preorder",
+  "rr": 1
  },
  {
-  "n": "Shingeki no Kyojin - Jean Kirstein - Nendoroid (#1383) - 2027 Re-release",
+  "n": "Shingeki no Kyojin - Jean Kirstein - Nendoroid (#1383)",
   "l": "Nendoroid",
   "s": "Shingeki no Kyojin",
   "m": "Good Smile Company",
@@ -6627,7 +6558,8 @@
   ],
   "url": "https://solarisjapan.com/products/shingeki-no-kyojin-jean-kirstein-nendoroid-1383-2027-re-release-good-smile-company",
   "pc": 1,
-  "st": "preorder"
+  "st": "preorder",
+  "rr": 1
  },
  {
   "n": "High School DxD Hero - Himejima Akeno - B-style - 1/3 - Bunny Ver.",
@@ -6728,10 +6660,10 @@
   "st": "preorder"
  },
  {
-  "n": "Arknights - Surtr - 1/7 - Liberté//Échec VER. - 2026 Re-release",
+  "n": "Arknights - Surtr - 1/7 - Liberté//Échec VER.",
   "l": "Scale figure",
   "s": "Arknights",
-  "m": "Good Smile Arts Shanghai as ManufacturerGood Smile Company",
+  "m": "Good Smile Company",
   "sc": "1/7 scale",
   "r": "Dec 2026",
   "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/942ca7cc-6846-4d71-abd5-c314bd963377.jpg",
@@ -6747,7 +6679,8 @@
   ],
   "url": "https://solarisjapan.com/products/arknights-surtr-1-7-liberte-echec-ver-2026-re-release-good-smile-arts-shanghai-good-smile-company",
   "pc": 1,
-  "st": "instock"
+  "st": "instock",
+  "rr": 1
  },
  {
   "n": "Wuthering Waves - Jinhsi - 1/7",
@@ -6775,7 +6708,7 @@
   "n": "Arknights - Logos - Nendoroid (#3142)",
   "l": "Nendoroid",
   "s": "Arknights",
-  "m": "Good Smile Arts Shanghai, Good Smile Company",
+  "m": "Good Smile Company",
   "sc": "Nendoroid",
   "r": "Jul 2027",
   "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/76a64ce6-24f0-4dcc-9599-91ef0b5508db.jpg",
@@ -6787,6 +6720,544 @@
    "https://cdn.shopify.com/s/files/1/0318/2649/files/dd594c39-438a-42d6-adcf-278f11eb7853.jpg"
   ],
   "url": "https://solarisjapan.com/products/arknights-logos-nendoroid-3142-good-smile-arts-shanghai-good-smile-company",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Genshin Impact - Skirk - Gift+ - 1/8 - Carnival Gathering Ver.",
+  "l": "Scale figure",
+  "s": "Genshin Impact",
+  "m": "Myethos",
+  "sc": "1/8 scale",
+  "r": "Jan 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/50f2f7ae-5b3b-4cf7-bf2c-84a4b3032cd8.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/50f2f7ae-5b3b-4cf7-bf2c-84a4b3032cd8.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/f4e5920a-cb02-4f63-be79-bc6946085d72.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/704aac73-1092-4f2a-ac8b-20493977b43c.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/0267e553-3d68-40d3-ad8b-ac5066a7a5bc.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/5f3bd8ee-234b-48a2-b286-003e7f714e76.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/999cccc0-6dfd-495f-8412-23bba2ef9bb9.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/df62ca7a-6747-4d47-b09e-359517f07a4d.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/78b4dcc9-4a2b-4f2a-b6ff-92b89efc02a3.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/genshin-impact-skirk-gift-1-8-carnival-gathering-ver-myethos",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Danganronpa 1 2 Reload - Celestia Ludenberg - Nendoroid (#3112)",
+  "l": "Nendoroid",
+  "s": "Danganronpa 1 2 Reload",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "Jan 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/d683d905-beb4-4f3e-a52f-a7aa09e8c90b.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/d683d905-beb4-4f3e-a52f-a7aa09e8c90b.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/3aee852c-1ed6-447e-bf67-7d0cee5295fa.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/85e6561f-620c-4612-b20b-8c120e560a7a.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/7ce21f09-4514-4425-829b-27a3969e5c18.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/danganronpa-1-2-reload-celestia-ludenberg-nendoroid-3112-good-smile-company",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Vocaloid - Akita Neru - Nendoroid (#3106)",
+  "l": "Nendoroid",
+  "s": "Vocaloid",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "Dec 2026",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/8fb6a469-af3f-406c-94f4-70b7d3d98093.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/8fb6a469-af3f-406c-94f4-70b7d3d98093.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/08ff3b02-a8cc-4431-b2bd-2712aab86523.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/6b8ee930-e933-4c8d-9e73-87b3eb76000c.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/61b6501b-4c7c-4a64-a2a2-16a22b585304.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/17b783b0-d3bc-4896-bb73-87d58585a475.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/80c4f44c-c8a4-4511-9961-8b3d5f3c865b.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/vocaloid-akita-neru-nendoroid-3106-good-smile-company",
+  "pc": 1,
+  "st": "instock"
+ },
+ {
+  "n": "Honkai: Star Rail - Mydei - Nendoroid (#3077)",
+  "l": "Nendoroid",
+  "s": "Honkai: Star Rail",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "Jun 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/71db4fc4-ce5c-4148-843c-bc20419ffc82.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/71db4fc4-ce5c-4148-843c-bc20419ffc82.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/911d32fa-b356-427c-b59b-c04be27a0a04.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/eb405364-2400-406b-94cc-bbe65f66ffc9.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/honkai-star-rail-mydei-nendoroid-3077-good-smile-company",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Helluva Boss - Loona - Pop Up Parade - L",
+  "l": "POP UP PARADE",
+  "s": "Helluva Boss",
+  "m": "Good Smile Company",
+  "sc": "POP UP PARADE",
+  "r": "Apr 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/ed9d47eb-8c92-4558-9e1a-300e4b76603a.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/ed9d47eb-8c92-4558-9e1a-300e4b76603a.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/8aafed30-502e-460a-85a5-42d586485ef9.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/57b31b5e-9398-4d5e-a548-ca9716e540df.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/helluva-boss-loona-pop-up-parade-l-good-smile-company",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "League of Legends - Ahri - Nendoroid (#3214) - K/DA Firestarter ver.",
+  "l": "Nendoroid",
+  "s": "League of Legends",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "Jul 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/4bc02bf5-58e6-485c-b035-bc6414749788.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/4bc02bf5-58e6-485c-b035-bc6414749788.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/beac3a9c-eda8-463f-87a4-6be4a3e18af9.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/d1898755-9e15-4a28-95be-197496b18195.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/ee7dcf4a-f083-458c-9148-35ad721c91df.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/a5676bd0-f246-4a00-b8f0-162c1bcde8ae.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/league-of-legends-ahri-nendoroid-3214-k-da-firestarter-ver-good-smile-company",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Zenless Zone Zero - Yixuan - Limepie - 1/8 - Trails of Ink Ver.",
+  "l": "Scale figure",
+  "s": "Zenless Zone Zero",
+  "m": "APEX Innovation",
+  "sc": "1/8 scale",
+  "r": "Aug 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/934ba1ba-1459-4cd9-9a1f-7db8ec28ac82.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/934ba1ba-1459-4cd9-9a1f-7db8ec28ac82.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/75f8370a-9c0e-4192-a513-6b0f47db6c8c.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/455c3b32-aa66-49f6-bb51-fa7b73addbd0.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/2f97334d-0565-4090-bea1-dc58286f5bfd.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/362ad428-ada9-4810-b471-0b415d83ebc7.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/2a716857-8717-4c89-979a-314c5082437c.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/68ff72f9-a607-4f4c-a07f-bdbbc5c34d1c.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/zenless-zone-zero-yixuan-limepie-1-8-trails-of-ink-ver-apex-innovation",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Umamusume: Pretty Derby - Manhattan Cafe - 1/7",
+  "l": "Scale figure",
+  "s": "Umamusume: Pretty Derby",
+  "m": "Kotobukiya",
+  "sc": "1/7 scale",
+  "r": "Jun 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/acc36174-320f-11ef-b1f4-0242ac120004.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/acc36174-320f-11ef-b1f4-0242ac120004.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/855f6f2e-320f-11ef-894f-0242ac120004.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/855f2e10-320f-11ef-b4d5-0242ac120004.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/855f5c1e-320f-11ef-a026-0242ac120004.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/855f7370-320f-11ef-904d-0242ac120004.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/umamusume-pretty-derby-manhattan-cafe-1-7-kotobukiya",
+  "pc": 1,
+  "st": "preorder",
+  "rr": 1
+ },
+ {
+  "n": "Zenless Zone Zero - Kamanosuke - Ukinami Yuzuha - 1/7",
+  "l": "Scale figure",
+  "s": "Zenless Zone Zero",
+  "m": "APEX Innovation",
+  "sc": "1/7 scale",
+  "r": "Oct 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/14d909c3-a31d-46c0-b41d-b51d408d8ac2.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/14d909c3-a31d-46c0-b41d-b51d408d8ac2.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/de4a03e4-8083-462e-aca4-5e8cb73fd5de.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/718649de-a21a-41f4-a33b-7d6041c00454.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/c10b982e-fde0-49eb-a269-8405fc8952c9.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/85740dfc-ea9d-4a93-856c-e388d32f3837.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/zenless-zone-zero-kamanosuke-ukinami-yuzuha-1-7-apex-innovation",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Needy Girl Overdose - Ame-chan - 1/7 - Candy Ver.",
+  "l": "Scale figure",
+  "s": "Needy Girl Overdose",
+  "m": "Good Smile Company",
+  "sc": "1/7 scale",
+  "r": "Jan 2028",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/bb14f611-93cf-42ea-8968-d47231262591.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/bb14f611-93cf-42ea-8968-d47231262591.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/b197e315-db40-4697-8cb9-5fd40ade9671.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/af974644-80c8-475d-814d-50f579c98afb.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/e37ccf14-1487-42c0-ad92-73c4cd9dbffe.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/needy-girl-overdose-ame-chan-1-7-candy-ver-good-smile-arts-shanghai-good-smile-company",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Arknights: Endfield - Zhuang Fangyi - 1/7",
+  "l": "Scale figure",
+  "s": "Arknights: Endfield",
+  "m": "Myethos",
+  "sc": "1/7 scale",
+  "r": "Oct 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/67cb1eec-0c55-49cd-8ecb-6d2bbe898080.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/67cb1eec-0c55-49cd-8ecb-6d2bbe898080.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/f20453d5-9e5c-483a-bead-3bd2ec667a53.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/c3945af7-61f9-4dd2-a9e7-8ff182446708.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/8ea1e738-d078-4968-9e44-e5600643ca25.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/42a72ca4-42a0-46ee-b4cd-e01704f5fd5e.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/ca906bcf-5945-4942-84e5-91da23180914.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/arknights-endfield-zhuang-fangyi-1-7-myethos",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Clannad - Botan - Fujibayashi Kyou - Nendoroid (#3191)",
+  "l": "Nendoroid",
+  "s": "Clannad",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "Jun 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/c7f8bfa5-ee85-4d93-a5e5-f6042c4ce8cc.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/c7f8bfa5-ee85-4d93-a5e5-f6042c4ce8cc.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/211d476d-a998-4061-a7ce-fe98f31ba50b.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/74874221-4199-4621-b55a-7286b320d98d.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/43ec07bd-7031-453a-b74d-15da82667bc2.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/397697ec-d1a3-4d4e-8644-242594bf5af7.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/clannad-botan-fujibayashi-kyou-nendoroid-3191-good-smile-company",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Danganronpa 1 2 Reload - Komaeda Nagito - Nendoroid (#2580)",
+  "l": "Nendoroid",
+  "s": "Danganronpa 1 2 Reload",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "Feb 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/70d6b778-b070-4eb6-983d-0e34090b3123.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/70d6b778-b070-4eb6-983d-0e34090b3123.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/e452ba8f-4a12-4f50-bbd4-7dd2dda60e2c.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/cd8032c9-fcb5-4f95-b986-188ebecf62e9.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/64ff3d19-f772-46e8-83f4-300aac1aead0.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/danganronpa-1-2-reload-komaeda-nagito-nendoroid-2580-2027-re-release-good-smile-company",
+  "pc": 1,
+  "st": "preorder",
+  "rr": 1
+ },
+ {
+  "n": "Girls' Frontline 2: Exilium - Vector - 1/7 - Molotov Bunny Ver.",
+  "l": "Scale figure",
+  "s": "Girls' Frontline 2: Exilium",
+  "m": "Kotobukiya",
+  "sc": "1/7 scale",
+  "r": "May 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/c02bf2bb-250a-4058-b9ad-96f1582f01fa.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/c02bf2bb-250a-4058-b9ad-96f1582f01fa.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/67b60515-3c39-412f-b464-33bf5b9266bd.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/0e22a463-e3a1-4790-8da5-5eaa10278613.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/8bf81714-43fb-46d7-b575-8523e98bd0fc.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/4d3d5f27-58c1-455f-b186-a248af37489d.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/35db3adc-00f5-471a-8555-fda8b29b7619.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/d8c5431d-cb84-420c-9b62-e65cca42f3f4.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/girls-frontline-2-exilium-vector-1-7-molotov-bunny-ver-kotobukiya",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Honkai: Star Rail - Yao Guang - Gift+ - 1/8",
+  "l": "Scale figure",
+  "s": "Honkai: Star Rail",
+  "m": "Myethos",
+  "sc": "1/8 scale",
+  "r": "Sep 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/f70fa8f0-d1f0-4fde-8318-d009e790ff4c.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/f70fa8f0-d1f0-4fde-8318-d009e790ff4c.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/b0daa0c3-0ebd-4d33-901f-5bc04525d16d.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/fe44dc13-d6e2-4d74-89c2-ecc549ae159e.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/f17ece75-2d5f-4a3b-beeb-c1721930c191.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/478cbaae-c15e-4530-b1d9-d19e0f310321.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/73c341f6-785a-42d5-849a-203636370cc0.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/honkai-star-rail-yao-guang-gift-1-8-myethos",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Clannad - Sakagami Tomoyo - Nendoroid (#3169)",
+  "l": "Nendoroid",
+  "s": "Clannad",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "Jun 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/c410b2b8-57a6-470d-9963-889ab8af6656.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/c410b2b8-57a6-470d-9963-889ab8af6656.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/4188fb9c-58ef-413d-8598-615419aab2ad.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/b2a5b115-4565-480b-82c0-f6059b669a7d.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/45153178-902e-4035-852e-0366eab9a215.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/7088633f-7776-40ce-88d2-2d638bd519e7.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/clannad-sakagami-tomoyo-nendoroid-3169-good-smile-company",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Honkai: Star Rail - Dan Heng - Gift+ - 1/8 - Express Travel Notes Ver.",
+  "l": "Scale figure",
+  "s": "Honkai: Star Rail",
+  "m": "Myethos",
+  "sc": "1/8 scale",
+  "r": "Oct 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/0a226cf3-6492-47ef-ad7c-4f48142f6b5b.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/0a226cf3-6492-47ef-ad7c-4f48142f6b5b.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/cad376db-904b-47c2-a59c-75703134bd1b.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/fd1e6c20-27b6-4de8-8475-a3dc9658245e.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/7150f716-47f6-49f0-8ee5-4d1ab217f39c.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/ee587425-833d-493d-8429-c58bc0fa558e.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/73b83ec2-01ef-49cf-8fb0-ad61b2ac213e.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/honkai-star-rail-dan-heng-gift-1-8-express-travel-notes-ver-myethos",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Honkai: Star Rail - Aventurine • Waveflair - 1/7",
+  "l": "Scale figure",
+  "s": "Honkai: Star Rail",
+  "m": "Myethos",
+  "sc": "1/7 scale",
+  "r": "Nov 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/528cf1a6-d027-4588-a706-06dfa37166d4.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/528cf1a6-d027-4588-a706-06dfa37166d4.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/08deb01a-6b23-4495-b85c-e7b9874226b2.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/741910c7-40c7-4b22-bb44-9bf639327d9a.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/b55cadc2-73f4-40cb-b961-447cfa8761f9.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/4b678279-0b84-48db-9a33-d75018567fa2.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/honkai-star-rail-aventurine-waveflair-1-7-myethos",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "League of Legends - Akali - Nendoroid (#3215) - K/DA Firestarter ver.",
+  "l": "Nendoroid",
+  "s": "League of Legends",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "Jul 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/c4ff8c02-80d7-406f-9b94-e025f4619654.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/c4ff8c02-80d7-406f-9b94-e025f4619654.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/1d0178e3-a142-4624-a81d-682a3b4bdee3.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/4714943a-e24f-4b52-8404-5a2e0e42b577.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/07dde41a-d22c-4356-9fd2-6093c7f973fc.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/league-of-legends-akali-nendoroid-3215-k-da-firestarter-ver-good-smile-company",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Biohazard Re:4 - Leon S. Kennedy - Nendoroid Doll",
+  "l": "Nendoroid",
+  "s": "Biohazard Re:4",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "Aug 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/05db35c5-7a54-4c0a-8660-64e8d498751a.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/05db35c5-7a54-4c0a-8660-64e8d498751a.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/30a11558-0c64-4cd8-800c-838430195645.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/abe5c015-ac08-4a58-897c-d47c3fcad36e.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/d78a4d2e-7ca5-443c-98af-92c0ce36f4e5.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/biohazard-re-4-leon-s-kennedy-nendoroid-doll-good-smile-company",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Gekijouban Mahou Shoujo Madoka★Magica: Hangyaku no Monogatari - Kaname Madoka - B-style - 1/4 - Rabbit Ears Ver.",
+  "l": "Scale figure",
+  "s": "Gekijouban Mahou Shoujo Madoka★Magica: Hangyaku no Monogatari",
+  "m": "FREEing",
+  "sc": "1/4 scale",
+  "r": "Jan 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/8f6165f5-e5d8-4e5e-b00e-93b6b1446722.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/8f6165f5-e5d8-4e5e-b00e-93b6b1446722.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/4145a37f-0282-444f-a6de-4e025323c89b.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/00e60209-4b58-4836-9682-c67d20d502c3.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/6498c755-73c2-4325-9a86-71281974b80d.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/gekijouban-mahou-shoujo-madoka-magica-hangyaku-no-monogatari-kaname-madoka-b-style-1-4-rabbit-ears-ver-2026-re-release-freeing",
+  "pc": 1,
+  "st": "preorder",
+  "rr": 1
+ },
+ {
+  "n": "Seitokai ni mo Ana wa Aru! - Michinoku Komaro - 1/5 - Gyaku Bunny Ver.",
+  "l": "Scale figure",
+  "s": "Seitokai ni mo Ana wa Aru!",
+  "m": "BellFine",
+  "sc": "1/5 scale",
+  "r": "Dec 2026",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/71b76921-a071-44bd-8d00-a4c6e8efa8f7.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/71b76921-a071-44bd-8d00-a4c6e8efa8f7.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/53c7aa79-2f90-47a7-a975-6f2fbf89039f.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/0af02080-5b18-4c75-99c2-1ae96ac00610.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/05fb5035-1c66-4330-b509-7e6ab6afdb93.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/42ed769d-86f1-4fc8-8128-2db2b7f1cfd4.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/12bfafb2-632f-439b-ae8a-5db2624e8cd3.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/seitokai-ni-mo-ana-wa-aru-michinoku-komaro-1-5-gyaku-bunny-ver-bell-fine",
+  "pc": 1,
+  "st": "instock"
+ },
+ {
+  "n": "Rosuuri Channel - Rosuuri - 1/4 - Tenshi ver.",
+  "l": "Scale figure",
+  "s": "Rosuuri Channel",
+  "m": "SIKI ANIM",
+  "sc": "1/4 scale",
+  "r": "Jul 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/96092829-aac1-4350-bc91-c2dda0a15826.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/96092829-aac1-4350-bc91-c2dda0a15826.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/dc336d4b-1ffb-49db-8ce9-42b06764016c.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/8180aef5-6ff0-4171-b839-085efabd95d5.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/0f7ed714-e179-47d4-b931-c3f2bf2a17eb.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/rosuuri-channel-rosuuri-1-4-tenshi-ver-siki-anim",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Umamusume: Pretty Derby - Agnes Tachyon - 1/7",
+  "l": "Scale figure",
+  "s": "Umamusume: Pretty Derby",
+  "m": "Alter",
+  "sc": "1/7 scale",
+  "r": "Jun 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/99cb7614-74e1-11ef-8927-0242ac120005.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/99cb7614-74e1-11ef-8927-0242ac120005.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/7965d98c-74e1-11ef-a40a-0242ac120005.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/7965e5f8-74e1-11ef-906e-0242ac120005.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/7965e972-74e1-11ef-bedf-0242ac120005.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/7965f034-74e1-11ef-b181-0242ac120005.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/umamusume-pretty-derby-agnes-tachyon-1-7-alter",
+  "pc": 1,
+  "st": "preorder",
+  "rr": 1
+ },
+ {
+  "n": "Genshin Impact - Nahida - 1/7 - Physic of Purity Ver.",
+  "l": "Scale figure",
+  "s": "Genshin Impact",
+  "m": "APEX Innovation",
+  "sc": "1/7 scale",
+  "r": "Dec 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/19557e67-158f-4fce-9363-4695b70cd710.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/19557e67-158f-4fce-9363-4695b70cd710.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/f5fe9cf9-55b6-4a62-a92c-6c1d63540775.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/eb86db93-e7c0-483e-9d32-a24b445a8b91.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/5fda32c2-3f23-4424-b479-d2a44e7d8376.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/7924d37b-c4f6-46f1-8b1a-448bd41ccc4f.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/b4b611c1-3119-45a9-99ac-1e1a84a4f100.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/genshin-impact-nahida-1-7-physic-of-purity-ver-apex-innovation",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Sora no Otoshimono - Nymph - 4-Leaves - 1/6",
+  "l": "Scale figure",
+  "s": "Sora no Otoshimono",
+  "m": "Kotobukiya",
+  "sc": "1/6 scale",
+  "r": "Jun 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/7e40a1c8-38e7-45b0-aa6f-1799ebbd7931.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/7e40a1c8-38e7-45b0-aa6f-1799ebbd7931.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/4f029afe-d1e1-4cab-872e-1cca724e4135.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/2ad9b018-5b5d-47b2-8ac6-fe9bada0adde.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/44e54e4b-faf3-4451-8787-66dec0e2f998.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/2e1dde66-816f-432b-8e3d-06cd04354f0c.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/sora-no-otoshimono-nymph-4-leaves-1-6-2027-re-release-kotobukiya",
+  "pc": 1,
+  "st": "preorder",
+  "rr": 1
+ },
+ {
+  "n": "High School DxD Hero - Himejima Akeno - 1/6 - Reverse Bunny",
+  "l": "Scale figure",
+  "s": "High School DxD Hero",
+  "m": "Honey 2",
+  "sc": "1/6 scale",
+  "r": "Apr 2027",
+  "img": "https://cdn.shopify.com/s/files/1/0318/2649/files/7864d023-bda6-4cb7-99ee-bbbf9ec522e6.jpg",
+  "imgs": [
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/7864d023-bda6-4cb7-99ee-bbbf9ec522e6.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/04d5bf9c-3b2b-4e60-bf8d-f6c77d121e67.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/969b5ba0-ae57-4b31-8dfd-8cb199cba628.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/c4fe51c2-2c8d-488c-ba48-fc056b2f03e3.jpg",
+   "https://cdn.shopify.com/s/files/1/0318/2649/files/536faa57-7759-4eb8-ac6c-ecd76dd38a77.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/high-school-dxd-hero-himejima-akeno-1-6-reverse-bunny-honey",
+  "pc": 1,
+  "st": "preorder"
+ },
+ {
+  "n": "Original - Kohane Usazuka - 1/5",
+  "l": "Scale figure",
+  "s": "Original",
+  "m": "Solaris Japan",
+  "sc": "1/5 scale",
+  "r": "May 2027",
+  "img": "https://solarisjapan.com/cdn/shop/files/aec5819c-1ff5-4036-99f4-dabb6f29a7f3.jpg",
+  "imgs": [
+   "https://solarisjapan.com/cdn/shop/files/aec5819c-1ff5-4036-99f4-dabb6f29a7f3.jpg",
+   "https://solarisjapan.com/cdn/shop/files/e68d6d5f-3949-4d81-8e79-b175fd7595f7.jpg",
+   "https://solarisjapan.com/cdn/shop/files/14cfd442-560b-42e5-9b8d-08685d64f4c7.jpg",
+   "https://solarisjapan.com/cdn/shop/files/49c8b57a-d914-4a5d-83cc-624cb52cc3cb.jpg"
+  ],
+  "url": "https://solarisjapan.com/products/original-kohane-usazuka-1-5-insight",
   "pc": 1,
   "st": "preorder"
  }
