@@ -68,13 +68,20 @@ def photo_sig(data):
             pass
     return md5, ah
 
+def _download(u):
+    try:
+        return urllib.request.urlopen(urllib.request.Request(u, headers=HDR), timeout=30).read()
+    except Exception:
+        return None
+
 def unique_photos(urls):
     """Drop photos that look the same as an earlier one (same file, or the same picture under another name)."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(6) as ex:
+        datas = list(ex.map(_download, urls))
     keep, sigs = [], []
-    for u in urls:
-        try:
-            data = urllib.request.urlopen(urllib.request.Request(u, headers=HDR), timeout=30).read()
-        except Exception:
+    for u, data in zip(urls, datas):
+        if data is None:
             keep.append(u)
             continue
         md5, ah = photo_sig(data)
@@ -215,6 +222,9 @@ for url in dict.fromkeys(urls):
             if series and fig.get("s") in ("", "POP UP PARADE"): fig["s"] = series
             print("UPDATED ", "[%s]" % line, name, "|", date or "date not found", "|", "%d photos" % len(imgs) if imgs else "NO IMG")
         else:
+            if pid_of(url) and int(pid_of(url)) < 1000000:
+                print("SKIPPED  old product (already released):", name)
+                continue
             figures.append({"n": name, "l": line, "s": series or line, "m": maker_of(line, url, page),
                             "sc": scale_of(line, name, title), "r": date or "TBA", "img": img, "imgs": imgs, "url": url})
             print("ADDED   ", "[%s]" % line, name, "|", date or "date not found", "|", "%d photos" % len(imgs) if imgs else "NO IMG")
@@ -251,7 +261,9 @@ this_month = (today.year, today.month - 1)
 kept = []
 for x in figures:
     d = ym(x.get("r"))
-    if d and d < this_month:
+    if pid_of(x.get("url")) and int(pid_of(x.get("url"))) < 1000000:
+        print("REMOVED ", x["n"], "(old product)")
+    elif d and d < this_month:
         print("REMOVED ", x["n"], "(release month passed)")
     else:
         kept.append(x)

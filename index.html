@@ -109,7 +109,7 @@ return (!t||(f.n+" "+f.s).toLowerCase().indexOf(t)>=0)&&(!ln.value||f.l===ln.val
 grid.innerHTML=list.length?"":'<div class="empty">No figures match your search.</div>';
 list.forEach(function(f){
 var c=document.createElement("div");c.className="card";
-c.innerHTML='<div class="ph">'+'<img alt="'+esc(f.n)+'" src="'+esc(f.img||('images/'+slug(f.n)+'.jpg'))+'" onerror="this.parentNode.textContent=this.getAttribute(\'data-l\')" data-l="'+esc(f.s.charAt(0))+'">'+'</div><div class="body"><div class="series">'+esc(f.s)+'</div><div class="name">'+esc(f.n)+'</div><div class="meta">'+[f.m,f.sc].filter(Boolean).map(esc).join(' · ')+'</div><div class="meta">Release: '+esc(f.r)+'</div><div class="price">Message us for price</div><div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div></div>';
+c.innerHTML='<div class="ph">'+'<img loading="lazy" alt="'+esc(f.n)+'" src="'+esc(f.img||('images/'+slug(f.n)+'.jpg'))+'" onerror="this.parentNode.textContent=this.getAttribute(\'data-l\')" data-l="'+esc(f.s.charAt(0))+'">'+'</div><div class="body"><div class="series">'+esc(f.s)+'</div><div class="name">'+esc(f.n)+'</div><div class="meta">'+[f.m,f.sc].filter(Boolean).map(esc).join(' · ')+'</div><div class="meta">Release: '+esc(f.r)+'</div><div class="price">Message us for price</div><div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div></div>';
 c.querySelectorAll("button").forEach(function(b){b.onclick=function(e){e.stopPropagation();dm(f,b.getAttribute("data-w"));};});
 c.style.cursor="pointer";c.onclick=function(){openM(f);};
 grid.appendChild(c);});
