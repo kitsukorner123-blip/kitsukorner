@@ -187,8 +187,12 @@ with open("links.txt", encoding="utf-8") as f:
 print("links in links.txt:", len(urls))
 toy = toy_dates()
 dated = set()
+skipped_old = 0
 
 for url in dict.fromkeys(urls):
+    if pid_of(url) and int(pid_of(url)) < 1000000 and not any(pid_of(x.get("url")) == pid_of(url) for x in figures):
+        skipped_old += 1  # old released product: don't even open the page
+        continue
     try:
         page = get(url)
         time.sleep(1)
@@ -237,6 +241,8 @@ for x in figures:
         if d and d != x.get("r"):
             print("DATE    ", x["n"], ":", x.get("r"), "->", d)
             x["r"] = d
+
+print("old products skipped without opening:", skipped_old)
 
 # remove duplicates: same Good Smile product number -> keep one, prefer the one with a real date
 byid, unique = {}, []
