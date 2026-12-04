@@ -14,6 +14,16 @@ def pid_of(u):
     m = re.search(r"/product/(\d+)", u or "")
     return m.group(1) if m else ""
 
+def link_key(u):
+    """One key per product, however the link was copied: Good Smile -> product number (any language,
+    with or without the name at the end), Solaris -> product name in the link (tracking bits ignored)."""
+    u = (u or "").strip()
+    m = re.search(r"goodsmile\.com/.*?/product/(\d+)", u)
+    if m: return "gs" + m.group(1)
+    m = re.search(r"solarisjapan\.com/(?:[a-z]{2}/)?products/([^/?#]+)", u)
+    if m: return "sj" + m.group(1).lower()
+    return re.sub(r"^https?://(www\.)?", "", u.split("#")[0].split("?")[0]).rstrip("/").lower()
+
 def slug(t):
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
@@ -227,13 +237,23 @@ FULL = os.environ.get("FULL") == "1"  # set FULL=1 to re-scan every figure
 
 soldout_urls = set()
 nonfig_urls = set()
-for url in dict.fromkeys(urls):
+# same product copied twice (different language, tracking text, trailing slash ...) -> keep the first one only
+seen_keys, uniq_urls = set(), []
+for u in urls:
+    k = link_key(u)
+    if k in seen_keys:
+        print("DUPLICATE LINK skipped:", u)
+        continue
+    seen_keys.add(k)
+    uniq_urls.append(u)
+print("duplicate links skipped:", len(urls) - len(uniq_urls))
+for url in uniq_urls:
     if is_solaris(url):
         url = url.split("?")[0]  # drop tracking bits such as ?oid=...&qid=...
     if pid_of(url) and int(pid_of(url)) < 1000000 and not any(pid_of(x.get("url")) == pid_of(url) for x in figures):
         skipped_old += 1  # old released product: don't even open the page
         continue
-    known = next((x for x in figures if x.get("url") == url or (pid_of(url) and pid_of(x.get("url")) == pid_of(url))), None)
+    known = next((x for x in figures if link_key(x.get("url")) == link_key(url)), None)
     if known and known.get("pc") and known.get("r") not in ("", "TBA", None) and not FULL:
         skipped_done += 1  # already scanned with a date and clean photos: nothing to check
         continue
@@ -283,7 +303,7 @@ for url in dict.fromkeys(urls):
         if not date:
             txt = re.sub(r"<[^>]+>", " ", page)
             print("   no date for", name, "- hints:", [m.strip() for m in re.findall(r".{0,30}\b20(?:26|27|28)\b.{0,30}", txt)[:3]])
-        fig = next((x for x in figures if x.get("url") == url or (pid_of(url) and pid_of(x.get("url")) == pid_of(url)) or slug(x["n"]) == slug(name)), None)
+        fig = next((x for x in figures if link_key(x.get("url")) == link_key(url) or slug(x["n"]) == slug(name)), None)
         if fig:
             fig["url"] = url
             fig["pc"] = 1
@@ -333,7 +353,7 @@ print("already scanned, skipped:", skipped_done)
 # remove duplicates: same Good Smile product number -> keep one, prefer the one with a real date
 byid, unique = {}, []
 for x in figures:
-    k = pid_of(x.get("url"))
+    k = link_key(x.get("url"))
     if not k:
         unique.append(x)
     elif k not in byid:
@@ -347,6 +367,18 @@ for x in figures:
             keep["imgs"] = x["imgs"]
         print("DUPLICATE removed:", x["n"])
 figures = unique
+
+# the same figure listed once from Good Smile and once from Solaris: warn, don't delete
+def _tokens(n):
+    n = re.sub(r"\([^()]*\)", " ", n.lower())
+    return {w for w in re.findall(r"[a-z0-9]+", n) if w not in ("scale", "figure", "pop", "up", "parade", "the", "of", "ver")}
+_gs = [x for x in figures if "goodsmile" in (x.get("url") or "")]
+_sj = [x for x in figures if "solarisjapan" in (x.get("url") or "")]
+for a in _gs:
+    ta = _tokens(a["n"])
+    for b in _sj:
+        if len(ta) >= 2 and ta <= _tokens(b["n"]):
+            print("CHECK possible duplicate (Good Smile / Solaris):", a["n"], "|", b["n"])
 
 today = datetime.date.today()
 this_month = (today.year, today.month - 1)
