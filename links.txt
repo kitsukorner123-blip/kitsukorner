@@ -1,3 +1,4 @@
 # Paste one Good Smile product page link per line (lines starting with # are ignored).
 # Example of what a link looks like: https://www.goodsmile.com/en/product/1140730/POP+UP+PARADE+Vash+the+Stampede+L+Size
 https://www.goodsmile.com/en/product/1140730/POP+UP+PARADE+Vash+the+Stampede+L+Size
+https://www.goodsmile.com/en/product/1144991/Infinity+Studio+%22Rebuild+of+Evangelion%22+Asuka+Langley+1+2+Scale
