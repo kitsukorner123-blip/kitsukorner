@@ -39,9 +39,20 @@ def title_of(page):
         t = H.unescape(m.group(1)).strip() if m else ""
     return t
 
+RERELEASE = r"(?:\(?\b(?:19|20)\d\d\s+)?\(?\bre[- ]?(?:release|issue|run)d?\b\)?"
+
+def strip_rerelease(t):
+    """Remove "2027 Re-release", "(Rerelease)", "Reissue" ... from the start or end of a name."""
+    t = re.sub(r"(?i)^\s*\[?" + RERELEASE + r"\]?\s*[-:]?\s*", "", t)
+    t = re.sub(r"(?i)\s*[-:|]?\s*\[?" + RERELEASE + r"\]?\s*$", "", t)
+    return t.strip(" -")
+
+def is_rerelease(t):
+    return bool(re.search(r"(?i)\bre[- ]?(?:release|issue|run)d?\b", t or ""))
+
 def clean_name(t):
     t = re.sub(r"\s*(?:｜|\s\|\s).*$", "", t).strip()
-    t = re.sub(r"^\(?Rerelease\)?\s*", "", t)
+    t = strip_rerelease(t)
     return re.sub(r"^POP UP PARADE\s+", "", t).strip()
 
 NOT_FIGURE = r"\b(plush|plushie|acrylic|keychain|key chain|can badge|badge|sticker|mug|poster|tapestry|towel|cushion|pouch|rubber strap|charm|plastic model|model kit|moderoid|figure-rise|gashapon|blind box|clear file|tote|t-shirt|playmat|artbook|art book|dakimakura|trading card|booster|nendoroid more|parts)\b"
@@ -412,6 +423,8 @@ for url in uniq_urls:
             fig["pc"] = 1
             fig["l"] = line
             if img: fig["img"] = img
+            if is_rerelease(title): fig["rr"] = 1
+            else: fig.pop("rr", None)
             if imgs and (len(imgs) > 1 or not fig.get("imgs")): fig["imgs"] = imgs
             if date:
                 fig["r"] = date
@@ -427,7 +440,7 @@ for url in uniq_urls:
                 continue
             figures.append({"n": name, "l": line, "s": series or line, "m": maker,
                             "sc": scale_of(line, name, title), "r": date or "TBA", "img": img, "imgs": imgs, "url": url, "pc": 1,
-                            "st": status})
+                            "st": status, **({"rr": 1} if is_rerelease(title) else {})})
             print("ADDED   ", "[%s]" % line, name, "|", date or "date not found", "|", "%d photos" % len(imgs) if imgs else "NO IMG")
     except Exception as e:
         print("FAIL    ", url, e)
@@ -485,6 +498,11 @@ for a in _gs:
 
 for x in figures:
     x["m"] = clean_maker(x.get("m"))
+    _n = strip_rerelease(x["n"])
+    if _n and _n != x["n"]:
+        print("RENAMED ", x["n"], "->", _n)
+        x["n"] = _n
+        x["rr"] = 1
 today = datetime.date.today()
 this_month = (today.year, today.month - 1)
 kept = []
