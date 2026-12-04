@@ -67,7 +67,10 @@
   "r": "Jun 2027",
   "img": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1140730/ba52d44996cef3f12f0ef5365a2baddd.jpg",
   "url": "https://www.goodsmile.com/en/product/1140730/POP+UP+PARADE+Vash+the+Stampede+L+Size",
-  "l": "POP UP PARADE"
+  "l": "POP UP PARADE",
+  "imgs": [
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1140730/ba52d44996cef3f12f0ef5365a2baddd.jpg"
+  ]
  },
  {
   "n": "SP Guts [Berserker -Sane-]",
@@ -117,6 +120,9 @@
   "sc": "1/2 scale",
   "r": "TBA",
   "img": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144991/qUSyzTtagFeJBXA13chk0WREH6bvwGdC.jpg",
-  "url": "https://www.goodsmile.com/en/product/1144991/Infinity+Studio+%22Rebuild+of+Evangelion%22+Asuka+Langley+1+2+Scale"
+  "url": "https://www.goodsmile.com/en/product/1144991/Infinity+Studio+%22Rebuild+of+Evangelion%22+Asuka+Langley+1+2+Scale",
+  "imgs": [
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144991/qUSyzTtagFeJBXA13chk0WREH6bvwGdC.jpg"
+  ]
  }
 ]
