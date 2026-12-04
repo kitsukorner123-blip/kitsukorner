@@ -46,6 +46,14 @@ def clean_name(t):
 
 NOT_FIGURE = r"\b(plush|plushie|acrylic|keychain|key chain|can badge|badge|sticker|mug|poster|tapestry|towel|cushion|pouch|rubber strap|charm|plastic model|model kit|moderoid|figure-rise|gashapon|blind box|clear file|tote|t-shirt|playmat|artbook|art book|dakimakura|trading card|booster|nendoroid more|parts)\b"
 
+# adult content: only explicit markers in the name, link or short description (not series or character names)
+ADULT = r"(?<![a-z0-9])(futanari|futa|nsfw|r-?18|r-?18g|hentai|uncensored|nude|erotic|lewd|oppai|adults? only|adult ver(?:sion)?\.?|18\s?\+|18\+ only)(?![a-z0-9])"
+
+def is_adult(*texts):
+    t = " ".join(x or "" for x in texts).lower().replace("_", " ").replace("-", " ")
+    t = re.sub(r"r 18", "r18", t)
+    return bool(re.search(ADULT, t))
+
 def line_of(t, url):
     tl = t.lower()
     if "pop up parade" in tl: return "POP UP PARADE"
@@ -325,6 +333,10 @@ for url in uniq_urls:
             print("SKIPPED  not a figure:", name)
             nonfig_urls.add(url)
             continue
+        if is_adult(title, name, url, meta(page, "og:description")):
+            print("SKIPPED  adult content:", name)
+            nonfig_urls.add(url)
+            continue
         line = line_of(title, url)
         if line == "Other":  # no "Other" section: only figures that fit a section stay
             print("SKIPPED  no section (Other):", name)
@@ -453,6 +465,8 @@ for x in figures:
         print("REMOVED ", x["n"], "(no section: Other)")
     elif is_amiami(x.get("url")):
         print("REMOVED ", x["n"], "(AmiAmi shop link)")
+    elif is_adult(x["n"], x.get("url"), x.get("s")):
+        print("REMOVED ", x["n"], "(adult content)")
     elif re.search(NOT_FIGURE, x["n"].lower()) or x.get("url") in nonfig_urls:
         print("REMOVED ", x["n"], "(not a figure)")
     elif x.get("url") in soldout_urls:
