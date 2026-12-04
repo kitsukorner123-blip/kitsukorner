@@ -1,6 +1,7 @@
-"""Reads links.txt (one Good Smile product page link per line) and updates figures.json
-with each figure's name, series, release date and main picture, taken from Good Smile's own page.
-Figures whose release month has passed are removed. Prints one line per link."""
+"""Reads links.txt (one product page link per line) and updates figures.json with each
+figure's name, line (POP UP PARADE, Nendoroid, figma, scale figure, S.H.Figuarts, Ichiban Kuji),
+series, release date and main picture. Works best with Good Smile pages; other sites are read
+from their standard page tags and may give less. Removes figures whose release month has passed."""
 import datetime, html as H, json, re, time, urllib.request
 
 HDR = {"User-Agent": "Mozilla/5.0 (KitsuKorner catalog updater)"}
@@ -25,15 +26,36 @@ def title_of(page):
     return t
 
 def clean_name(t):
-    t = re.sub(r"\s*[｜|].*$", "", t).strip()
+    t = re.sub(r"\s*(?:｜|\s\|\s).*$", "", t).strip()
     t = re.sub(r"^\(?Rerelease\)?\s*", "", t)
     return re.sub(r"^POP UP PARADE\s+", "", t).strip()
 
+def line_of(t, url):
+    tl = t.lower()
+    if "pop up parade" in tl: return "POP UP PARADE"
+    if "nendoroid" in tl: return "Nendoroid"
+    if re.search(r"\bfigma\b", tl): return "figma"
+    if "figuarts" in tl: return "S.H.Figuarts"
+    if "ichiban" in tl or "一番くじ" in t or "1kuji" in url: return "Ichiban Kuji"
+    if re.search(r"\b1/\d{1,2}\b", t) or "scale figure" in tl: return "Scale figure"
+    return "Other"
+
+def maker_of(line, url, page):
+    if "goodsmile" in url: return "Good Smile Company"
+    if line in ("S.H.Figuarts", "Ichiban Kuji"): return "Bandai Spirits"
+    return meta(page, "og:site_name") or "Other"
+
+def scale_of(line, name, title):
+    if line == "POP UP PARADE":
+        return "POP UP PARADE L" if "L Size" in name else "POP UP PARADE SP" if name.startswith("SP ") else "POP UP PARADE"
+    r = re.search(r"\b1/\d{1,2}\b", title)
+    return (r.group(0) + " scale") if r else line
+
 def release(page):
     m = re.search(r"Shipping\s*(\d{2})/(\d{4})", page) or re.search(r"Release Date:?\s*(\d{2})/(\d{4})", page)
-    if m:
-        return "%s %s" % (MON[int(m.group(1)) - 1], m.group(2)) if 1 <= int(m.group(1)) <= 12 else ""
-    m = re.search(r"Release Date\s*(\d{4})/(\d{2})", page)
+    if m and 1 <= int(m.group(1)) <= 12:
+        return "%s %s" % (MON[int(m.group(1)) - 1], m.group(2))
+    m = re.search(r"Release Date\s*(\d{4})/(\d{2})", page) or re.search(r"(20\d\d)年\s*(\d{1,2})月", page)
     if m and 1 <= int(m.group(2)) <= 12:
         return "%s %s" % (MON[int(m.group(2)) - 1], m.group(1))
     return ""
@@ -42,12 +64,8 @@ def ym(r):
     m = re.search(r"([A-Z][a-z]{2}) (\d{4})", r or "")
     return (int(m.group(2)), MON.index(m.group(1))) if m and m.group(1) in MON else None
 
-def scale_of(name):
-    return "POP UP PARADE L" if "L Size" in name else "POP UP PARADE SP" if name.startswith("SP ") else "POP UP PARADE"
-
 def toy_dates():
-    """Release dates from the toy-people.com POP UP PARADE news page (used when Good Smile's page has none).
-    Each announcement on that page shows its title and a "Scheduled Release" date."""
+    """Release dates for POP UP PARADE from the toy-people.com news page (used when the product page has none)."""
     out = []
     try:
         listing = get("https://www.toy-people.com/en/?tag=pop-up-parade")
@@ -73,6 +91,8 @@ def toy_date_for(name, toy):
 
 with open("figures.json", encoding="utf-8") as f:
     figures = json.load(f)
+for x in figures:
+    x.setdefault("l", "POP UP PARADE")
 with open("links.txt", encoding="utf-8") as f:
     urls = [l.strip() for l in f if l.strip().startswith("http")]
 print("links in links.txt:", len(urls))
@@ -83,36 +103,39 @@ for url in dict.fromkeys(urls):
     try:
         page = get(url)
         time.sleep(1)
-        name = clean_name(title_of(page))
+        title = title_of(page)
+        name = clean_name(title)
         if not name:
             print("NO-NAME ", url)
             continue
+        line = line_of(title, url)
         img = meta(page, "og:image")
         img = "" if "ogp.png" in img else img
         s = re.search(r"search_title=\d+[\"'][^>]*>([^<]+)<", page)
         series = H.unescape(s.group(1)).strip() if s else ""
-        date = release(page) or toy_date_for(name, toy)
+        date = release(page) or (toy_date_for(name, toy) if line == "POP UP PARADE" else "")
         if not date:
             txt = re.sub(r"<[^>]+>", " ", page)
             print("   no date for", name, "- hints:", [m.strip() for m in re.findall(r".{0,30}\b20(?:26|27|28)\b.{0,30}", txt)[:3]])
         fig = next((x for x in figures if x.get("url") == url or slug(x["n"]) == slug(name)), None)
         if fig:
             fig["url"] = url
+            fig["l"] = line
             if img: fig["img"] = img
             if date:
                 fig["r"] = date
                 dated.add(slug(fig["n"]))
             if series and fig.get("s") in ("", "POP UP PARADE"): fig["s"] = series
-            print("UPDATED ", name, "|", date or "date not found", "|", "img" if img else "NO IMG")
+            print("UPDATED ", "[%s]" % line, name, "|", date or "date not found", "|", "img" if img else "NO IMG")
         else:
-            figures.append({"n": name, "s": series or "POP UP PARADE", "m": "Good Smile Company",
-                            "sc": scale_of(name), "r": date or "TBA", "img": img, "url": url})
-            print("ADDED   ", name, "|", date or "date not found", "|", "img" if img else "NO IMG")
+            figures.append({"n": name, "l": line, "s": series or line, "m": maker_of(line, url, page),
+                            "sc": scale_of(line, name, title), "r": date or "TBA", "img": img, "url": url})
+            print("ADDED   ", "[%s]" % line, name, "|", date or "date not found", "|", "img" if img else "NO IMG")
     except Exception as e:
         print("FAIL    ", url, e)
 
 for x in figures:
-    if slug(x["n"]) not in dated:
+    if x.get("l") == "POP UP PARADE" and slug(x["n"]) not in dated:
         d = toy_date_for(x["n"], toy)
         if d and d != x.get("r"):
             print("DATE    ", x["n"], ":", x.get("r"), "->", d)

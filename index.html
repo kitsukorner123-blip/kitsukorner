@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KitsuKorner – Upcoming POP UP PARADE Figures</title>
+<title>KitsuKorner – Upcoming Anime Figures</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#fbf6ee;--card:#fff;--ink:#2a1a1a;--muted:#7a6a6a;--line:#eadfd0;--red:#c8202f;--gold:#d99a1f;--ph1:#f3d9c2;--ph2:#f0b9a8}
@@ -38,10 +38,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 30px;m
 <body>
 <header>
 <h1>KITSU KORNER</h1>
-<p>Upcoming Good Smile POP UP PARADE figures. See something you like? Send us a message on Instagram or TikTok and we’ll take your pre-order.</p>
+<p>Upcoming anime figures and Ichiban Kuji. See something you like? Send us a message on Instagram or TikTok and we’ll take your pre-order.</p>
 </header>
 <div class="bar">
 <input id="q" type="search" placeholder="Search figure or series">
+<select id="ln"><option value="">All lines</option></select>
 <select id="mf"><option value="">All manufacturers</option></select>
 <select id="mo"><option value="">All release dates</option></select>
 </div>
@@ -58,9 +59,11 @@ var FIGURES = [];
 function boot(){
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function key(r){var m=r.match(/([A-Z][a-z]{2}) (\d{4})/);return m?m[2]+"-"+("0"+(MON.indexOf(m[1])+1)).slice(-2):"9999";}
-var grid=document.getElementById("grid"),q=document.getElementById("q"),mf=document.getElementById("mf"),mo=document.getElementById("mo");
+var grid=document.getElementById("grid"),q=document.getElementById("q"),mf=document.getElementById("mf"),mo=document.getElementById("mo"),ln=document.getElementById("ln");
+FIGURES.forEach(function(x){x.l=x.l||"POP UP PARADE";});
 FIGURES.sort(function(a,b){return key(a.r)<key(b.r)?-1:key(a.r)>key(b.r)?1:0;});
 function uniq(f){var o=[];FIGURES.forEach(function(x){var v=f(x);if(o.indexOf(v)<0)o.push(v);});return o;}
+uniq(function(x){return x.l;}).sort().forEach(function(v){ln.add(new Option(v,v));});
 uniq(function(x){return x.m;}).sort().forEach(function(v){mf.add(new Option(v,v));});
 uniq(function(x){return x.r;}).forEach(function(v){mo.add(new Option(v,v));});
 function toast(t){var e=document.getElementById("toast");e.textContent=t;e.className="on";setTimeout(function(){e.className="";},3200);}
@@ -74,15 +77,15 @@ function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function render(){
 var t=q.value.trim().toLowerCase(),list=FIGURES.filter(function(f){
-return (!t||(f.n+" "+f.s).toLowerCase().indexOf(t)>=0)&&(!mf.value||f.m===mf.value)&&(!mo.value||f.r===mo.value);});
+return (!t||(f.n+" "+f.s).toLowerCase().indexOf(t)>=0)&&(!ln.value||f.l===ln.value)&&(!mf.value||f.m===mf.value)&&(!mo.value||f.r===mo.value);});
 grid.innerHTML=list.length?"":'<div class="empty">No figures match your search.</div>';
 list.forEach(function(f){
 var c=document.createElement("div");c.className="card";
-c.innerHTML='<div class="ph">'+'<img alt="'+esc(f.n)+'" src="'+esc(f.img||('images/'+slug(f.n)+'.jpg'))+'" onerror="this.parentNode.textContent=this.getAttribute(\'data-l\')" data-l="'+esc(f.s.charAt(0))+'">'+'</div><div class="body"><div class="series">'+esc(f.s)+'</div><div class="name">'+esc(f.n)+'</div><div class="meta">'+esc(f.m)+' · '+esc(f.sc)+'</div><div class="meta">Release: '+esc(f.r)+'</div><div class="price">Message us for price</div><div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div></div>';
+c.innerHTML='<div class="ph">'+'<img alt="'+esc(f.n)+'" src="'+esc(f.img||('images/'+slug(f.n)+'.jpg'))+'" onerror="this.parentNode.textContent=this.getAttribute(\'data-l\')" data-l="'+esc(f.s.charAt(0))+'">'+'</div><div class="body"><div class="series">'+esc(f.s)+'</div><div class="name">'+esc(f.n)+'</div><div class="meta">'+[f.m,f.sc].filter(Boolean).map(esc).join(' · ')+'</div><div class="meta">Release: '+esc(f.r)+'</div><div class="price">Message us for price</div><div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div></div>';
 c.querySelectorAll("button").forEach(function(b){b.onclick=function(){dm(f,b.getAttribute("data-w"));};});
 grid.appendChild(c);});
 }
-[q,mf,mo].forEach(function(e){e.addEventListener("input",render);});
+[q,ln,mf,mo].forEach(function(e){e.addEventListener("input",render);});
 render();
 }
 fetch("figures.json").then(function(r){return r.json();}).then(function(d){FIGURES=d;boot();}).catch(function(){document.getElementById("grid").innerHTML='<div class="empty">Could not load figures.</div>';});
