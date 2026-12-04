@@ -47,12 +47,35 @@ def clean_name(t):
 NOT_FIGURE = r"\b(plush|plushie|acrylic|keychain|key chain|can badge|badge|sticker|mug|poster|tapestry|towel|cushion|pouch|rubber strap|charm|plastic model|model kit|moderoid|figure-rise|gashapon|blind box|clear file|tote|t-shirt|playmat|artbook|art book|dakimakura|trading card|booster|nendoroid more|parts)\b"
 
 # adult content: only explicit markers in the name, link or short description (not series or character names)
-ADULT = r"(?<![a-z0-9])(futanari|futa|nsfw|r-?18|r-?18g|hentai|uncensored|nude|erotic|lewd|oppai|adults? only|adult ver(?:sion)?\.?|18\s?\+|18\+ only)(?![a-z0-9])"
+ADULT = r"(?<![a-z0-9])(futanari|futa|nsfw|r-?18|r-?18g|hentai|uncensored|censored|censor|censorship|white censor(?:ed)?|nude|erotic|lewd|oppai|adults? only|adult ver(?:sion)?\.?|18\s?\+|18\+ only)(?![a-z0-9])"
 
 def is_adult(*texts):
     t = " ".join(x or "" for x in texts).lower().replace("_", " ").replace("-", " ")
     t = re.sub(r"r 18", "r18", t)
     return bool(re.search(ADULT, t))
+
+# blocked.txt: figures you never want (part of the name or link, one per line, # for notes)
+BLOCKED, BLOCKED_MAKERS = [], []
+try:
+    with open("blocked.txt", encoding="utf-8") as _f:
+        for _l in _f:
+            _l = _l.strip()
+            if not _l or _l.startswith("#"):
+                continue
+            if _l.lower().startswith("maker:"):  # "maker: Insight" blocks every figure from that brand
+                BLOCKED_MAKERS.append(slug(_l[6:]))
+            else:
+                BLOCKED.append(slug(_l))
+except FileNotFoundError:
+    pass
+
+def maker_blocked(m):
+    t = slug(m or "")
+    return bool(t) and any(t == b or t.startswith(b + "-") for b in BLOCKED_MAKERS)
+
+def is_blocked(*texts):
+    t = slug(" ".join(x or "" for x in texts))
+    return any(b and b in t for b in BLOCKED)
 
 def line_of(t, url):
     tl = t.lower()
@@ -333,6 +356,10 @@ for url in uniq_urls:
             print("SKIPPED  not a figure:", name)
             nonfig_urls.add(url)
             continue
+        if is_blocked(title, name, url):
+            print("SKIPPED  blocked.txt:", name)
+            nonfig_urls.add(url)
+            continue
         if is_adult(title, name, url, meta(page, "og:description")):
             print("SKIPPED  adult content:", name)
             nonfig_urls.add(url)
@@ -347,6 +374,10 @@ for url in uniq_urls:
         sol = is_solaris(url)
         if sol:
             info = solaris_info(page)
+            if maker_blocked(info["maker"]):
+                print("SKIPPED  blocked brand (%s):" % info["maker"], name)
+                nonfig_urls.add(url)
+                continue
             name = re.sub(r"\s*\([^()]*\)\s*$", "", name)  # drop the "(Brand)" at the end
             if info["soldout"]:
                 print("SKIPPED  sold out (brand new):", name)
@@ -465,6 +496,10 @@ for x in figures:
         print("REMOVED ", x["n"], "(no section: Other)")
     elif is_amiami(x.get("url")):
         print("REMOVED ", x["n"], "(AmiAmi shop link)")
+    elif maker_blocked(x.get("m")):
+        print("REMOVED ", x["n"], "(blocked brand: %s)" % x.get("m"))
+    elif is_blocked(x["n"], x.get("url")):
+        print("REMOVED ", x["n"], "(blocked.txt)")
     elif is_adult(x["n"], x.get("url"), x.get("s")):
         print("REMOVED ", x["n"], "(adult content)")
     elif re.search(NOT_FIGURE, x["n"].lower()) or x.get("url") in nonfig_urls:
