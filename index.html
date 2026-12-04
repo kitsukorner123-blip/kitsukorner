@@ -120,7 +120,7 @@ FIGURES.forEach(function(x){x.l=x.l||"POP UP PARADE";});
 FIGURES.sort(function(a,b){return key(a.r)<key(b.r)?-1:key(a.r)>key(b.r)?1:0;});
 function uniq(f){var o=[];FIGURES.forEach(function(x){var v=f(x);if(o.indexOf(v)<0)o.push(v);});return o;}
 uniq(function(x){return x.l;}).sort().forEach(function(v){ln.add(new Option(v,v));});
-uniq(function(x){return x.m;}).sort().forEach(function(v){mf.add(new Option(v,v));});
+uniq(function(x){return x.m;}).sort().forEach(function(v){if(v)mf.add(new Option(v,v));});
 uniq(function(x){return x.r;}).forEach(function(v){mo.add(new Option(v,v));});
 var ORDER=["POP UP PARADE","Nendoroid","figma","Scale figure","S.H.Figuarts","Ichiban Kuji","Other"];
 var LAB={"POP UP PARADE":"POP UP PARADE","Nendoroid":"Nendoroids","figma":"figma","Scale figure":"Scale figures","S.H.Figuarts":"S.H.Figuarts","Ichiban Kuji":"Ichiban Kuji","Other":"Other"};

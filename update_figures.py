@@ -218,6 +218,15 @@ def _norm_photo(u):
 def _photo_ok(u):
     return bool(re.search(r"\.(?:jpg|jpeg|png|webp)$", u, re.I)) and not re.search(r"logo|icon|badge|payment|banner|favicon|sprite|placeholder", u, re.I)
 
+def solaris_vendor(url):
+    """Brand from the shop's own product data (the "vendor" field), used when the details box has none."""
+    try:
+        base = (url or "").split("?")[0].split("#")[0].rstrip("/")
+        v = str(json.loads(get(base + ".js")).get("vendor") or "").strip()
+        return "" if re.search(r"(?i)solaris", v) else v
+    except Exception:
+        return ""
+
 def solaris_photos(page, img, url=""):
     """All photos of one Solaris product, first photo first. Tries (1) the shop's own product data
     (<product link>.js), (2) the product data inside the page, (3) photo links in the page code that
@@ -418,7 +427,7 @@ for url in uniq_urls:
         if sol:
             date = info["date"]
             series = title.split(" - ")[0].strip()
-            maker = clean_maker(info["maker"]) or "Solaris Japan"
+            maker = clean_maker(info["maker"]) or clean_maker(solaris_vendor(url))  # no brand found -> left empty, never "Solaris Japan"
             now = datetime.date.today()
             d0 = ym(date)
             status = "preorder" if d0 and d0 > (now.year, now.month - 1) else "instock"
@@ -444,7 +453,7 @@ for url in uniq_urls:
             if series and fig.get("s") in ("", "POP UP PARADE"): fig["s"] = series
             if sol:
                 fig["st"] = status
-                fig["m"] = clean_maker(maker)
+                if maker or fig.get("m", "").lower() == "solaris japan": fig["m"] = clean_maker(maker)
             print("UPDATED ", "[%s]" % line, name, "|", date or "date not found", "|", "%d photos" % len(imgs) if imgs else "NO IMG")
         else:
             if pid_of(url) and int(pid_of(url)) < 1000000:
@@ -510,6 +519,8 @@ for a in _gs:
 
 for x in figures:
     x["m"] = clean_maker(x.get("m"))
+    if x["m"].lower() == "solaris japan":  # the shop is not a manufacturer
+        x["m"] = ""
     _n = strip_rerelease(x["n"])
     if _n and _n != x["n"]:
         print("RENAMED ", x["n"], "->", _n)
