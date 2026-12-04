@@ -46,7 +46,8 @@ def line_of(t, url):
 
 
 def gallery(page, img, url):
-    """Collect every photo of the product, main picture first."""
+    """All photos of the product. The main picture (og:image) is usually a copy of the first
+    gallery photo under another file name, so it is dropped when the page has its own gallery."""
     txt = page.replace("\\/", "/").replace("\\u002F", "/").replace("\\u002f", "/").replace("&amp;", "&")
     found = []
     pid = re.search(r"/product/image/(\d+)/", img or "")
@@ -54,23 +55,20 @@ def gallery(page, img, url):
         base = img.split("product/image/")[0]
         for fn in re.findall(r"product/image/%s/([\w.-]+\.(?:jpg|jpeg|png|webp))" % pid.group(1), txt):
             found.append(base + "product/image/%s/%s" % (pid.group(1), fn))
-    # same folder as the main picture (other sites)
-    if img and "/" in img:
+    elif img and "/" in img:  # other websites: pictures in the same folder as the main picture
         folder = re.escape(img.rsplit("/", 1)[0] + "/")
         found += re.findall(r"%s[\w.-]+\.(?:jpg|jpeg|png|webp)" % folder, txt)
-    # extra tags: twitter:image, JSON-LD "image" lists
-    for m in re.finditer(r'<meta[^>]+(?:name|property)=["\'](?:twitter:image|og:image)["\'][^>]+content=["\']([^"\']+)', txt):
-        found.append(m.group(1))
-    for m in re.finditer(r'"image"\s*:\s*(\[[^\]]*\]|"[^"]+")', txt):
-        found += re.findall(r'https?://[^"\s]+\.(?:jpg|jpeg|png|webp)', m.group(1))
+    main = img.rsplit("/", 1)[-1].lower() if img else ""
     out, seen = [], set()
-    for u in ([img] if img else []) + found:
-        u = H.unescape(u).split("?")[0] if "?" in u and "goodsmile" not in u else H.unescape(u)
+    for u in found:
+        u = H.unescape(u)
         key = u.rsplit("/", 1)[-1].lower()
-        if u.startswith("http") and key not in seen and "ogp.png" not in u and "logo" not in key:
+        if key != main and key not in seen and "ogp.png" not in key and "logo" not in key:
             seen.add(key)
             out.append(u)
-    return out[:10]
+    if out:
+        return out[:10]
+    return [img] if img else []
 
 _debugged = []
 def debug_page(page, name):
