@@ -10,6 +10,10 @@ MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "No
 def get(u):
     return urllib.request.urlopen(urllib.request.Request(u, headers=HDR), timeout=30).read().decode("utf-8", "ignore")
 
+def pid_of(u):
+    m = re.search(r"/product/(\d+)", u or "")
+    return m.group(1) if m else ""
+
 def slug(t):
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
@@ -146,7 +150,7 @@ for url in dict.fromkeys(urls):
         if not date:
             txt = re.sub(r"<[^>]+>", " ", page)
             print("   no date for", name, "- hints:", [m.strip() for m in re.findall(r".{0,30}\b20(?:26|27|28)\b.{0,30}", txt)[:3]])
-        fig = next((x for x in figures if x.get("url") == url or slug(x["n"]) == slug(name)), None)
+        fig = next((x for x in figures if x.get("url") == url or (pid_of(url) and pid_of(x.get("url")) == pid_of(url)) or slug(x["n"]) == slug(name)), None)
         if fig:
             fig["url"] = url
             fig["l"] = line
@@ -170,6 +174,24 @@ for x in figures:
         if d and d != x.get("r"):
             print("DATE    ", x["n"], ":", x.get("r"), "->", d)
             x["r"] = d
+
+# remove duplicates: same Good Smile product number -> keep one, prefer the one with a real date
+byid, unique = {}, []
+for x in figures:
+    k = pid_of(x.get("url"))
+    if not k:
+        unique.append(x)
+    elif k not in byid:
+        byid[k] = x
+        unique.append(x)
+    else:
+        keep = byid[k]
+        if keep.get("r") in ("", "TBA", None) and x.get("r") not in ("", "TBA", None):
+            keep["r"] = x["r"]
+        if len(x.get("imgs") or []) > len(keep.get("imgs") or []):
+            keep["imgs"] = x["imgs"]
+        print("DUPLICATE removed:", x["n"])
+figures = unique
 
 today = datetime.date.today()
 this_month = (today.year, today.month - 1)
