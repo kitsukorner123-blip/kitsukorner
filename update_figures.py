@@ -161,27 +161,63 @@ def solaris_info(page):
     b = re.search(r"\bFranchise .+? Brand (?!New\b)(.+?) (?:Release Date|Type|Dimensions|Material)\b", t) or \
         re.search(r"\bBrand (?!New\b)(.+?) (?:Release Date|Type|Dimensions|Material)\b", t)
     d = re.search(r"\bRelease Date (?:\d{1,2}\. )?([A-Z][a-z]{2})\.? (\d{4})", t)
-    maker = b.group(1).strip() if b and len(b.group(1)) <= 40 else ""
+    maker = b.group(1).strip() if b and len(b.group(1)) <= 80 else ""
     date = "%s %s" % (d.group(1), d.group(2)) if d and d.group(1) in MON else ""
     return {"maker": maker, "date": date, "soldout": "Brand New - Sold Out" in t}
 
-def solaris_photos(page, img):
-    """All photos of one Solaris product, first photo first. Handles NAME_01, NAME_02 ... file names
-    and the random-looking file names (uuid) that newer products use."""
-    txt = page.replace("\\/", "/")
-    fn = (img or "").split("?")[0].rsplit("/", 1)[-1]
+def _norm_photo(u):
+    """Full-size link of a Shopify photo: https, no ?v=..., no _900x / _1024x1024 size ending."""
+    u = (u or "").replace("\\/", "/").replace("\\u0026", "&").strip().strip("\"'")
+    if u.startswith("//"): u = "https:" + u
+    if u.startswith("/"): u = "https://solarisjapan.com" + u
+    u = u.split("?")[0]
+    return re.sub(r"_(?:\d{2,4}x\d{0,4}|\d{2,4}x|pico|icon|thumb|small|compact|medium|large|grande|master)(?=\.(?:jpg|jpeg|png|webp)$)", "", u, flags=re.I)
+
+def _photo_ok(u):
+    return bool(re.search(r"\.(?:jpg|jpeg|png|webp)$", u, re.I)) and not re.search(r"logo|icon|badge|payment|banner|favicon|sprite|placeholder", u, re.I)
+
+def solaris_photos(page, img, url=""):
+    """All photos of one Solaris product, first photo first. Tries (1) the shop's own product data
+    (<product link>.js), (2) the product data inside the page, (3) photo links in the page code that
+    share the main photo's name pattern. Keeps whichever finds the most."""
+    cands = []
+    # 1. Shopify product data: lists every photo of the product
+    try:
+        base = (url or "").split("?")[0].split("#")[0].rstrip("/")
+        if base and "/products/" in base:
+            data = json.loads(get(base + ".js"))
+            imgs = data.get("images") or []
+            cands.append([_norm_photo(i if isinstance(i, str) else (i or {}).get("src", "")) for i in imgs])
+            cands.append([_norm_photo((m or {}).get("src", "")) for m in (data.get("media") or []) if (m or {}).get("media_type", "image") == "image"])
+    except Exception as e:
+        print("   solaris product data not available:", e)
+    txt = page.replace("\\/", "/").replace("\\u0026", "&")
+    # 2. photo lists inside the page (JSON-LD "image", "images": [...], "featured_image" ...)
+    for blk in re.findall(r"\"(?:images|image|media)\"\s*:\s*\[(.*?)\]", txt, re.S):
+        cands.append([_norm_photo(u) for u in re.findall(r"(?:https?:)?//[^\"'\s,\\]+?\.(?:jpg|jpeg|png|webp)(?:\?[^\"'\s,\\]*)?|\"src\"\s*:\s*\"([^\"]+)\"", blk) if u] or
+                     [_norm_photo(u) for u in re.findall(r"(?:https?:)?//[^\"'\s,\\]+?\.(?:jpg|jpeg|png|webp)", blk)])
+    # 3. same-name numbered photos, or same-batch random names
+    fn = _norm_photo(img).rsplit("/", 1)[-1]
     found = {}
     m = re.match(r"([\w%-]+?)_\d+\.(?:jpg|jpeg|png|webp)$", fn)
     u = re.match(r"([0-9a-f]{8})-([0-9a-f]{4}-[0-9a-f]{4})-[0-9a-f]{4}-[0-9a-f]{12}\.(?:jpg|jpeg|png|webp)$", fn)
     if m:
         for folder, f, n in re.findall(r"cdn/shop/(products|files)/(%s_(\d+)\.(?:jpg|jpeg|png|webp))" % re.escape(m.group(1)), txt):
             found.setdefault(int(n), "https://solarisjapan.com/cdn/shop/%s/%s" % (folder, f))
-    elif u:  # same upload batch = same middle part and a close start part
-        base = int(u.group(1), 16)
+    elif u:
+        base_n = int(u.group(1), 16)
         for folder, f, t in re.findall(r"cdn/shop/(products|files)/(([0-9a-f]{8})-%s-[0-9a-f]{4}-[0-9a-f]{12}\.(?:jpg|jpeg|png|webp))" % re.escape(u.group(2)), txt):
-            if abs(int(t, 16) - base) <= 0x100000:
+            if abs(int(t, 16) - base_n) <= 0x100000:
                 found.setdefault(int(t, 16), "https://solarisjapan.com/cdn/shop/%s/%s" % (folder, f))
-    return [found[k] for k in sorted(found)][:10] or ([img] if img else [])
+    cands.append([found[k] for k in sorted(found)])
+    best = []
+    for c in cands:
+        c = [x for x in dict.fromkeys(c) if x and _photo_ok(x)]
+        if len(c) > len(best): best = c
+    first = _norm_photo(img)
+    if first and _photo_ok(first) and first in best:  # main photo first
+        best = [first] + [x for x in best if x != first]
+    return best[:10] or ([img] if img else [])
 
 def release(page):
     m = re.search(r"Shipping\s*(\d{2})/(\d{4})", page) or re.search(r"Release Date:?\s*(\d{2})/(\d{4})", page)
@@ -247,7 +283,27 @@ for u in urls:
     seen_keys.add(k)
     uniq_urls.append(u)
 print("duplicate links skipped:", len(urls) - len(uniq_urls))
+def is_amiami(u):
+    return bool(re.search(r"https?://(?:[\w-]+\.)*amiami\.", u or "", re.I))  # the AmiAmi shop itself, not a Solaris link that mentions it
+
+CANON = {n.lower(): n for n in ["APEX Innovation", "Phat! Company", "AniGame", "Wings Inc.", "Alter", "Good Smile Arts Shanghai / Good Smile Company",
+         "Luminous Box", "FuRyu (F:NEX)", "FREEing / Union Creative", "Max Factory", "Alphamax", "Kotobukiya", "Union Creative", "Solarain",
+         "Myethos", "Alice Glint", "Daiki Kougyou", "Brilliant Journey!", "Wing", "Mimeyoi"]}
+CANON["apex"] = "APEX Innovation"
+CANON["apex toys"] = "APEX Innovation"
+CANON["phat company"] = "Phat! Company"
+CANON["good smile arts shanghai"] = "Good Smile Arts Shanghai / Good Smile Company"
+
+def clean_maker(m):
+    """Drop the shop label ("AmiAmi as Manufacturer", "AmiAmi /") and give each maker one spelling."""
+    m = re.sub(r"\s+", " ", m or "").strip()
+    m = re.sub(r"(?i)^amiami\s*(?:as\s+manufacturer|/|-|:)?\s*", "", m).strip() if re.match(r"(?i)^amiami\b", m) else m
+    return CANON.get(m.lower(), m)
+
 for url in uniq_urls:
+    if is_amiami(url):
+        print("SKIPPED  AmiAmi link:", url)
+        continue
     if is_solaris(url):
         url = url.split("?")[0]  # drop tracking bits such as ?oid=...&qid=...
     if pid_of(url) and int(pid_of(url)) < 1000000 and not any(pid_of(x.get("url")) == pid_of(url) for x in figures):
@@ -270,6 +326,10 @@ for url in uniq_urls:
             nonfig_urls.add(url)
             continue
         line = line_of(title, url)
+        if line == "Other":  # no "Other" section: only figures that fit a section stay
+            print("SKIPPED  no section (Other):", name)
+            nonfig_urls.add(url)
+            continue
         img = meta(page, "og:image")
         img = "" if "ogp.png" in img else img
         sol = is_solaris(url)
@@ -280,7 +340,7 @@ for url in uniq_urls:
                 print("SKIPPED  sold out (brand new):", name)
                 soldout_urls.add(url)
                 continue
-            imgs = unique_photos(solaris_photos(page, img))
+            imgs = unique_photos(solaris_photos(page, img, url))
             img = imgs[0] if imgs else img
         else:
             imgs = unique_photos(gallery(page, img, url))
@@ -292,7 +352,7 @@ for url in uniq_urls:
         if sol:
             date = info["date"]
             series = title.split(" - ")[0].strip()
-            maker = info["maker"] or "Solaris Japan"
+            maker = clean_maker(info["maker"]) or "Solaris Japan"
             now = datetime.date.today()
             d0 = ym(date)
             status = "preorder" if d0 and d0 > (now.year, now.month - 1) else "instock"
@@ -316,7 +376,7 @@ for url in uniq_urls:
             if series and fig.get("s") in ("", "POP UP PARADE"): fig["s"] = series
             if sol:
                 fig["st"] = status
-                fig["m"] = maker
+                fig["m"] = clean_maker(maker)
             print("UPDATED ", "[%s]" % line, name, "|", date or "date not found", "|", "%d photos" % len(imgs) if imgs else "NO IMG")
         else:
             if pid_of(url) and int(pid_of(url)) < 1000000:
@@ -380,6 +440,8 @@ for a in _gs:
         if len(ta) >= 2 and ta <= _tokens(b["n"]):
             print("CHECK possible duplicate (Good Smile / Solaris):", a["n"], "|", b["n"])
 
+for x in figures:
+    x["m"] = clean_maker(x.get("m"))
 today = datetime.date.today()
 this_month = (today.year, today.month - 1)
 kept = []
@@ -387,6 +449,10 @@ for x in figures:
     d = ym(x.get("r"))
     if pid_of(x.get("url")) and int(pid_of(x.get("url"))) < 1000000:
         print("REMOVED ", x["n"], "(old product)")
+    elif x.get("l") == "Other":
+        print("REMOVED ", x["n"], "(no section: Other)")
+    elif is_amiami(x.get("url")):
+        print("REMOVED ", x["n"], "(AmiAmi shop link)")
     elif re.search(NOT_FIGURE, x["n"].lower()) or x.get("url") in nonfig_urls:
         print("REMOVED ", x["n"], "(not a figure)")
     elif x.get("url") in soldout_urls:
