@@ -9,3 +9,10 @@ maker: Insight
 # qSIX (spelling variants)
 maker: qSIX
 maker: q-six
+# more blocked brands
+maker: Omaha
+maker: Orchid Seed
+maker: BINDing
+maker: Native
+maker: Nocturne
+maker: Daiki Kougyou
