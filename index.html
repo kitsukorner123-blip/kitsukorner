@@ -56,11 +56,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 30px;m
 @media (max-width:480px){.dm{right:calc(max(14px,env(safe-area-inset-right,0px)) + 58px);bottom:calc(14px + env(safe-area-inset-bottom,0px) + 8px);font-size:11px;padding:6px 10px}}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1000px;margin:0 auto;padding:4px 20px 16px}
 .tile{position:relative;display:block;width:100%;aspect-ratio:4/3;border:0;padding:0;border-radius:8px;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#c9b8f5,#8b72d6);font:inherit;text-align:left;box-shadow:0 1px 0 rgba(43,33,64,.06);transition:transform .15s,box-shadow .15s}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.tile img{transition:opacity .45s;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,33,64,.72) 0%,rgba(43,33,64,0) 55%)}
 .tile .lbl{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;color:#fff;font-size:17px;font-weight:700;line-height:1.2}
 .tile .lbl span{font-weight:500;opacity:.85;margin-left:6px;font-size:13px}
 .tile .collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#fff}
+#grid{scroll-margin-top:12px}
 .tile.all{grid-column:1/-1;aspect-ratio:16/5}
 .tile .collage img{position:static;width:100%;height:100%;object-fit:cover;object-position:center 25%}
 .tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(43,33,64,.18)}
@@ -116,20 +117,20 @@ var LAB={"POP UP PARADE":"POP UP PARADE","Nendoroid":"Nendoroids","figma":"figma
 function ci(l){var i=ORDER.indexOf(l);return i<0?99:i;}
 function lab(l){return LAB[l]||l;}
 var cats=document.getElementById("cats");
-var ALLPICS=null;
-function allPics(){if(ALLPICS)return ALLPICS;var p=FIGURES.filter(function(x){return x.img;}).map(function(x){return x.img;});
-for(var i=p.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=p[i];p[i]=p[j];p[j]=t;}
-ALLPICS=p.slice(0,4);return ALLPICS;}
+var ALLPICS=null,CUR={},POOL={},ALLPOOL=[];
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function allPics(){if(!ALLPICS){ALLPOOL=FIGURES.filter(function(x){return x.img;}).map(function(x){return x.img;});ALLPICS=shuf(ALLPOOL).slice(0,4);}return ALLPICS;}
 function buildCats(){
-var n={},pic={};FIGURES.forEach(function(x){n[x.l]=(n[x.l]||0)+1;if(!pic[x.l]&&x.img)pic[x.l]=x.img;});
+var n={};POOL={};FIGURES.forEach(function(x){n[x.l]=(n[x.l]||0)+1;if(x.img)(POOL[x.l]=POOL[x.l]||[]).push(x.img);});
 var names=uniq(function(x){return x.l;}).sort(function(a,b){return ci(a)-ci(b)||(a<b?-1:a>b?1:0);});
 cats.innerHTML="";
 [""].concat(names).forEach(function(v){
 var b=document.createElement("button");b.type="button";b.className="tile"+(v?"":" all")+(ln.value===v?" on":(ln.value?" dim":""));
-var img=v?pic[v]:"";
-var col=v?"":'<div class="collage">'+allPics().map(function(u){return '<img loading="lazy" alt="" src="'+esc(u)+'" onerror="this.remove()">';}).join("")+"</div>";
-b.innerHTML=col+(img?'<img loading="lazy" alt="" src="'+esc(img)+'" onerror="this.remove()">':"")+'<div class="lbl">'+esc(v?lab(v):"All figures")+'<span>'+(v?n[v]:FIGURES.length)+'</span></div>';
-b.onclick=function(){ln.value=(ln.value===v?"":v);render();};cats.appendChild(b);});}
+var inner="";
+if(v){if(!CUR[v]&&POOL[v])CUR[v]=shuf(POOL[v])[0];if(CUR[v])inner='<img loading="lazy" alt="" data-c="'+esc(v)+'" src="'+esc(CUR[v])+'" onerror="this.remove()">';}
+else inner='<div class="collage">'+allPics().map(function(u,i){return '<img loading="lazy" alt="" data-i="'+i+'" src="'+esc(u)+'" onerror="this.remove()">';}).join("")+"</div>";
+b.innerHTML=inner+'<div class="lbl">'+esc(v?lab(v):"All figures")+'<span>'+(v?n[v]:FIGURES.length)+'</span></div>';
+b.onclick=function(){ln.value=(v&&ln.value===v)?"":v;render();setTimeout(function(){grid.scrollIntoView({behavior:"smooth",block:"start"});},60);};cats.appendChild(b);});}
 function toast(t){var e=document.getElementById("toast");e.textContent=t;e.className="on";setTimeout(function(){e.className="";},3200);}
 function dm(fig,where){
 var msg="Hi KitsuKorner! I’d like to pre-order: "+fig.n+" ("+fig.s+"). Could you share the price?";
