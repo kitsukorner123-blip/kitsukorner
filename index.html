@@ -31,6 +31,17 @@ header p{margin:8px auto 0;max-width:560px;color:var(--muted)}
 .btn.primary{background:var(--red);color:#fff}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 30px;max-width:640px;margin:0 auto}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#modal.on{display:flex}
+.box{background:var(--card);color:var(--ink);border-radius:14px;max-width:560px;width:100%;max-height:100%;overflow:auto;padding:14px;position:relative}
+.big{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,var(--ph1),var(--ph2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:700;color:var(--red);overflow:hidden}
+.big img{width:100%;height:100%;object-fit:contain;background:var(--card)}
+.nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(0,0,0,.5);color:#fff;font-size:22px;width:38px;height:38px;border-radius:50%;cursor:pointer}
+.nav.l{left:8px}.nav.r{right:8px}
+.x{position:absolute;top:8px;right:8px;z-index:2;border:0;background:rgba(0,0,0,.6);color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+.th{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.th img{width:56px;height:56px;object-fit:cover;border-radius:6px;border:2px solid transparent;cursor:pointer;flex:none}
+.th img.on{border-color:var(--red)}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
 #toast.on{opacity:1}
 </style>
@@ -48,6 +59,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 30px;m
 </div>
 <div class="grid" id="grid"></div>
 <footer>Release dates are from manufacturer announcements and can change. Prices are given when you message us. Figure names and series belong to their respective owners.</footer>
+<div id="modal"><div class="box"><button class="x" id="mx" aria-label="Close">×</button>
+<div class="big" id="mbig"></div><div class="th" id="mth"></div>
+<div class="series" id="ms"></div><div class="name" id="mn"></div><div class="meta" id="mm"></div>
+<div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div></div></div>
 <div id="toast"></div>
 <script>
 // ==== EDIT THESE ====
@@ -82,9 +97,30 @@ grid.innerHTML=list.length?"":'<div class="empty">No figures match your search.<
 list.forEach(function(f){
 var c=document.createElement("div");c.className="card";
 c.innerHTML='<div class="ph">'+'<img alt="'+esc(f.n)+'" src="'+esc(f.img||('images/'+slug(f.n)+'.jpg'))+'" onerror="this.parentNode.textContent=this.getAttribute(\'data-l\')" data-l="'+esc(f.s.charAt(0))+'">'+'</div><div class="body"><div class="series">'+esc(f.s)+'</div><div class="name">'+esc(f.n)+'</div><div class="meta">'+[f.m,f.sc].filter(Boolean).map(esc).join(' · ')+'</div><div class="meta">Release: '+esc(f.r)+'</div><div class="price">Message us for price</div><div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div></div>';
-c.querySelectorAll("button").forEach(function(b){b.onclick=function(){dm(f,b.getAttribute("data-w"));};});
+c.querySelectorAll("button").forEach(function(b){b.onclick=function(e){e.stopPropagation();dm(f,b.getAttribute("data-w"));};});
+c.style.cursor="pointer";c.onclick=function(){openM(f);};
 grid.appendChild(c);});
 }
+var cur=null,idx=0,list=[],modal=document.getElementById("modal"),mbig=document.getElementById("mbig"),mth=document.getElementById("mth");
+function pics(f){return (f.imgs&&f.imgs.length)?f.imgs.slice():[f.img||('images/'+slug(f.n)+'.jpg')];}
+function showPic(i){
+idx=(i+list.length)%list.length;mbig.innerHTML="";
+var im=document.createElement("img");im.alt=cur.n;im.src=list[idx];
+im.onerror=function(){mbig.textContent=cur.s.charAt(0);};mbig.appendChild(im);
+if(list.length>1){var l=document.createElement("button"),r=document.createElement("button");
+l.className="nav l";r.className="nav r";l.textContent="‹";r.textContent="›";
+l.onclick=function(){showPic(idx-1);};r.onclick=function(){showPic(idx+1);};mbig.appendChild(l);mbig.appendChild(r);}
+Array.prototype.forEach.call(mth.children,function(t,k){t.className=k===idx?"on":"";});}
+function openM(f){cur=f;list=pics(f);mth.innerHTML="";
+if(list.length>1){list.forEach(function(u,k){var t=document.createElement("img");t.src=u;t.alt="";t.onclick=function(){showPic(k);};mth.appendChild(t);});}
+document.getElementById("ms").textContent=f.s;document.getElementById("mn").textContent=f.n;
+document.getElementById("mm").textContent=[f.m,f.sc,"Release: "+f.r].filter(Boolean).join(" \u00b7 ");
+showPic(0);modal.className="on";}
+function closeM(){modal.className="";}
+document.getElementById("mx").onclick=closeM;
+modal.addEventListener("click",function(e){if(e.target===modal)closeM();});
+document.addEventListener("keydown",function(e){if(modal.className!=="on")return;if(e.key==="Escape")closeM();if(e.key==="ArrowLeft")showPic(idx-1);if(e.key==="ArrowRight")showPic(idx+1);});
+modal.querySelectorAll(".actions button").forEach(function(b){b.onclick=function(){dm(cur,b.getAttribute("data-w"));};});
 [q,ln,mf,mo].forEach(function(e){e.addEventListener("input",render);});
 render();
 }

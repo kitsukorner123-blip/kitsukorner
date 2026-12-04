@@ -111,6 +111,13 @@ for url in dict.fromkeys(urls):
         line = line_of(title, url)
         img = meta(page, "og:image")
         img = "" if "ogp.png" in img else img
+        imgs = []
+        pid = re.search(r"/product/image/(\d+)/", img)
+        if pid:
+            found = re.findall(r"https://www\.goodsmile\.com/gsc-webrevo-sdk-storage-prd/product/image/%s/[A-Za-z0-9]+\.(?:jpg|jpeg|png|webp)" % pid.group(1), page.replace("\\/", "/"))
+            imgs = list(dict.fromkeys([img] + found))[:8]
+        elif img:
+            imgs = [img]
         s = re.search(r"search_title=\d+[\"'][^>]*>([^<]+)<", page)
         series = H.unescape(s.group(1)).strip() if s else ""
         date = release(page) or (toy_date_for(name, toy) if line == "POP UP PARADE" else "")
@@ -122,15 +129,16 @@ for url in dict.fromkeys(urls):
             fig["url"] = url
             fig["l"] = line
             if img: fig["img"] = img
+            if imgs: fig["imgs"] = imgs
             if date:
                 fig["r"] = date
                 dated.add(slug(fig["n"]))
             if series and fig.get("s") in ("", "POP UP PARADE"): fig["s"] = series
-            print("UPDATED ", "[%s]" % line, name, "|", date or "date not found", "|", "img" if img else "NO IMG")
+            print("UPDATED ", "[%s]" % line, name, "|", date or "date not found", "|", "%d photos" % len(imgs) if imgs else "NO IMG")
         else:
             figures.append({"n": name, "l": line, "s": series or line, "m": maker_of(line, url, page),
-                            "sc": scale_of(line, name, title), "r": date or "TBA", "img": img, "url": url})
-            print("ADDED   ", "[%s]" % line, name, "|", date or "date not found", "|", "img" if img else "NO IMG")
+                            "sc": scale_of(line, name, title), "r": date or "TBA", "img": img, "imgs": imgs, "url": url})
+            print("ADDED   ", "[%s]" % line, name, "|", date or "date not found", "|", "%d photos" % len(imgs) if imgs else "NO IMG")
     except Exception as e:
         print("FAIL    ", url, e)
 
