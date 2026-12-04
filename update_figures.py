@@ -45,6 +45,46 @@ def line_of(t, url):
     return "Other"
 
 
+import hashlib, io, subprocess, sys
+try:
+    from PIL import Image
+except ImportError:
+    try:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pillow"], check=True)
+        from PIL import Image
+    except Exception:
+        Image = None
+        print("Pillow not available: only identical files can be detected as duplicate photos")
+
+def photo_sig(data):
+    md5 = hashlib.md5(data).hexdigest()
+    ah = None
+    if Image:
+        try:
+            px = list(Image.open(io.BytesIO(data)).convert("L").resize((8, 8)).getdata())
+            avg = sum(px) / 64.0
+            ah = sum(1 << i for i, v in enumerate(px) if v >= avg)
+        except Exception:
+            pass
+    return md5, ah
+
+def unique_photos(urls):
+    """Drop photos that look the same as an earlier one (same file, or the same picture under another name)."""
+    keep, sigs = [], []
+    for u in urls:
+        try:
+            data = urllib.request.urlopen(urllib.request.Request(u, headers=HDR), timeout=30).read()
+        except Exception:
+            keep.append(u)
+            continue
+        md5, ah = photo_sig(data)
+        if any(md5 == m or (ah is not None and a is not None and bin(ah ^ a).count("1") <= 3) for m, a in sigs):
+            print("   duplicate photo skipped:", u.rsplit("/", 1)[-1])
+            continue
+        sigs.append((md5, ah))
+        keep.append(u)
+    return keep
+
 def gallery(page, img, url):
     """All photos of the product. The main picture (og:image) is usually a copy of the first
     gallery photo under another file name, so it is dropped when the page has its own gallery."""
@@ -153,7 +193,7 @@ for url in dict.fromkeys(urls):
         line = line_of(title, url)
         img = meta(page, "og:image")
         img = "" if "ogp.png" in img else img
-        imgs = gallery(page, img, url)
+        imgs = unique_photos(gallery(page, img, url))
         if len(imgs) < 2:
             print("   only %d photo found for %s" % (len(imgs), name))
             debug_page(page, name)
@@ -168,7 +208,7 @@ for url in dict.fromkeys(urls):
             fig["url"] = url
             fig["l"] = line
             if img: fig["img"] = img
-            if imgs and len(imgs) >= len(fig.get("imgs") or []): fig["imgs"] = imgs
+            if imgs and (len(imgs) > 1 or not fig.get("imgs")): fig["imgs"] = imgs
             if date:
                 fig["r"] = date
                 dated.add(slug(fig["n"]))
