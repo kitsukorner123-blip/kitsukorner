@@ -334,11 +334,23 @@ CANON = {n.lower(): n for n in ["APEX Innovation", "Phat! Company", "AniGame", "
 CANON["apex"] = "APEX Innovation"
 CANON["apex toys"] = "APEX Innovation"
 CANON["phat company"] = "Phat! Company"
-CANON["good smile arts shanghai"] = "Good Smile Arts Shanghai / Good Smile Company"
+CANON["good smile arts shanghai"] = "Good Smile Company"
+CANON["good smile arts shanghai, good smile company"] = "Good Smile Company"
+CANON["good smile company, good smile arts shanghai"] = "Good Smile Company"
+CANON["good smile arts shanghai / good smile company"] = "Good Smile Company"
+CANON["good smile company / good smile arts shanghai"] = "Good Smile Company"
+CANON["magi arts"] = "MAGI ARTS"
+CANON["design coco"] = "Design Coco"
+CANON["bell fine"] = "Bell Fine"
 
 def clean_maker(m):
     """Drop the shop label ("AmiAmi as Manufacturer", "AmiAmi /") and give each maker one spelling."""
     m = re.sub(r"\s+", " ", m or "").strip()
+    # "Orange Rouge as ManufacturerGood Smile Company" -> the brand before "as Manufacturer" (Orange Rouge);
+    # for the AmiAmi shop label the maker after it is kept instead
+    _m = re.match(r"(?i)^(.+?)\s*\bas\s*manufacturer\s*(.*)$", m)
+    if _m:
+        m = (_m.group(2) if re.match(r"(?i)^amiami\b", _m.group(1)) and _m.group(2) else _m.group(1)).strip()
     m = re.sub(r"(?i)^amiami\s*(?:as\s+manufacturer|/|-|:)?\s*", "", m).strip() if re.match(r"(?i)^amiami\b", m) else m
     return CANON.get(m.lower(), m)
 
