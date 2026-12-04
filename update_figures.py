@@ -82,7 +82,7 @@ except FileNotFoundError:
 
 def maker_blocked(m):
     t = slug(m or "")
-    return bool(t) and any(t == b or t.startswith(b + "-") for b in BLOCKED_MAKERS)
+    return bool(t) and any(("-" + b + "-") in ("-" + t + "-") for b in BLOCKED_MAKERS)  # brand anywhere in the maker text
 
 def is_blocked(*texts):
     t = slug(" ".join(x or "" for x in texts))
@@ -428,6 +428,10 @@ for url in uniq_urls:
             date = info["date"]
             series = title.split(" - ")[0].strip()
             maker = clean_maker(info["maker"]) or clean_maker(solaris_vendor(url))  # no brand found -> left empty, never "Solaris Japan"
+            if maker_blocked(maker):
+                print("SKIPPED  blocked brand (%s):" % maker, name)
+                nonfig_urls.add(url)
+                continue
             now = datetime.date.today()
             d0 = ym(date)
             status = "preorder" if d0 and d0 > (now.year, now.month - 1) else "instock"
