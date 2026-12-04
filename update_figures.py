@@ -45,7 +45,7 @@ def line_of(t, url):
     return "Other"
 
 
-import hashlib, io, subprocess, sys
+import hashlib, io, os, subprocess, sys
 try:
     from PIL import Image
 except ImportError:
@@ -188,10 +188,16 @@ print("links in links.txt:", len(urls))
 toy = toy_dates()
 dated = set()
 skipped_old = 0
+skipped_done = 0
+FULL = os.environ.get("FULL") == "1"  # set FULL=1 to re-scan every figure
 
 for url in dict.fromkeys(urls):
     if pid_of(url) and int(pid_of(url)) < 1000000 and not any(pid_of(x.get("url")) == pid_of(url) for x in figures):
         skipped_old += 1  # old released product: don't even open the page
+        continue
+    known = next((x for x in figures if x.get("url") == url or (pid_of(url) and pid_of(x.get("url")) == pid_of(url))), None)
+    if known and known.get("pc") and known.get("r") not in ("", "TBA", None) and not FULL:
+        skipped_done += 1  # already scanned with a date and clean photos: nothing to check
         continue
     try:
         page = get(url)
@@ -217,6 +223,7 @@ for url in dict.fromkeys(urls):
         fig = next((x for x in figures if x.get("url") == url or (pid_of(url) and pid_of(x.get("url")) == pid_of(url)) or slug(x["n"]) == slug(name)), None)
         if fig:
             fig["url"] = url
+            fig["pc"] = 1
             fig["l"] = line
             if img: fig["img"] = img
             if imgs and (len(imgs) > 1 or not fig.get("imgs")): fig["imgs"] = imgs
@@ -230,7 +237,7 @@ for url in dict.fromkeys(urls):
                 print("SKIPPED  old product (already released):", name)
                 continue
             figures.append({"n": name, "l": line, "s": series or line, "m": maker_of(line, url, page),
-                            "sc": scale_of(line, name, title), "r": date or "TBA", "img": img, "imgs": imgs, "url": url})
+                            "sc": scale_of(line, name, title), "r": date or "TBA", "img": img, "imgs": imgs, "url": url, "pc": 1})
             print("ADDED   ", "[%s]" % line, name, "|", date or "date not found", "|", "%d photos" % len(imgs) if imgs else "NO IMG")
     except Exception as e:
         print("FAIL    ", url, e)
@@ -243,6 +250,7 @@ for x in figures:
             x["r"] = d
 
 print("old products skipped without opening:", skipped_old)
+print("already scanned, skipped:", skipped_done)
 
 # remove duplicates: same Good Smile product number -> keep one, prefer the one with a real date
 byid, unique = {}, []
