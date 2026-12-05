@@ -80,6 +80,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 30px;m
 .cat{grid-column:1/-1;margin-top:14px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink)}
 .cat:first-child{margin-top:0}
 .cat span{color:var(--muted);font-weight:500;margin-left:6px}
+.peek{position:fixed;right:0;top:34%;height:290px;width:auto;z-index:5;pointer-events:none;user-select:none}
+@media(max-width:760px){.peek{height:170px;top:38%}}
+@media(prefers-reduced-motion:reduce){.peek{display:none}}
 </style>
 </head>
 <body>
@@ -201,6 +204,13 @@ modal.querySelectorAll(".actions button").forEach(function(b){b.onclick=function
 render();
 }
 fetch("figures.json").then(function(r){return r.json();}).then(function(d){FIGURES=d;boot();}).catch(function(){document.getElementById("grid").innerHTML='<div class="empty">Could not load figures.</div>';});
+/* Frieren peeks in from the right edge: first after 20 seconds, then every 10 minutes */
+(function(){var SRC="frieren_peek.webp",FIRST=20000,EVERY=10*60*1000,LENGTH=4700;
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var pre=new Image();pre.src=SRC;
+function peek(){if(document.hidden)return;var im=document.createElement("img");im.className="peek";im.alt="";im.src=SRC;im.onerror=function(){im.remove();};
+document.body.appendChild(im);setTimeout(function(){im.remove();},LENGTH);}
+setTimeout(function(){peek();setInterval(peek,EVERY);},FIRST);})();
 </script>
 </body>
 </html>
