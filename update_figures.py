@@ -20,6 +20,8 @@ def link_key(u):
     u = (u or "").strip()
     m = re.search(r"goodsmile\.com/.*?/product/(\d+)", u)
     if m: return "gs" + m.group(1)
+    m = re.search(r"bigbadtoystore\.com/product/[^?#]*?-(\d+)(?:[/?#]|$)", u)
+    if m: return "bb" + m.group(1)
     m = re.search(r"solarisjapan\.com/(?:[a-z]{2}/)?products/([^/?#]+)", u)
     if m: return "sj" + m.group(1).lower()
     return re.sub(r"^https?://(www\.)?", "", u.split("#")[0].split("?")[0]).rstrip("/").lower()
@@ -93,6 +95,13 @@ def is_blocked(*texts):
     t = slug(" ".join(x or "" for x in texts))
     return any(b and b in t for b in BLOCKED)
 
+# arcade / crane-game prize figures: known prize lines and words in the name, or a prize maker
+PRIZE_WORDS = r"(?<![a-z0-9])(prize figures?|prize|arcade|bicute|luminasta|coreful|noodle stopper|desktop cute|artist masterpiece|amp\+|espresto|grandista|vibration stars|glitter\s*(?:&|and)\s*glamou?rs|relax time|trio-try-it|precious figure|exceed creative|spm figure|super premium figure|premium figure|q posket|dxf|kyun-chara|bellissima|maximatic|king of artist|match makers|blood of saiyans|solid edge works|aqua float girls|wonderland figure|ichibansho)(?![a-z0-9])"
+PRIZE_MAKERS = ("taito", "banpresto", "furyu", "sega", "bandai spirits ichibansho")
+def is_prize_maker(m):
+    m = (m or "").lower()
+    return any(p in m for p in PRIZE_MAKERS)
+
 def line_of(t, url):
     tl = t.lower()
     if "pop up parade" in tl: return "POP UP PARADE"
@@ -100,6 +109,7 @@ def line_of(t, url):
     if re.search(r"\bfigma\b", tl): return "figma"
     if "figuarts" in tl: return "S.H.Figuarts"
     if "ichiban" in tl or "一番くじ" in t or "1kuji" in url: return "Ichiban Kuji"
+    if re.search(PRIZE_WORDS, tl.replace("_", " ")) and "ichibansho" not in tl: return "Prize figure"
     if re.search(r"(?<![\d/.])1/\d{1,2}(?![\d/])", t) or "scale figure" in tl: return "Scale figure"
     return "Other"
 
@@ -275,6 +285,47 @@ def solaris_photos(page, img, url=""):
         best = [first] + [x for x in best if x != first]
     return best[:10] or ([img] if img else [])
 
+def is_bbts(url):
+    return "bigbadtoystore.com/product/" in (url or "")
+
+def bbts_info(page):
+    """Name, maker, franchise, release month, stock and photos from a BigBadToyStore product page
+    (reads the page's own product data, with the visible 'Estimated to arrive' text for the date)."""
+    out = {"name": "", "maker": "", "series": "", "date": "", "soldout": False, "status": "preorder", "imgs": []}
+    pid = ""
+    for blk in re.findall(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", page, re.S):
+        try:
+            d = json.loads(blk)
+        except Exception:
+            continue
+        for p in (d if isinstance(d, list) else [d]):
+            if isinstance(p, dict) and p.get("@type") == "Product":
+                out["name"] = H.unescape(p.get("name") or "").strip()
+                pid = str(p.get("productID") or "")
+                mf, br = p.get("manufacturer"), p.get("brand")
+                out["maker"] = (mf.get("name") if isinstance(mf, dict) else mf) or ""
+                out["series"] = (br.get("name") if isinstance(br, dict) else br) or ""
+                offers = p.get("offers") or []
+                offers = offers if isinstance(offers, list) else [offers]
+                av = [str(o.get("availability", "")).rsplit("/", 1)[-1] for o in offers if isinstance(o, dict)]
+                if av and all(a in ("OutOfStock", "SoldOut", "Discontinued") for a in av):
+                    out["soldout"] = True
+                elif "PreOrder" in av or "BackOrder" in av:
+                    out["status"] = "preorder"
+                elif "InStock" in av:
+                    out["status"] = "instock"
+    t = H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", " ", page, flags=re.S))))
+    d = re.search(r"Estimated to arrive ([A-Z][a-z]+)\.? (\d{4})", t)
+    if d and d.group(1)[:3] in MON:
+        out["date"] = "%s %s" % (d.group(1)[:3], d.group(2))
+    # photos: the 'original' file of every picture of this product, in page order
+    seen = []
+    for m in re.finditer(r"https://images\.bigbadtoystore\.com/images/product/%s/([0-9a-f-]{36})/original\.(\w+)" % (re.escape(pid) if pid else r"\d+"), page):
+        if m.group(1) not in [x[0] for x in seen]:
+            seen.append((m.group(1), m.group(0)))
+    out["imgs"] = [u for _, u in seen][:10]
+    return out
+
 def release(page):
     m = re.search(r"Shipping\s*(\d{2})/(\d{4})", page) or re.search(r"Release Date:?\s*(\d{2})/(\d{4})", page)
     if m and 1 <= int(m.group(1)) <= 12:
@@ -372,8 +423,8 @@ for url in uniq_urls:
     if is_amiami(url):
         print("SKIPPED  AmiAmi link:", url)
         continue
-    if is_solaris(url):
-        url = url.split("?")[0]  # drop tracking bits such as ?oid=...&qid=...
+    if is_solaris(url) or is_bbts(url):
+        url = url.split("?")[0]  # drop tracking bits such as ?oid=...&qid=... or ?variation=...
     if pid_of(url) and int(pid_of(url)) < 1000000 and not any(pid_of(x.get("url")) == pid_of(url) for x in figures):
         skipped_old += 1  # old released product: don't even open the page
         continue
@@ -406,6 +457,10 @@ for url in uniq_urls:
             nonfig_urls.add(url)
             continue
         line = line_of(title, url)
+        if line == "Other":  # the name shows no section: a prize maker (Taito, SEGA, FuRyu, Banpresto) means a prize figure
+            _mk = bbts_info(page)["maker"] if is_bbts(url) else solaris_info(page)["maker"] if is_solaris(url) else ""
+            if is_prize_maker(_mk) or is_prize_maker(meta(page, "og:description")):
+                line = "Prize figure"
         if line == "Other":  # no "Other" section: only figures that fit a section stay
             print("SKIPPED  no section (Other):", name)
             nonfig_urls.add(url)
@@ -413,7 +468,20 @@ for url in uniq_urls:
         img = meta(page, "og:image")
         img = "" if "ogp.png" in img else img
         sol = is_solaris(url)
-        if sol:
+        bb = is_bbts(url)
+        if bb:
+            info = bbts_info(page)
+            if maker_blocked(info["maker"]):
+                print("SKIPPED  blocked brand (%s):" % info["maker"], name)
+                nonfig_urls.add(url)
+                continue
+            if info["soldout"]:
+                print("SKIPPED  sold out (BBTS):", name)
+                soldout_urls.add(url)
+                continue
+            imgs = unique_photos(info["imgs"]) or ([img] if img else [])
+            img = imgs[0] if imgs else img
+        elif sol:
             info = solaris_info(page)
             if maker_blocked(info["maker"]):
                 print("SKIPPED  blocked brand (%s):" % info["maker"], name)
@@ -433,7 +501,16 @@ for url in uniq_urls:
             debug_page(page, name)
         s = re.search(r"search_title=\d+[\"'][^>]*>([^<]+)<", page)
         series = H.unescape(s.group(1)).strip() if s else ""
-        if sol:
+        if bb:
+            date = info["date"]
+            series = info["series"] or series
+            maker = clean_maker(info["maker"])
+            if maker_blocked(maker):
+                print("SKIPPED  blocked brand (%s):" % maker, name)
+                nonfig_urls.add(url)
+                continue
+            status = "preorder"  # never "instock"
+        elif sol:
             date = info["date"]
             series = title.split(" - ")[0].strip()
             maker = clean_maker(info["maker"]) or clean_maker(solaris_vendor(url))  # no brand found -> left empty, never "Solaris Japan"
@@ -464,6 +541,9 @@ for url in uniq_urls:
                 fig["r"] = date
                 dated.add(slug(fig["n"]))
             if series and fig.get("s") in ("", "POP UP PARADE"): fig["s"] = series
+            if bb:
+                fig["st"] = status
+                if maker: fig["m"] = clean_maker(maker)
             if sol:
                 fig["st"] = status
                 if maker or fig.get("m", "").lower() == "solaris japan": fig["m"] = clean_maker(maker)
@@ -478,6 +558,8 @@ for url in uniq_urls:
             print("ADDED   ", "[%s]" % line, name, "|", date or "date not found", "|", "%d photos" % len(imgs) if imgs else "NO IMG")
     except Exception as e:
         print("FAIL    ", url, e)
+        if is_bbts(url) and ("403" in str(e) or "429" in str(e)):
+            print("         BBTS blocked the workflow (automatic visitors are refused).")
 
 for x in figures:
     if x.get("l") == "POP UP PARADE" and slug(x["n"]) not in dated:
@@ -562,7 +644,7 @@ for x in figures:
         print("REMOVED ", x["n"], "(not a figure)")
     elif x.get("url") in soldout_urls:
         print("REMOVED ", x["n"], "(sold out)")
-    elif d and d < this_month and not is_solaris(x.get("url")):
+    elif d and d < this_month and not is_solaris(x.get("url")) and not is_bbts(x.get("url")):
         print("REMOVED ", x["n"], "(release month passed)")
     else:
         kept.append(x)
