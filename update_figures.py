@@ -554,7 +554,7 @@ for url in uniq_urls:
                 continue
             figures.append({"n": name, "l": line, "s": series or line, "m": maker,
                             "sc": scale_of(line, name, title), "r": date or "TBA", "img": img, "imgs": imgs, "url": url, "pc": 1,
-                            "st": status, **({"rr": 1} if is_rerelease(title) else {})})
+                            "st": status, "ad": datetime.date.today().isoformat(), **({"rr": 1} if is_rerelease(title) else {})})
             print("ADDED   ", "[%s]" % line, name, "|", date or "date not found", "|", "%d photos" % len(imgs) if imgs else "NO IMG")
     except Exception as e:
         print("FAIL    ", url, e)
