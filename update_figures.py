@@ -364,6 +364,65 @@ def toy_date_for(name, toy):
     n = slug(name)
     return next((d for t, d in toy if n and n in t), "")
 
+# ---- cover photo: put a photo that shows the figure's face first ----
+FACE_XML = "lbpcascade_animeface.xml"
+FACE_XML_URL = "https://raw.githubusercontent.com/nagadomi/lbpcascade_animeface/master/lbpcascade_animeface.xml"
+
+def face_detector():
+    try:
+        try:
+            import cv2
+        except ImportError:
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "opencv-python-headless<5", "numpy"], check=True)
+            import cv2
+        if not os.path.exists(FACE_XML):
+            data = _download(FACE_XML_URL)
+            if not data:
+                raise OSError("could not download " + FACE_XML)
+            with open(FACE_XML, "wb") as f:
+                f.write(data)
+        det = cv2.CascadeClassifier(FACE_XML)
+        if det.empty():
+            raise OSError("bad " + FACE_XML)
+        return det
+    except Exception as e:
+        print("face check not available, covers left as they are:", e)
+        return None
+
+def face_size(data, det):
+    """Share of the photo covered by the biggest face, 0 if no face is found."""
+    import cv2, numpy as np
+    img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_GRAYSCALE)
+    if img is None:
+        return 0
+    faces = det.detectMultiScale(cv2.equalizeHist(img), scaleFactor=1.05, minNeighbors=4, minSize=(24, 24))
+    return max((w * h for _, _, w, h in faces), default=0) / (img.shape[0] * img.shape[1])
+
+def face_first(fig, det):
+    """The closest shot that still shows the figure (biggest face, but not an extreme close-up) becomes the cover."""
+    pics = list(dict.fromkeys([u for u in (fig.get("imgs") or [fig.get("img")]) if u]))
+    best, best_size, closeup, failed = "", 0, "", False
+    for u in pics:
+        data = _download(u)
+        if data is None:
+            failed = True
+            continue
+        size = face_size(data, det)
+        if best_size < size <= 0.2:
+            best, best_size = u, size
+        elif size > 0.2 and not closeup:
+            closeup = u
+    best = best or closeup
+    if best:
+        fig["img"] = best
+        fig["imgs"] = [best] + [u for u in pics if u != best]
+        print("COVER   ", fig["n"])
+    elif failed:
+        return  # try again next run
+    else:
+        print("NO FACE ", fig["n"], "(cover unchanged)")
+    fig["fc"] = 1
+
 with open("figures.json", encoding="utf-8") as f:
     figures = json.load(f)
 for x in figures:
@@ -532,6 +591,7 @@ for url in uniq_urls:
         if fig:
             fig["url"] = url
             fig["pc"] = 1
+            fig.pop("fc", None)  # photos may change, check the cover again
             fig["l"] = line
             if img: fig["img"] = img
             if is_rerelease(title): fig["rr"] = 1
@@ -648,6 +708,14 @@ for x in figures:
         print("REMOVED ", x["n"], "(release month passed)")
     else:
         kept.append(x)
+det = face_detector()
+if det is not None:
+    for x in kept:
+        if not x.get("fc"):
+            try:
+                face_first(x, det)
+            except Exception as e:
+                print("face check failed for", x["n"], e)
 with open("figures.json", "w", encoding="utf-8") as f:
     json.dump(kept, f, ensure_ascii=False, indent=1)
 print("figures in list now:", len(kept))
