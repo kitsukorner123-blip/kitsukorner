@@ -9,83 +9,66 @@ Safe to re-run: files already downloaded are skipped. A backup is saved as figur
 (Also runs automatically in the "Update figures" GitHub workflow.)
 NOTE: update_figures.py / update_images.py put remote links back into figures.json when they run,
 so run this script again after them, then commit the images/ folder and figures.json.
-
-v2: slower and politer (stores answer 503 / 429 when hit too fast), browser-like headers,
-    waits longer between retries, honours Retry-After, and makes a second pass over failures.
 """
-import hashlib, json, os, re, shutil, sys, threading, time, urllib.error, urllib.request
-from collections import Counter
+import hashlib, json, os, re, shutil, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
 ALL = "--all" in sys.argv
+DEADLINE = time.time() + 12 * 60   # stop downloading after 12 minutes (what we got is still saved)
+GS_FAILS = 0                        # Good Smile failures in a row; 5 -> skip the rest of them this run
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 os.makedirs("images", exist_ok=True)
-
-# minimum seconds between two requests to the same host (all threads together)
-HOST_GAP = {"www.goodsmile.com": 0.8, "goodsmile.com": 0.8}
-DEFAULT_GAP = 0.15
-_lock = threading.Lock()
-_next_slot = {}
-
-
-def throttle(host):
-    gap = HOST_GAP.get(host, DEFAULT_GAP)
-    with _lock:
-        now = time.time()
-        slot = max(now, _next_slot.get(host, 0))
-        _next_slot[host] = slot + gap
-    if slot > now:
-        time.sleep(slot - now)
 
 
 def slug(t):
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")[:70]
 
 
-def fetch(url, dest, attempts=5, quiet=False):
-    """Returns (ok, error_text)."""
-    if os.path.exists(dest) and os.path.getsize(dest) > 0:
-        return True, ""
+def headers(url, variant):
     p = urlparse(url)
-    hdr = {
-        "User-Agent": UA,
-        "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Referer": f"{p.scheme}://{p.netloc}/",
-        "Sec-Fetch-Dest": "image",
-        "Sec-Fetch-Mode": "no-cors",
-        "Sec-Fetch-Site": "same-origin",
-        "Connection": "close",
-    }
-    err = "unknown"
-    for attempt in range(attempts):
-        throttle(p.netloc)
+    h = {"User-Agent": UA, "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+         "Accept-Language": "en-US,en;q=0.9"}
+    if variant == 0:    # looks like a browser on the store's own website
+        h["Referer"] = f"{p.scheme}://{p.netloc}/"
+    elif variant == 2:  # looks like a browser on the figure's page
+        h["Referer"] = "https://www.goodsmile.com/en/"
+    return h          # variant 1 = no referrer at all
+
+
+def fetch(url, dest):
+    global GS_FAILS
+    if os.path.exists(dest) and os.path.getsize(dest) > 0:
+        return True
+    is_gs = "goodsmile.com" in url
+    if time.time() > DEADLINE or (is_gs and GS_FAILS >= 5):
+        return False
+    err = None
+    for attempt in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=30) as r:
-                data = r.read()
+            req = urllib.request.Request(url, headers=headers(url, attempt))
+            data = urllib.request.urlopen(req, timeout=15).read()
             if len(data) < 500:
                 raise ValueError("too small")
-            tmp = dest + ".part"
-            with open(tmp, "wb") as f:
+            with open(dest, "wb") as f:
                 f.write(data)
-            os.replace(tmp, dest)
-            return True, ""
-        except urllib.error.HTTPError as e:
-            err = f"HTTP {e.code}"
-            if e.code in (404, 410):  # file really is gone, retrying will not help
-                break
-            wait = 5 * 2 ** attempt  # 5, 10, 20, 40 s
-            ra = e.headers.get("Retry-After") if e.headers else None
-            if ra and ra.isdigit():
-                wait = max(wait, min(int(ra), 120))
-            time.sleep(wait)
+            if is_gs:
+                GS_FAILS = 0
+            return True
         except Exception as e:
-            err = str(e)
-            time.sleep(2 + 3 * attempt)
-    if not quiet:
-        print("FAIL", url[:100], "-", err, flush=True)
-    return False, err
+            err = e
+            time.sleep(2 * (attempt + 1))
+    if is_gs:
+        GS_FAILS += 1
+        if GS_FAILS == 5:
+            print("Good Smile keeps refusing (site down?) - skipping the rest of its photos this run.")
+    print("FAIL", url[:100], "-", err)
+    return False
+
+
+def fetch_slow(url, dest):
+    time.sleep(0.5)  # Good Smile: gentle, 2 at a time
+    return fetch(url, dest)
 
 
 def local_name(fig, url, idx):
@@ -101,7 +84,7 @@ def main():
         figs = json.load(f)
     shutil.copyfile("figures.json", "figures.json.bak")
 
-    jobs = []  # (fig, url, dest)
+    jobs = []  # (fig, position, url, dest)
     for fig in figs:
         urls = list(dict.fromkeys([u for u in ([fig.get("img")] + (fig.get("imgs") or [])) if u]))
         if not ALL:
@@ -109,28 +92,25 @@ def main():
         fig["_map"] = {}
         for i, u in enumerate(urls):
             if u.startswith("http"):
-                jobs.append((fig, u, local_name(fig, u, i)))
+                dest = local_name(fig, u, i)
+                jobs.append((fig, u, dest))
 
-    print(f"{len(jobs)} photos to fetch ...", flush=True)
-    with ThreadPoolExecutor(4) as ex:
-        results = list(ex.map(lambda j: fetch(j[1], j[2], attempts=3, quiet=True), jobs))
-
-    # second pass: failures get a pause, then one patient retry, one at a time
-    failed = [i for i, (good, _) in enumerate(results) if not good]
-    if failed:
-        print(f"{len(failed)} failed on the first pass, waiting 60 s and retrying slowly ...", flush=True)
-        time.sleep(60)
-        for i in failed:
-            results[i] = fetch(jobs[i][1], jobs[i][2], attempts=4)
+    print(f"{len(jobs)} photos to fetch ...")
+    gs = [i for i, j in enumerate(jobs) if "goodsmile.com" in j[1]]
+    rest = [i for i in range(len(jobs)) if i not in set(gs)]
+    results = [False] * len(jobs)
+    with ThreadPoolExecutor(6) as ex:
+        for i, r in zip(rest, ex.map(lambda i: fetch(jobs[i][1], jobs[i][2]), rest)):
+            results[i] = r
+    with ThreadPoolExecutor(2) as ex:  # Good Smile gets only 2 at a time
+        for i, r in zip(gs, ex.map(lambda i: fetch_slow(jobs[i][1], jobs[i][2]), gs)):
+            results[i] = r
 
     ok = 0
-    fail_by_host = Counter()
-    for (fig, url, dest), (good, err) in zip(jobs, results):
+    for (fig, url, dest), good in zip(jobs, results):
         if good:
             fig["_map"][url] = dest
             ok += 1
-        else:
-            fail_by_host[(urlparse(url).netloc, err)] += 1
 
     for fig in figs:
         m = fig.pop("_map", {})
@@ -143,12 +123,7 @@ def main():
 
     with open("figures.json", "w", encoding="utf-8") as f:
         json.dump(figs, f, ensure_ascii=False, indent=1)
-
     print(f"Done: {ok}/{len(jobs)} downloaded. Failed ones keep their old remote link.")
-    if fail_by_host:
-        print("Failures by site and reason:")
-        for (host, err), n in fail_by_host.most_common():
-            print(f"  {n:4d}  {host}  {err}")
 
 
 main()
