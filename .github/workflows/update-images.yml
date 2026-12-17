@@ -14,9 +14,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: python update_figures.py
+      - name: Save photos into the repo
+        run: python localize_images.py
       - name: Commit changes
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add figures.json
+          git add figures.json images
           git diff --cached --quiet || (git commit -m "Update figures" && git push)
