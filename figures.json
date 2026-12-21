@@ -272,17 +272,14 @@
   "m": "Good Smile Company",
   "sc": "POP UP PARADE",
   "r": "TBA",
-  "img": "images/polyester-polyurethane-set-5867b33a.jpg",
+  "img": "images/polyester-polyurethane-set-26f6f520.jpg",
   "imgs": [
-   "images/polyester-polyurethane-set-5867b33a.jpg",
-   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1142460/bt9Q51LS0W34MmjhafCrY6ERHVD7su2U.jpg",
-   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1142460/BGnC9jLY1Ji5ZSWqF4RrTdXeDvMhV0Ku.jpg",
-   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1142460/CkMuAhVQz45faKYtUyR8emXWsTxrvP7S.jpg",
-   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1142460/RmHKsF4xXQ9LhfzTu2Z6iejbygU5Y3JS.jpg",
-   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1142460/uLjebx9V4a5qMpBX0AP7QfHyCYGJDrdc.jpg",
-   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1142460/i87CVMNRJye42X0kBLEaH5qQbrW9GfpK.jpg",
+   "images/polyester-polyurethane-set-26f6f520.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1142460/48c0a93123e10eb9c4f97632cd6ad25d.jpg",
    "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1142460/7y36gQnX2wMH5f48AzTWp0cekYDLxFu9.jpg",
-   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1142460/TbkXhA5dWa7UNm4wG1n8pFLHQPr03zxR.jpg"
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1142460/TbkXhA5dWa7UNm4wG1n8pFLHQPr03zxR.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1142460/d50b5060b2ea534a58f65066eb1b6369.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1142460/6c6437648bd0e7df9e96373d3071b202.jpg"
   ],
   "url": "https://www.goodsmile.com/en/product/1142460/POP+UP+PARADE+Polyester+Polyurethane+Set",
   "pc": 1,
@@ -13355,6 +13352,179 @@
   "pc": 1,
   "st": "preorder",
   "ad": "2026-12-16",
+  "fc": 1
+ },
+ {
+  "n": "Nendoroid Beatrice",
+  "l": "Nendoroid",
+  "s": "Umineko When They Cry",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "TBA",
+  "img": "images/nendoroid-beatrice-e059a67f.jpg",
+  "imgs": [
+   "images/nendoroid-beatrice-e059a67f.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1145328/yBH4AEkcZnKU8qg7Mh3sLzpmxavYS0Gu.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1145328/qC65jQianU2XmcJuwG93DNbxBW1FzfLh.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1145328/XECxf5J4BszdTRawk1VSjpyNgHc3Dbnv.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1145328/VB8ZAHiQgL5D6R9EPecrKSFkzU4X0GmT.jpg"
+  ],
+  "url": "https://www.goodsmile.com/en/product/1145328",
+  "pc": 1,
+  "st": "preorder",
+  "ad": "2026-12-21",
+  "fc": 1
+ },
+ {
+  "n": "Nendoroid Ibuki Mioda",
+  "l": "Nendoroid",
+  "s": "Danganronpa 2x2",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "TBA",
+  "img": "images/nendoroid-ibuki-mioda-e6873edf.jpg",
+  "imgs": [
+   "images/nendoroid-ibuki-mioda-e6873edf.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143907/WK1ZFTpGwRq6QDUfjvBL4hs0Nk5PXcAY.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143907/KujxfJ6VPdF1GncesXDUCYSZyqbB78pW.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143907/Xs5GYn6f1DjtJiKNMAu79aEVHp3TwWm0.jpg"
+  ],
+  "url": "https://www.goodsmile.com/en/product/1143907",
+  "pc": 1,
+  "st": "preorder",
+  "ad": "2026-12-21",
+  "fc": 1
+ },
+ {
+  "n": "figma Snow Miku: Sweet Snow ver.",
+  "l": "figma",
+  "s": "Character Vocal Series 01: Hatsune Miku",
+  "m": "Good Smile Company",
+  "sc": "figma",
+  "r": "TBA",
+  "img": "images/figma-snow-miku-sweet-snow-ver-b005c868.jpg",
+  "imgs": [
+   "images/figma-snow-miku-sweet-snow-ver-b005c868.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1139515/4xS3KJjc5LZnbqkiyupaBHRvsY168hNF.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1139515/yCbVM5Z1BTPUuHXk3emNrFAw4GKjY9gd.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1139515/FcnmaHP6SgQJsAkuEN4i5fBdeDLR89CM.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1139515/tZj85ndJHVgYTveLcm9xCaQrzXbw73pB.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1139515/qLjMeJS5tQHBRmvCbi1f3x2XKEU0DGd8.jpg"
+  ],
+  "url": "https://www.goodsmile.com/en/product/1139515/figma+Snow+Miku+Sweet+Snow+ver.",
+  "pc": 1,
+  "st": "preorder",
+  "ad": "2026-12-21",
+  "fc": 1
+ },
+ {
+  "n": "Virigia (Bunny Ver.) 1/7 Scale Figure",
+  "l": "Scale figure",
+  "s": "Stella Sora",
+  "m": "Good Smile Company",
+  "sc": "1/7 scale",
+  "r": "TBA",
+  "img": "images/virigia-bunny-ver-1-7-scale-figure-aa20277a.jpg",
+  "imgs": [
+   "images/virigia-bunny-ver-1-7-scale-figure-aa20277a.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1147376/ipq9tE2e8xDaFksBVdvJ5CAzcZgPY3UX.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1147376/3DPasLfv9Jh0icEVg5qbYpWZmHNzC6XF.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1147376/KU9jemuMBhqG3QEFAkNavYp5xtWnCS18.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1147376/8se5rZ2bgx6puXS0tcVTBCwRz1nEDdq3.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1147376/pV3Xj8eEfGwbBrMdqJNcY26i9Sv7kFam.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1147376/XiZSnmQpLwHhJaMbER67tjzVvU1DCWNF.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1147376/2x4eKGQTsbHYmJ5c1f8qEhuNgCZAat6B.jpg"
+  ],
+  "url": "https://www.goodsmile.com/en/product/1147376/Virigia+Bunny+Ver.+1+7+Scale+Figure",
+  "pc": 1,
+  "st": "preorder",
+  "ad": "2026-12-21",
+  "fc": 1
+ },
+ {
+  "n": "Nendoroid Otori Emu",
+  "l": "Nendoroid",
+  "s": "HATSUNE MIKU: COLORFUL STAGE!",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "TBA",
+  "img": "images/nendoroid-otori-emu-d84dfe7f.jpg",
+  "imgs": [
+   "images/nendoroid-otori-emu-d84dfe7f.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144438/bFPZfAVC4dxBYH6zUSXrcE5a79WTJNkp.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144438/X97wKGFWzvs2Mg8QkRqnTEUmVJePi5p4.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144438/wZTUgAxGHRXaJQ5FWqj4hKVvLm1yztCd.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144438/t6LHMvKmekr9iETSfRJXxwzNZ7nG2PDB.jpg"
+  ],
+  "url": "https://www.goodsmile.com/en/product/1144438/Nendoroid+Otori+Emu",
+  "pc": 1,
+  "st": "preorder",
+  "ad": "2026-12-21",
+  "fc": 1
+ },
+ {
+  "n": "Nendoroid Ibuki Mioda x Face Maker Collaboration Face Plate Set",
+  "l": "Nendoroid",
+  "s": "Danganronpa 2x2",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "TBA",
+  "img": "images/nendoroid-ibuki-mioda-x-face-maker-collaboration-face-plate-set-808f7aab.jpg",
+  "imgs": [
+   "images/nendoroid-ibuki-mioda-x-face-maker-collaboration-face-plate-set-808f7aab.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148142/8Hk2iNPfxEVa39QqgAJWFM6wcTny5zXh.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148142/hetz3wCpYy7nFHLG2XMqTxsAEgD5KmRc.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148142/fHS57azBAXTgkQxuMswjNVvicU2qR4Et.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148142/VZMpAvfDCaTY9w2SXLFqKGgPUu1jk7NW.jpg"
+  ],
+  "url": "https://www.goodsmile.com/en/product/1148142/Nendoroid+Ibuki+Mioda+x+Face+Maker+Collaboration+Face+Plate+Set",
+  "pc": 1,
+  "st": "preorder",
+  "ad": "2026-12-21",
+  "fc": 1
+ },
+ {
+  "n": "Nendoroid Akita Neru x Face Maker Collaboration Face Plate Set",
+  "l": "Nendoroid",
+  "s": "Akita Neru",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "TBA",
+  "img": "images/nendoroid-akita-neru-x-face-maker-collaboration-face-plate-set-a1a0e538.jpg",
+  "imgs": [
+   "images/nendoroid-akita-neru-x-face-maker-collaboration-face-plate-set-a1a0e538.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1146032/2GfW3Vxi9vNhwqda8FD7Yn0EHj6J1PLb.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1146032/WQyq63cr9tDPbfGRZ8j2F50XVpkheN7a.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1146032/DibuN62mygMHUqeZKGP5VhYpCdzra3jn.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1146032/86quwvi5Q4CLhXcg3TAHFMN1RGtedKDy.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1146032/G3UxpZVNXDfACvRaLm1rieHbtyMJqY20.jpg"
+  ],
+  "url": "https://www.goodsmile.com/en/product/1146032/Nendoroid+Akita+Neru+x+Face+Maker+Collaboration+Face+Plate+Set",
+  "pc": 1,
+  "st": "preorder",
+  "ad": "2026-12-21",
+  "fc": 1
+ },
+ {
+  "n": "Nendoroid Yowane Haku x Face Maker Collaboration Face Plate Set",
+  "l": "Nendoroid",
+  "s": "Yowane Haku",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "TBA",
+  "img": "images/nendoroid-yowane-haku-x-face-maker-collaboration-face-plate-set-6b650535.jpg",
+  "imgs": [
+   "images/nendoroid-yowane-haku-x-face-maker-collaboration-face-plate-set-6b650535.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1146033/3bfvWUjCE54sXiZwxdAhQekacMLSYpNG.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1146033/dqv3eDz9aPUMHYmbfxEShZwKLcuCyWig.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1146033/GUmyiD8t14AbPaYjzcBV5HW9qfs7Kdw6.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1146033/BCuRErjD0mifybXsv75eSwGMqgxhNYUk.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1146033/a2N8uRCWxBc79h0prAsezqKkYJEPUDwX.jpg"
+  ],
+  "url": "https://www.goodsmile.com/en/product/1146033/Nendoroid+Yowane+Haku+x+Face+Maker+Collaboration+Face+Plate+Set",
+  "pc": 1,
+  "st": "preorder",
+  "ad": "2026-12-21",
   "fc": 1
  }
 ]
