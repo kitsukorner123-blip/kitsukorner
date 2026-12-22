@@ -13526,5 +13526,26 @@
   "st": "preorder",
   "ad": "2026-12-21",
   "fc": 1
+ },
+ {
+  "n": "Nendoroid Velvet",
+  "l": "Nendoroid",
+  "s": "GODDESS OF VICTORY: NIKKE",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "TBA",
+  "img": "images/nendoroid-velvet-8bc597cf.jpg",
+  "imgs": [
+   "images/nendoroid-velvet-8bc597cf.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143943/Qj0qpZhLnzusi1U5XRPYJGbD9vWVcS2M.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143943/gvFBsPzTZChj5Kabe0Gxq2MHYU63LNQ1.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143943/VjLg16BWUJ7GiRsEcynNme2fZqQz0d5a.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143943/xurACXHSUGtYLKmDk8pbRcZiBdyv5NEV.jpg"
+  ],
+  "url": "https://www.goodsmile.com/en/product/1143943/Nendoroid+Velvet",
+  "pc": 1,
+  "st": "preorder",
+  "ad": "2026-12-22",
+  "fc": 1
  }
 ]
