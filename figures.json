@@ -1186,14 +1186,14 @@
   "m": "Good Smile Company",
   "sc": "Nendoroid",
   "r": "TBA",
-  "img": "images/nendoroid-maka-albarn-064e0a93.jpg",
+  "img": "images/nendoroid-maka-albarn-0f93f52c.jpg",
   "imgs": [
-   "images/nendoroid-maka-albarn-064e0a93.jpg",
-   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143250/7i4T0eBCwmSDWbjQKruyz58dckUaFEtp.jpg",
-   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143250/A5nR9QCZUmGbzs2Bj0ipEfVX4F8Y7PKr.jpg",
-   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143250/8QHi9uv2AcDyPhpFkbr7fa6Z041YNUnR.jpg",
-   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143250/RmNuZ7nE1JtkGx08faVXFpYzUbvH5dPj.jpg",
-   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143250/paC5bX9PiT8YqmtM4jyAEvzwfKhQ2s7N.jpg"
+   "images/nendoroid-maka-albarn-0f93f52c.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143250/ada8979f131ea71fe1465c029c552772.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143250/82949f24ea68cdd6c14e180c0bd4e195.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143250/8b73029271b1f3ef430bfdffeb5234ae.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143250/f99aa5af540f02fb411268ce93a545f9.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143250/9cc25da5512b779e2b1252901058470a.jpg"
   ],
   "url": "https://www.goodsmile.com/en/product/1143250",
   "pc": 1,
@@ -13546,6 +13546,100 @@
   "pc": 1,
   "st": "preorder",
   "ad": "2026-12-22",
+  "fc": 1
+ },
+ {
+  "n": "figma Hiroshi Nohara",
+  "l": "figma",
+  "s": "Style of Hiroshi Nohara's LUNCH",
+  "m": "Good Smile Company",
+  "sc": "figma",
+  "r": "TBA",
+  "img": "images/figma-hiroshi-nohara-dad825b5.jpg",
+  "imgs": [
+   "images/figma-hiroshi-nohara-dad825b5.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148105/UQNZuAi0fL6eHPvtsG3RpFknDbmxV2aM.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148105/FYnDGwNiUvy2JSufLHkj4KVQpzThCtMR.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148105/u2wWer6bym3BT7Lqk91GvAiEcFgQjVxa.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148105/bj9WTXp7ctAvyK2JYukx5GMzHfwZrd1q.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148105/Ss9TPp3dR8VAmXuZw4tiazqL57Qkej6F.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148105/rf8bJBQdkPqX0Ks9VTmCH465hEaW7pzg.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148105/KNSHRF9kpfbA6sJWXVzviY5qea1xgrtm.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148105/Sv4myhHUK6wncxTGDes798Qqu1gJkYLz.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148105/SB0egtHJfUnq2k3YKrwZi76FazQ4cE8y.jpg"
+  ],
+  "url": "https://www.goodsmile.com/en/product/1148105",
+  "pc": 1,
+  "st": "preorder",
+  "ad": "2026-12-24",
+  "fc": 1
+ },
+ {
+  "n": "Nendoroid Doll P3R Protagonist: School Uniform Ver.",
+  "l": "Nendoroid",
+  "s": "Persona3 Reload",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "TBA",
+  "img": "images/nendoroid-doll-p3r-protagonist-school-uniform-ver-2ffcc6bd.jpg",
+  "imgs": [
+   "images/nendoroid-doll-p3r-protagonist-school-uniform-ver-2ffcc6bd.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144771/kdWyPXQAZYLtN1gbKuc5JU6GxhVCp29M.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144771/6eq4BQHzjuFKVAitNgmGs2Dd8Ewa1S79.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144771/WpDEb87ewFGRgS2ZtqMznVHB9jfyv5JX.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144771/Wda8FxJcSNgvCK64nyVZwbq7hDLRHj0P.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144771/EGQpXcz4H61N5qsPkrfLZwBV07FgJRD2.jpg"
+  ],
+  "url": "https://www.goodsmile.com/en/product/1144771/Nendoroid+Doll+P3R+Protagonist+School+Uniform+Ver.",
+  "pc": 1,
+  "st": "preorder",
+  "ad": "2026-12-24",
+  "fc": 1
+ },
+ {
+  "n": "Nendoroid Doll Outfit Set: P3R Protagonist - School Uniform Ver.",
+  "l": "Nendoroid",
+  "s": "Persona3 Reload",
+  "m": "Good Smile Company",
+  "sc": "Nendoroid",
+  "r": "TBA",
+  "img": "images/nendoroid-doll-outfit-set-p3r-protagonist-school-uniform-ver-9e693bf6.jpg",
+  "imgs": [
+   "images/nendoroid-doll-outfit-set-p3r-protagonist-school-uniform-ver-9e693bf6.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144772/KJUe3nTi4upd1S56GAVshX9wfayYbWtQ.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144772/8YERWL37efZ6vCwzpDUAnkKa5q1J4XS2.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144772/sqfDbcytN9ZkF78h6vun0MB2JPQiedUL.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144772/i1rKuV9SaBzdktTqNQ8fcUP2H4enwJZC.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1144772/1WURbG8fYm7JTj6BLaip5S4y2uPMtHdv.jpg"
+  ],
+  "url": "https://www.goodsmile.com/en/product/1144772/Nendoroid+Doll+Outfit+Set+P3R+Protagonist+-+School+Uniform+Ver.",
+  "pc": 1,
+  "st": "preorder",
+  "ad": "2026-12-24",
+  "fc": 1
+ },
+ {
+  "n": "Ägir: Private Quarters Ver. (1/3 Scale)",
+  "l": "Scale figure",
+  "s": "Azur Lane",
+  "m": "Good Smile Company",
+  "sc": "1/3 scale",
+  "r": "TBA",
+  "img": "images/gir-private-quarters-ver-1-3-scale-bc7cec73.jpg",
+  "imgs": [
+   "images/gir-private-quarters-ver-1-3-scale-bc7cec73.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148486/zJvfujUYpLy1mC8khcT4baEnGiMeXRsH.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148486/VuHb6y0CaBRt5LPKGMeJThXAQSw1FjDx.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148486/eX1fWzihysuLPY5m4ZR9jBKa2UJwrQvT.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148486/vTLDqkCiNKEnr8SWRzMA1tps4GgUhwe3.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148486/uV3iRdG9BEk5Tazr6WSQ1NAjbvq7PMUC.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148486/eCwHha9vXj2ZprFMR3W0utVUzfdD6BSq.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148486/fC2kVQDeR8FdNrGvBtEZ3XHPMShpzysg.jpg"
+  ],
+  "url": "https://www.goodsmile.com/en/product/1148486/%C3%84gir+Private+Quarters+Ver.+1+3+Scale+",
+  "pc": 1,
+  "st": "preorder",
+  "ad": "2026-12-24",
   "fc": 1
  }
 ]
