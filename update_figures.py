@@ -400,6 +400,9 @@ def face_size(data, det):
 
 def face_first(fig, det):
     """The closest shot that still shows the figure (biggest face, but not an extreme close-up) becomes the cover."""
+    if "outfit set" in fig["n"].lower():  # clothes only: keep the shop's own first photo
+        fig["fc"] = 1
+        return
     pics = list(dict.fromkeys([u for u in (fig.get("imgs") or [fig.get("img")]) if u]))
     best, best_size, closeup, failed = "", 0, "", False
     for u in pics:

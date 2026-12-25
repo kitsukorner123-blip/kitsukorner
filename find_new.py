@@ -3,7 +3,7 @@ import datetime, json, re, time, urllib.request
 
 HDR = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
        "Accept-Language": "en-US,en;q=0.9"}
-DAYS = 3  # Solaris: only products published in the last 3 days
+DAYS = 30  # Solaris: only products published in the last 30 days
 
 def get(u):
     return urllib.request.urlopen(urllib.request.Request(u, headers=HDR), timeout=30).read().decode("utf-8", "ignore")
