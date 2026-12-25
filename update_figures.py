@@ -209,6 +209,11 @@ def scale_of(line, name, title):
     r = re.search(r"\b1/\d{1,2}\b", title)
     return (r.group(0) + " scale") if r else line
 
+def spec_scale(page):
+    """Scale from the Specifications text, for Good Smile names that don't include it."""
+    m = re.search(r"(?i)\bpainted\b[^<]{0,80}?(?<![\d/.])(1/\d{1,2})\s*scale", page)
+    return m.group(1) if m else ""
+
 def is_solaris(url):
     return "solarisjapan.com/products/" in (url or "")
 
@@ -519,6 +524,9 @@ for url in uniq_urls:
             nonfig_urls.add(url)
             continue
         line = line_of(title, url)
+        sc_text = title
+        if line == "Other" and "goodsmile.com" in url and spec_scale(page):
+            line, sc_text = "Scale figure", title + " " + spec_scale(page)
         if line == "Other":  # the name shows no section: a prize maker (Taito, SEGA, FuRyu, Banpresto) means a prize figure
             _mk = bbts_info(page)["maker"] if is_bbts(url) else solaris_info(page)["maker"] if is_solaris(url) else ""
             if is_prize_maker(_mk) or is_prize_maker(meta(page, "og:description")):
@@ -591,11 +599,16 @@ for url in uniq_urls:
             txt = re.sub(r"<[^>]+>", " ", page)
             print("   no date for", name, "- hints:", [m.strip() for m in re.findall(r".{0,30}\b20(?:26|27|28)\b.{0,30}", txt)[:3]])
         fig = next((x for x in figures if link_key(x.get("url")) == link_key(url) or slug(x["n"]) == slug(name)), None)
+        if fig and sol and "goodsmile.com" in (fig.get("url") or ""):
+            print("SKIPPED  already listed from Good Smile:", name)
+            continue
         if fig:
             fig["url"] = url
             fig["pc"] = 1
             fig.pop("fc", None)  # photos may change, check the cover again
             fig["l"] = line
+            if line == "Scale figure":  # keep the scale, or the clean-up below drops names without "1/7"
+                fig["sc"] = scale_of(line, name, sc_text)
             if img: fig["img"] = img
             if is_rerelease(title): fig["rr"] = 1
             else: fig.pop("rr", None)
@@ -616,7 +629,7 @@ for url in uniq_urls:
                 print("SKIPPED  old product (already released):", name)
                 continue
             figures.append({"n": name, "l": line, "s": series or line, "m": maker,
-                            "sc": scale_of(line, name, title), "r": date or "TBA", "img": img, "imgs": imgs, "url": url, "pc": 1,
+                            "sc": scale_of(line, name, sc_text), "r": date or "TBA", "img": img, "imgs": imgs, "url": url, "pc": 1,
                             "st": status, "ad": datetime.date.today().isoformat(), **({"rr": 1} if is_rerelease(title) else {})})
             print("ADDED   ", "[%s]" % line, name, "|", date or "date not found", "|", "%d photos" % len(imgs) if imgs else "NO IMG")
     except Exception as e:
@@ -663,18 +676,6 @@ for x in figures:
         print("DUPLICATE removed:", x["n"])
 figures = unique
 
-# the same figure listed once from Good Smile and once from Solaris: warn, don't delete
-def _tokens(n):
-    n = re.sub(r"\([^()]*\)", " ", n.lower())
-    return {w for w in re.findall(r"[a-z0-9]+", n) if w not in ("scale", "figure", "pop", "up", "parade", "the", "of", "ver")}
-_gs = [x for x in figures if "goodsmile" in (x.get("url") or "")]
-_sj = [x for x in figures if "solarisjapan" in (x.get("url") or "")]
-for a in _gs:
-    ta = _tokens(a["n"])
-    for b in _sj:
-        if len(ta) >= 2 and ta <= _tokens(b["n"]):
-            print("CHECK possible duplicate (Good Smile / Solaris):", a["n"], "|", b["n"])
-
 for x in figures:
     x["m"] = clean_maker(x.get("m"))
     if x["m"].lower() == "solaris japan":  # the shop is not a manufacturer
@@ -711,6 +712,48 @@ for x in figures:
         print("REMOVED ", x["n"], "(release month passed)")
     else:
         kept.append(x)
+# the same figure from both Good Smile and Solaris: remove the Solaris copy only when it is clearly the same item
+GS_MAKERS = ("good smile", "max factory", "phat", "orange rouge", "freeing")
+EDITIONS = {"dx", "deluxe", "bonus", "limited", "exclusive", "special", "another"}
+
+def _words(t):
+    t = re.sub(r"(?<![\d/.])1/\d{1,2}(?![\d/])", " ", (t or "").lower())
+    skip = ("scale", "figure", "pop", "up", "parade", "nendoroid", "figma", "the", "of", "ver", "version")
+    return {w for w in re.findall(r"[^\W_]+", t) if w not in skip}
+
+def _scale(x):
+    m = re.search(r"(?<![\d/.])1/\d{1,2}(?![\d/])", "%s %s" % (x["n"], x.get("sc") or ""))
+    return m.group(0) if m else ""
+
+def compare(gs, sj):
+    """"same", "maybe" (only warn) or "" for a Good Smile figure and a Solaris figure."""
+    series = _words(sj.get("s"))
+    a, b = _words(gs["n"]), _words(sj["n"])
+    if b - series:  # Solaris names start with the series, Good Smile names don't
+        a, b = a - series or a, b - series
+    if not a or not a <= b:
+        return ""
+    extra = (_words(sj.get("url", "").split("/")[-1].replace("-", " ")) & EDITIONS) - _words(gs["n"])
+    same_scale = not (_scale(gs) and _scale(sj)) or _scale(gs) == _scale(sj)
+    same_maker = any(m in (sj.get("m") or "").lower() for m in GS_MAKERS)
+    if a == b and not extra and same_scale and same_maker and gs.get("l") == sj.get("l"):
+        return "same"
+    return "maybe" if len(a) >= 2 else ""
+
+_gs = [x for x in kept if "goodsmile.com" in (x.get("url") or "")]
+_drop = []
+for sj in [x for x in kept if is_solaris(x.get("url"))]:
+    for gs in _gs:
+        result = compare(gs, sj)
+        if result == "same":
+            if gs.get("r") in ("", "TBA", None) and ym(sj.get("r")) and ym(sj["r"]) >= this_month:
+                gs["r"] = sj["r"]  # keep the date Solaris had
+            print("REMOVED ", sj["n"], "(Solaris copy of Good Smile:", gs["n"] + ")")
+            _drop.append(sj)
+            break
+        if result == "maybe":
+            print("CHECK possible duplicate (Good Smile / Solaris):", gs["n"], "|", sj["n"])
+kept = [x for x in kept if x not in _drop]
 det = face_detector()
 if det is not None:
     for x in kept:
