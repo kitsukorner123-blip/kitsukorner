@@ -413,6 +413,27 @@ if(same.length){more.querySelector("h3").textContent="More from "+f.s;same.forEa
 modal.scrollTop=0;};
 })();
 
+
+/* browser Back / phone back gesture: figure page -> list -> home */
+(function(){
+var popping=false,st=function(){return history.state||{};},homeGo=goHome,openF=openM,closeF=closeM,r3=render;
+history.replaceState(null,"");
+render=function(){r3();if(popping)return;
+if(browse&&!st().v)history.pushState({v:"list"},"");
+else if(!browse&&st().v==="list")history.replaceState(null,"");};
+openM=function(f){openF(f);if(popping)return;
+if(st().v==="fig")history.replaceState({v:"fig",u:f.url,under:st().under},"");
+else history.pushState({v:"fig",u:f.url,under:st().v||""},"");};
+closeM=function(){if(st().v==="fig")history.back();else closeF();};
+document.getElementById("mx").onclick=function(){closeM();};
+document.getElementById("home").onclick=function(){if(st().v==="list")history.back();else homeGo();};
+window.addEventListener("popstate",function(){var s=st();popping=true;
+if(s.v==="fig"){var f=FIGURES.filter(function(x){return x.url===s.u;})[0];if(f)openM(f);}
+else{if(modal.className==="on")closeF();
+if(!s.v&&browse)homeGo();
+else if(s.v==="list"&&!browse){browse=true;render();}}
+popping=false;});
+})();
 }
 fetch("figures.json").then(function(r){return r.json();}).then(function(d){FIGURES=d;boot();}).catch(function(){document.getElementById("grid").innerHTML='<div class="empty">Could not load figures.</div>';});
 (function(){var b=document.getElementById("hpre"),m=document.getElementById("hpm");if(!b||!m)return;
