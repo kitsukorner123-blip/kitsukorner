@@ -215,7 +215,7 @@ body.browsing #shop #grid{margin:0!important;padding:0!important;max-width:none!
 <div class="marq" id="mq1" aria-hidden="true"><div class="mt"><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span></div></div>
 <div id="views" style="display:flex;gap:8px;max-width:420px;margin:16px auto;padding:0 16px"><button type="button" class="btn primary" data-v="">Pre-order</button><button type="button" class="btn" data-v="closed">Closed</button></div>
 <div class="bar">
-<input id="q" type="search" placeholder="Search figure or series">
+<input autocomplete="off" id="q" type="search" placeholder="Search figure or series">
 <select id="ln" hidden><option value="">All lines</option></select>
 <select id="mf"><option value="">All manufacturers</option></select>
 <select id="mo"><option value="">All release dates</option></select>
@@ -386,8 +386,10 @@ var moved=[".backrow","#views",".bar"].map(function(s){var el=document.querySele
 var sel=document.getElementById("ln"),title=document.createElement("h4");title.textContent="Line";more.appendChild(title);more.appendChild(lines);
 var inside=false;
 function layout(){
+var typing=document.activeElement===q;
 if(browse&&!inside){side.appendChild(moved[0].el);side.appendChild(moved[1].el);side.appendChild(t);more.insertBefore(moved[2].el,title);side.appendChild(more);inside=true;}
 else if(!browse&&inside){moved.forEach(function(m){m.mark.parentNode.insertBefore(m.el,m.mark.nextSibling);});inside=false;}
+if(typing&&document.activeElement!==q)q.focus({preventScroll:true});
 if(!browse)return;
 lines.innerHTML="";Array.prototype.forEach.call(sel.options,function(o){var n=FIGURES.filter(function(f){return inView(f)&&(!o.value||f.l===o.value);}).length;if(!n)return;
 var b=document.createElement("button");b.type="button";b.className=sel.value===o.value?"on":"";b.innerHTML="<span></span><span>"+n+"</span>";b.firstChild.textContent=o.value||"All figures";
@@ -408,6 +410,9 @@ openM=function(f){open0(f);
 var cl=f.st==="closed";
 boxes.innerHTML='<div class="'+(cl?'cl':'')+'">'+(cl?'Pre-order closed':'Pre-order open')+'<small>'+(cl?'No longer taking orders':'Message us to order')+'</small></div><div>'+esc(f.r||"TBA")+'<small>Release date</small></div>';
 info.innerHTML=[["Series",f.s],["Maker",f.m],["Line",f.l],["Scale",f.sc===f.l?"":f.sc]].filter(function(r){return r[1];}).map(function(r){return "<tr><th>"+r[0]+"</th><td>"+esc(r[1])+"</td></tr>";}).join("");
+var ds=document.getElementById("mdesc");if(!ds){ds=document.createElement("div");ds.id="mdesc";ds.style.cssText="margin-top:18px;line-height:1.6;white-space:pre-line";(info.closest("table")||info).insertAdjacentElement("afterend",ds);}
+ds.style.display=f.desc?"":"none";
+ds.innerHTML='<h3 style="margin:0 0 6px;font-size:15px">Product Description</h3><p style="margin:0">'+esc(f.desc||"")+'</p>';
 var same=FIGURES.filter(function(x){return x!==f&&f.s&&x.s===f.s&&inView(x);}).slice(0,6);
 more.innerHTML=same.length?'<h3></h3><div class="row"></div>':"";
 if(same.length){more.querySelector("h3").textContent="More from "+f.s;same.forEach(function(x){var b=document.createElement("button");b.type="button";b.innerHTML='<img alt="" loading="lazy" src="'+esc(x.img||"")+'"><span></span>';b.lastChild.textContent=x.n;b.onclick=function(){openM(x);};more.querySelector(".row").appendChild(b);});}
