@@ -177,6 +177,7 @@ body.browsing .hero,body.browsing .marq,body.browsing .stitle{display:none}
 <p class="hsub">Reserve yours before they release. Send us a message on Instagram or TikTok and we’ll take your pre-order.</p>
 <div class="hbtn"><a class="hb p" id="hgo" href="#cats">Browse figures</a><span class="pw"><button type="button" class="hb" id="hpre" aria-haspopup="true" aria-expanded="false">Pre-order</button><span class="pm" id="hpm" hidden><a class="igl" target="_blank" rel="noopener" href="#">Instagram</a><a class="ttl" target="_blank" rel="noopener" href="#">TikTok</a></span></span></div></div></section>
 <div class="marq" id="mq1" aria-hidden="true"><div class="mt"><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span></div></div>
+<div id="views" style="display:flex;gap:8px;max-width:420px;margin:16px auto;padding:0 16px"><button type="button" class="btn primary" data-v="">Pre-order</button><button type="button" class="btn" data-v="closed">Closed</button></div>
 <div class="bar">
 <input id="q" type="search" placeholder="Search figure or series">
 <select id="ln" hidden><option value="">All lines</option></select>
@@ -226,16 +227,21 @@ var HOMEPICS=["data:image/webp;base64,UklGRsJuAABXRUJQVlA4ILZuAABQIwKdASrgAVgCPn
 function allPics(){return HOMEPICS;}
 // Fixed "Browse by line" pictures. To choose one, add it here, e.g. {"Nendoroid":"images/name.jpg"}
 var TILEPICS={};
+var view="";
+function inView(f){return (f.st==="closed")===(view==="closed");}
+var vbs=Array.prototype.slice.call(document.querySelectorAll("#views button"));
+vbs.forEach(function(b){var v=b.getAttribute("data-v"),t=b.textContent;b.textContent=t+" ("+FIGURES.filter(function(f){return (f.st==="closed")===(v==="closed");}).length+")";b.onclick=function(){view=v;vbs.forEach(function(x){x.className=x===b?"btn primary":"btn";});render();};});
 function buildCats(){
-var n={};POOL={};FIGURES.forEach(function(x){n[x.l]=(n[x.l]||0)+1;if(x.img)(POOL[x.l]=POOL[x.l]||[]).push(x.img);});
-var names=uniq(function(x){return x.l;}).sort(function(a,b){return ci(a)-ci(b)||(a<b?-1:a>b?1:0);});
+var SHOWN=FIGURES.filter(inView);
+var n={};POOL={};SHOWN.forEach(function(x){n[x.l]=(n[x.l]||0)+1;if(x.img)(POOL[x.l]=POOL[x.l]||[]).push(x.img);});
+var names=uniq(function(x){return x.l;}).filter(function(v){return n[v];}).sort(function(a,b){return ci(a)-ci(b)||(a<b?-1:a>b?1:0);});
 cats.innerHTML="";
 [""].concat(names).forEach(function(v){
 var b=document.createElement("button");b.type="button";b.className="tile"+(v?"":" all")+(ln.value===v?" on":(ln.value?" dim":""));
 var inner="";
 if(v){if(!CUR[v]&&POOL[v])CUR[v]=TILEPICS[v]||POOL[v].slice().sort()[0];if(CUR[v])inner='<img loading="lazy" alt="" data-c="'+esc(v)+'" src="'+esc(CUR[v])+'" onerror="this.remove()">';}
 else inner='<div class="collage">'+allPics().map(function(u,i){return '<img loading="lazy" alt="" data-i="'+i+'" src="'+esc(u)+'" onerror="this.remove()">';}).join("")+"</div>";
-b.innerHTML=inner+'<div class="lbl">'+esc(v?lab(v):"All figures")+'<span>'+(v?n[v]:FIGURES.length)+'</span></div>';
+b.innerHTML=inner+'<div class="lbl">'+esc(v?lab(v):"All figures")+'<span>'+(v?n[v]:SHOWN.length)+'</span></div>';
 b.onclick=function(){browse=true;ln.value=v;render();window.scrollTo({top:document.querySelector(".bar").offsetTop-12,behavior:"smooth"});};cats.appendChild(b);});}
 function goHome(){q.value="";ln.value="";mf.value="";mo.value="";browse=false;render();window.scrollTo({top:0,behavior:"smooth"});}
 document.getElementById("home").onclick=goHome;
@@ -252,7 +258,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function tags(f){return '<div class="tags">'+(f.st==='closed'?'<span class="tag cl">Closed</span>':'<span class="tag pre">Pre-order</span>')+''+(f.rr?'<span class="tag rr">Re-release</span>':'')+'</div>';}
 function render(){
 var t=q.value.trim().toLowerCase(),list=FIGURES.filter(function(f){
-return (!t||(f.n+" "+f.s).toLowerCase().indexOf(t)>=0)&&(!ln.value||f.l===ln.value)&&(!mf.value||f.m===mf.value)&&(!mo.value||f.r===mo.value);}).sort(function(a,b){return ci(a.l)-ci(b.l);});
+return inView(f)&&(!t||(f.n+" "+f.s).toLowerCase().indexOf(t)>=0)&&(!ln.value||f.l===ln.value)&&(!mf.value||f.m===mf.value)&&(!mo.value||f.r===mo.value);}).sort(function(a,b){return ci(a.l)-ci(b.l);});
 buildCats();
 if(t||ln.value||mf.value||mo.value)browse=true;
 cats.style.display=browse?"none":"";document.getElementById("home").hidden=!browse;document.body.classList.toggle("browsing",browse);
@@ -264,7 +270,7 @@ c.querySelectorAll("button").forEach(function(b){b.onclick=function(e){e.stopPro
 c.style.cursor="pointer";c.onclick=function(){openM(f);};
 var warm=function(){if(c._w)return;c._w=1;var u=pics(f)[0];if(u)(new Image()).src=u;};c.addEventListener("mouseenter",warm);c.addEventListener("touchstart",warm,{passive:true});
 grid.appendChild(c);}
-if(!browse){var DAYS=1,cut=new Date(Date.now()-DAYS*864e5).toISOString().slice(0,10),rec=FIGURES.filter(function(x){return x.ad&&x.ad>=cut;}).sort(function(a,b){return a.ad<b.ad?1:a.ad>b.ad?-1:0;}).slice(0,12);
+if(!browse){var DAYS=1,cut=new Date(Date.now()-DAYS*864e5).toISOString().slice(0,10),rec=FIGURES.filter(function(x){return inView(x)&&x.ad&&x.ad>=cut;}).sort(function(a,b){return a.ad<b.ad?1:a.ad>b.ad?-1:0;}).slice(0,12);
 if(rec.length){var rh=document.createElement("div");rh.className="cat";rh.innerHTML="Recently added <span>"+rec.length+"</span>";grid.appendChild(rh);rec.forEach(addCard);}}
 list.forEach(function(f){
 if(!ln.value&&f.l!==last){var h=document.createElement("div");h.className="cat";h.innerHTML=esc(lab(f.l))+" <span>"+cc[f.l]+"</span>";grid.appendChild(h);last=f.l;}
