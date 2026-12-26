@@ -815,6 +815,42 @@ for x in kept:
         x["dl"] = deadlines[k]
     x["st"] = "closed" if is_closed(x.get("dl")) else "preorder"
 print("closed pre-orders:", sum(x["st"] == "closed" for x in kept))
+# descriptions from Good Smile product pages (the whole "Product Description" section)
+def cut_notes(t):
+    """Keep only the description: stop at purchase, consideration and order notes."""
+    return re.split(r"(?i)where to purchase|(?:■\s*)?for customers |important (?:announcement|notice|consideration)|considerations?\s*(?::|\n)|about orders|product specifications|please (?:see the following|note)|good smile company bonuses are", t or "")[0].rstrip(" \n*-■・").strip()
+
+def description_of(page):
+    body = re.sub(r"(?s)<script.*?</script>|<style.*?</style>", " ", page)
+    m = re.search(r"(?s)>\s*Product Description\s*</[^>]+>(.*?)(?=Product Specifications|Where to Purchase|About Orders|Good Smile Company Bonuses are)", body)
+    if not m:
+        return ""
+    t = re.sub(r"\s*\n\s*", " ", m.group(1))
+    t = re.sub(r"(?i)<br\s*/?>|</(?:p|div|li|h\d)>", "\n", t)
+    t = H.unescape(re.sub(r"<[^>]*>|<[^>]*$", "", t)).replace("\xa0", " ")
+    t = "\n".join(l.strip() for l in t.split("\n"))
+    return re.sub(r"\n{3,}", "\n\n", t).strip().rstrip("*").strip()
+
+for x in kept:
+    if x.get("dfull") or "goodsmile.com" not in (x.get("url") or ""):
+        continue
+    try:
+        page = get(x["url"])
+        time.sleep(1)
+    except Exception as e:
+        print("no description for", x["n"], e)  # tried again next run
+        continue
+    full, short = description_of(page), meta(page, "og:description").strip()
+    if not full:
+        print("no Product Description section found for", x["n"])
+    if not x.get("desc") or x["desc"] == short:  # your own text is never replaced
+        x["desc"] = full
+    if full:
+        x["dfull"] = 1
+for x in kept:
+    if x.get("dfull"):
+        x["desc"] = cut_notes(x.get("desc"))
+print("figures with a full description:", sum(bool(x.get("dfull")) for x in kept))
 with open("figures.json", "w", encoding="utf-8") as f:
     json.dump(kept, f, ensure_ascii=False, indent=1)
 print("figures in list now:", len(kept))
