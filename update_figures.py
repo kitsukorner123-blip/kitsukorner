@@ -57,7 +57,7 @@ def clean_name(t):
     t = strip_rerelease(t)
     return re.sub(r"^POP UP PARADE\s+", "", t).strip()
 
-NOT_FIGURE = r"\b(plush|plushie|acrylic|keychain|key chain|can badge|badge|sticker|mug|poster|tapestry|towel|cushion|pouch|rubber strap|charm|plastic model|model kit|moderoid|figure-rise|gashapon|blind box|clear file|tote|t-shirt|playmat|artbook|art book|dakimakura|trading card|booster|nendoroid more|parts)\b"
+NOT_FIGURE = r"\b(plush|plushie|acrylic|keychain|key chain|can badge|badge|sticker|mug|poster(?! colou?r)|tapestry|towel|cushion|pouch|rubber strap|charm|plastic model|model kit|moderoid|figure-rise|gashapon|blind box|clear file|tote|t-shirt|playmat|artbook|art book|dakimakura|trading card|booster|nendoroid more|parts)\b"
 
 # adult content: only explicit markers in the name, link or short description (not series or character names)
 ADULT = r"(?<![a-z0-9])(futanari|futa|nsfw|r-?18|r-?18g|hentai|uncensored|censored|censor|censorship|white censor(?:ed)?|nude|erotic|lewd|oppai|adults? only|adult ver(?:sion)?\.?|18\s?\+|18\+ only)(?![a-z0-9])"
@@ -152,6 +152,8 @@ def unique_photos(urls):
     for u, data in zip(urls, datas):
         if data is None:
             keep.append(u)
+            continue
+        if len(urls) > 1 and is_banner(data):
             continue
         md5, ah = photo_sig(data)
         if any(md5 == m or (ah is not None and a is not None and bin(ah ^ a).count("1") <= 3) for m, a in sigs):
@@ -403,6 +405,43 @@ def face_size(data, det):
     faces = det.detectMultiScale(cv2.equalizeHist(img), scaleFactor=1.05, minNeighbors=4, minSize=(24, 24))
     return max((w * h for _, _, w, h in faces), default=0) / (img.shape[0] * img.shape[1])
 
+def deadline_of(page):
+    """Good Smile's pre-order closing time, e.g. 2026-12-16T23:59:59+09:00 (the latest if there are several)."""
+    found = re.findall(r'"reservation_deadline"\s*:\s*"(20[^"]+)"', page.replace("\\/", "/"))
+    return max(found) if found else ""
+
+def is_closed(dl):
+    try:
+        return datetime.datetime.fromisoformat(dl) < datetime.datetime.now(datetime.timezone.utc)
+    except (ValueError, TypeError):
+        return False
+
+deadlines = {}
+
+def is_banner(data):
+    """Very wide promo pictures (logo, name, "Feature Site") are not photos of the figure."""
+    try:
+        from PIL import Image
+        w, h = Image.open(io.BytesIO(data)).size
+        return w >= 2.5 * h
+    except Exception:
+        return False
+
+def drop_banner_covers(figs):
+    """Saved covers that are banners: take them out, so a real photo is chosen."""
+    for x in figs:
+        img = x.get("img") or ""
+        if img.startswith("http") or not os.path.exists(img):
+            continue
+        with open(img, "rb") as f:
+            if not is_banner(f.read()):
+                continue
+        rest = [u for u in (x.get("imgs") or []) if u != img]
+        if rest:
+            x["img"], x["imgs"] = rest[0], rest
+            x.pop("fc", None)
+            print("BANNER  ", x["n"])
+
 def face_first(fig, det):
     """The closest shot that still shows the figure (biggest face, but not an extreme close-up) becomes the cover."""
     if "outfit set" in fig["n"].lower():  # clothes only: keep the shop's own first photo
@@ -415,6 +454,11 @@ def face_first(fig, det):
         if data is None:
             failed = True
             continue
+        if is_banner(data) and len(fig.get("imgs") or []) > 1:
+            fig["imgs"] = [p for p in fig["imgs"] if p != u]
+            if fig.get("img") == u:
+                fig["img"] = fig["imgs"][0]
+            continue
         size = face_size(data, det)
         if best_size < size <= 0.2:
             best, best_size = u, size
@@ -423,7 +467,7 @@ def face_first(fig, det):
     best = best or closeup
     if best:
         fig["img"] = best
-        fig["imgs"] = [best] + [u for u in pics if u != best]
+        fig["imgs"] = [best] + [u for u in (fig.get("imgs") or pics) if u != best]
         print("COVER   ", fig["n"])
     elif failed:
         return  # try again next run
@@ -496,12 +540,14 @@ for url in uniq_urls:
         skipped_old += 1  # old released product: don't even open the page
         continue
     known = next((x for x in figures if link_key(x.get("url")) == link_key(url)), None)
-    if known and known.get("pc") and known.get("r") not in ("", "TBA", None) and not FULL:
+    if known and known.get("pc") and known.get("r") not in ("", "TBA", None) and ("dl" in known or "goodsmile.com" not in url) and not FULL:
         skipped_done += 1  # already scanned with a date and clean photos: nothing to check
         continue
     try:
         page = get(url)
         time.sleep(1)
+        if "goodsmile.com" in url:
+            deadlines[link_key(url)] = deadline_of(page)
         title = title_of(page)
         name = clean_name(title)
         if not name:
@@ -754,6 +800,7 @@ for sj in [x for x in kept if is_solaris(x.get("url"))]:
         if result == "maybe":
             print("CHECK possible duplicate (Good Smile / Solaris):", gs["n"], "|", sj["n"])
 kept = [x for x in kept if x not in _drop]
+drop_banner_covers(kept)
 det = face_detector()
 if det is not None:
     for x in kept:
@@ -762,6 +809,12 @@ if det is not None:
                 face_first(x, det)
             except Exception as e:
                 print("face check failed for", x["n"], e)
+for x in kept:
+    k = link_key(x.get("url"))
+    if k in deadlines:
+        x["dl"] = deadlines[k]
+    x["st"] = "closed" if is_closed(x.get("dl")) else "preorder"
+print("closed pre-orders:", sum(x["st"] == "closed" for x in kept))
 with open("figures.json", "w", encoding="utf-8") as f:
     json.dump(kept, f, ensure_ascii=False, indent=1)
 print("figures in list now:", len(kept))

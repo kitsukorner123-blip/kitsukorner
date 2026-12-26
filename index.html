@@ -31,7 +31,7 @@ header p{margin:14px auto 0;max-width:480px;font-size:14px;color:var(--muted)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .tags{position:absolute;left:8px;top:8px;z-index:2;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none;max-width:calc(100% - 52px)}
 .tag{font-size:10px;font-weight:700;letter-spacing:.03em;line-height:1;padding:4px 7px;border-radius:999px;background:rgba(43,33,64,.82);color:#fff;white-space:nowrap}
-.tag.in{background:#1f9d6b}.tag.rr{background:var(--yellow);color:var(--ink)}
+.tag.in{background:#1f9d6b}.tag.cl{background:#555}.tag.rr{background:var(--yellow);color:var(--ink)}
 .body{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .series{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600}
 .name{font-weight:600;font-size:15px}
@@ -249,7 +249,7 @@ window.open(url,"_blank","noopener");
 }
 function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function tags(f){return '<div class="tags"><span class="tag pre">Pre-order</span>'+(f.rr?'<span class="tag rr">Re-release</span>':'')+'</div>';}
+function tags(f){return '<div class="tags">'+(f.st==='closed'?'<span class="tag cl">Closed</span>':'<span class="tag pre">Pre-order</span>')+''+(f.rr?'<span class="tag rr">Re-release</span>':'')+'</div>';}
 function render(){
 var t=q.value.trim().toLowerCase(),list=FIGURES.filter(function(f){
 return (!t||(f.n+" "+f.s).toLowerCase().indexOf(t)>=0)&&(!ln.value||f.l===ln.value)&&(!mf.value||f.m===mf.value)&&(!mo.value||f.r===mo.value);}).sort(function(a,b){return ci(a.l)-ci(b.l);});
