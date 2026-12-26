@@ -156,6 +156,13 @@ body.browsing .hero,body.browsing .marq,body.browsing .stitle{display:none}
 .soc a:hover{border-color:var(--accent)}
 .wait{font-family:var(--hf);text-transform:uppercase;letter-spacing:.08em;font-size:15px;color:var(--accent);margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.mt,.hpw img{animation:none}.rv:not(.in){opacity:1}.rv.in{animation:none}.tile,.card{transition:none}}
+.open-now{grid-column:1/-1;text-align:center}.open-now h2{margin:8px 0 20px}
+.on-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px;text-align:left}
+@media(max-width:1000px){.on-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:560px){.on-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.on-card{display:flex;flex-direction:column;gap:6px;padding:0 0 12px;border:0;border-bottom:1px solid rgba(128,128,128,.3);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.on-card img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:6px}
+.on-m{font-size:11px;opacity:.65}.on-n{font-size:13px;line-height:1.35;flex:1}.on-p{font-size:12px;font-weight:700}
+.open-now .on-all{margin:22px auto 8px;display:inline-block;flex:none;padding:12px 48px;cursor:pointer}
 </style>
 <style>
 /* phones: all four floating pictures, two above the text and two below */
@@ -270,8 +277,10 @@ c.querySelectorAll("button").forEach(function(b){b.onclick=function(e){e.stopPro
 c.style.cursor="pointer";c.onclick=function(){openM(f);};
 var warm=function(){if(c._w)return;c._w=1;var u=pics(f)[0];if(u)(new Image()).src=u;};c.addEventListener("mouseenter",warm);c.addEventListener("touchstart",warm,{passive:true});
 grid.appendChild(c);}
-if(!browse){var DAYS=1,cut=new Date(Date.now()-DAYS*864e5).toISOString().slice(0,10),rec=FIGURES.filter(function(x){return inView(x)&&x.ad&&x.ad>=cut;}).sort(function(a,b){return a.ad<b.ad?1:a.ad>b.ad?-1:0;}).slice(0,12);
-if(rec.length){var rh=document.createElement("div");rh.className="cat";rh.innerHTML="Recently added <span>"+rec.length+"</span>";grid.appendChild(rh);rec.forEach(addCard);}}
+if(!browse&&view===""){var pid=function(x){var m=String(x.url||"").match(/product\/(\d+)/);return m?+m[1]:0;},now=FIGURES.filter(inView).sort(function(a,b){return (a.ad||"")<(b.ad||"")?1:(a.ad||"")>(b.ad||"")?-1:pid(b)-pid(a);}).slice(0,16);
+var sec=document.createElement("div");sec.className="open-now";sec.innerHTML='<h2>Preorders Open Now</h2><div class="on-grid"></div><button type="button" class="btn primary on-all">Ongoing Pre-orders</button>';
+now.forEach(function(f){var c=document.createElement("button");c.type="button";c.className="on-card";c.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+esc(f.img||('images/'+slug(f.n)+'.jpg'))+'"><span class="on-m">'+esc(f.m||"")+'</span><span class="on-n">'+esc(f.n)+'</span><span class="on-p">Message us for price</span>';c.onclick=function(){openM(f);};sec.querySelector(".on-grid").appendChild(c);});
+sec.querySelector(".on-all").onclick=function(){browse=true;render();window.scrollTo({top:document.querySelector(".bar").offsetTop-12,behavior:"smooth"});};grid.appendChild(sec);}
 list.forEach(function(f){
 if(!ln.value&&f.l!==last){var h=document.createElement("div");h.className="cat";h.innerHTML=esc(lab(f.l))+" <span>"+cc[f.l]+"</span>";grid.appendChild(h);last=f.l;}
 addCard(f);});
