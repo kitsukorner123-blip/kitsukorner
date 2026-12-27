@@ -335,7 +335,7 @@ grid.appendChild(c);}
 if(!browse&&view===""){var pid=function(x){var m=String(x.url||"").match(/product\/(\d+)/);return m?+m[1]:0;},now=FIGURES.filter(inView).sort(function(a,b){return (a.ad||"")<(b.ad||"")?1:(a.ad||"")>(b.ad||"")?-1:pid(b)-pid(a);}).slice(0,16);
 var sec=document.createElement("div");sec.className="open-now";sec.innerHTML='<h2>Pre-orders Open Now</h2><div class="on-grid"></div><button type="button" class="btn primary on-all">Ongoing Pre-orders</button>';
 now.forEach(function(f){var c=document.createElement("div");c.className="on-card";c.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+esc(f.img||('images/'+slug(f.n)+'.jpg'))+'"><span class="on-m">'+esc(f.m||"")+'</span><span class="on-n">'+esc(f.n)+'</span><div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div>';c.querySelectorAll("button").forEach(function(b){b.onclick=function(e){e.stopPropagation();dm(f,b.getAttribute("data-w"));};});c.onclick=function(){openM(f);};sec.querySelector(".on-grid").appendChild(c);});
-sec.querySelector(".on-all").onclick=function(){newest=true;browse=true;render();window.scrollTo({top:document.querySelector(".bar").offsetTop-12,behavior:"smooth"});};grid.appendChild(sec);}
+sec.querySelector(".on-all").onclick=function(){newest=true;browse=true;render();window.scrollTo({top:document.querySelector(".bar").offsetTop-12,behavior:"smooth"});};grid.appendChild(sec);return;}
 list.forEach(function(f){
 if(!newest&&!ln.value&&f.l!==last){var h=document.createElement("div");h.className="cat";h.innerHTML=esc(lab(f.l))+" <span>"+cc[f.l]+"</span>";grid.appendChild(h);last=f.l;}
 addCard(f);});
