@@ -203,7 +203,7 @@ body.browsing #shop #grid{margin:0!important;padding:0!important;max-width:none!
 #ftog{display:none}
 @media(max-width:760px){body.browsing #shop{display:block}body.browsing #side{position:static;max-height:none;margin-bottom:14px}#side .more{display:none}#side.open .more{display:block}body.browsing #ftog{display:block;width:100%;margin-bottom:10px}body.browsing #shop #grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style><style>body:not(.browsing) #views{display:none!important}</style><style>.hm{margin-top:34px;text-align:left;min-width:0}.hm-h{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px solid var(--accent);margin-bottom:12px}.hm-h h2{margin:6px 0}.hm-h .btn{flex:none;cursor:pointer;margin-bottom:6px}
-.hm-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.hm-card{flex:0 0 160px;scroll-snap-align:start;background:none;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}.hm-card img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff;border-radius:8px}.hm-card small,.hm-card span{display:block;font-size:12px}.hm-card small{opacity:.6}
+.hm-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.hm-card{flex:0 0 250px;scroll-snap-align:start;background:none;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}.hm-card img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff;border-radius:8px}.hm-card small,.hm-card span{display:block;font-size:12px}.hm-card small{opacity:.6}.hm-card span{font-size:14px}@media(max-width:760px){.hm-card{flex-basis:68vw}}
 </style></head>
 <body>
 <header>
@@ -515,7 +515,7 @@ var shop="Send us a message on Instagram or TikTok to pre-order.";
 function quiet(g){return [g+" ✦","From Kitsu Korner ✦",g+" ✦"];}
 var SEASONS={
 christmas:T([12,1],[12,26],"Merry Christmas from Kitsu Korner","Found something for your wishlist? "+shop,["Merry Christmas ✦","Build your wishlist ✦","DM us to pre-order ✦"],null,["❄","❅","❆"],{hat:true,lights:true}),
-newyear:T([12,27],[1,5],"Happy New Year from Kitsu Korner","New year, new shelf. "+shop,["Happy New Year ✦","New releases ✦","DM us to pre-order ✦"],null,["✦","✧","•"],{lights:true}),
+newyear:T([12,27],[1,5],"Happy New Year from Kitsu Korner","New year, new shelf. "+shop,["Happy New Year ✦","New releases ✦","DM us to pre-order ✦"],["#f5f7ff","#111a3a","#66708f","#dde2f4","#3346a8","#ffd76a","#0f1740"],["✦","✧","•"],{lights:true}),
 valentine:T([2,8],[2,14],"Happy Valentine's Day","A figure makes a sweet gift. "+shop,["Happy Valentine's Day ♥","With love from Kitsu Korner ♥","DM us to pre-order ♥"],["#fff4f8","#4a1030","#93667c","#f6d8e6","#d6336c","#ffc2da","#6d1440"],["♥","♡","❤"]),
 easter:T(md(new Date(Y,E.getMonth(),E.getDate()-7)),md(new Date(Y,E.getMonth(),E.getDate()+1)),"Happy Easter from Kitsu Korner","Hunting for something special? "+shop,["Happy Easter ✿","Egg-citing new figures ✿","DM us to pre-order ✿"],["#fbf8ff","#35264f","#7d719b","#e8e0f6","#7c5fd0","#ffe58a","#4b3685"],["🥚","✿","🐰"]),
 divali:T([10,25],[10,29],"Happy Divali","Wishing you light, joy and a bright year ahead.",quiet("Happy Divali"),["#fff9ee","#3d2304","#8b7150","#f3e3c4","#a86400","#ffd76a","#2e1a47"],["✦","✧"],{year:2027,lights:true}),
@@ -679,5 +679,26 @@ body #modal.on{background:#faf8f6!important}
 body .boxes div+div,body .tag.rr{background:#ffc845!important;color:#1f1a1a!important}
 body .boxes div.cl{background:#555!important;color:#fff!important}
 body #modal .box{color:#1f1a1a}
-</style></body>
+</style><script>
+(function(){
+// New Year fireworks: one burst every 3 to 7 seconds
+if(!document.body.classList.contains("sz-newyear")||!document.body.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var C=["#f5b700","#ff4d8d","#3b6cff","#9b5cf6","#00b8a9"];
+function burst(){
+if(!document.hidden){
+var x=innerWidth*(.1+Math.random()*.8),y=innerHeight*(.1+Math.random()*.4),col=C[Math.floor(Math.random()*C.length)];
+for(var i=0;i<28;i++){(function(i){
+var p=document.createElement("i"),a=i/28*2*Math.PI,r=60+Math.random()*70,dx=Math.cos(a)*r,dy=Math.sin(a)*r;
+p.setAttribute("aria-hidden","true");
+p.style.cssText="position:fixed;left:"+x+"px;top:"+y+"px;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:40;background:"+col;
+document.body.appendChild(p);
+p.animate([{transform:"translate(0,0)",opacity:1},{transform:"translate("+dx+"px,"+dy+"px)",opacity:1,offset:.6},{transform:"translate("+dx*1.15+"px,"+(dy+45)+"px) scale(.3)",opacity:0}],{duration:1300,easing:"ease-out",fill:"forwards"}).onfinish=function(){p.remove();};
+})(i);}
+}
+setTimeout(burst,3000+Math.random()*4000);
+}
+setTimeout(burst,800);
+})();
+</script>
+</body>
 </html>
