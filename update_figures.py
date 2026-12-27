@@ -96,7 +96,7 @@ def is_blocked(*texts):
     return any(b and b in t for b in BLOCKED)
 
 # arcade / crane-game prize figures: known prize lines and words in the name, or a prize maker
-PRIZE_WORDS = r"(?<![a-z0-9])(prize figures?|prize|arcade|bicute|luminasta|coreful|noodle stopper|desktop cute|artist masterpiece|amp\+|espresto|grandista|vibration stars|glitter\s*(?:&|and)\s*glamou?rs|relax time|trio-try-it|precious figure|exceed creative|spm figure|super premium figure|premium figure|q posket|dxf|kyun-chara|bellissima|maximatic|king of artist|match makers|blood of saiyans|solid edge works|aqua float girls|wonderland figure|ichibansho)(?![a-z0-9])"
+PRIZE_WORDS = r"(?<![a-z0-9])(prize figures?|prize(?! on the table)|arcade|bicute|luminasta|coreful|noodle stopper|desktop cute|artist masterpiece|amp\+|espresto|grandista|vibration stars|glitter\s*(?:&|and)\s*glamou?rs|relax time|trio-try-it|precious figure|exceed creative|spm figure|super premium figure|premium figure|q posket|dxf|kyun-chara|bellissima|maximatic|king of artist|match makers|blood of saiyans|solid edge works|aqua float girls|wonderland figure|ichibansho)(?![a-z0-9])"
 PRIZE_MAKERS = ("taito", "banpresto", "furyu", "sega", "bandai spirits ichibansho")
 def is_prize_maker(m):
     m = (m or "").lower()
@@ -815,6 +815,11 @@ for x in kept:
         x["dl"] = deadlines[k]
     x["st"] = "closed" if is_closed(x.get("dl")) else "preorder"
 print("closed pre-orders:", sum(x["st"] == "closed" for x in kept))
+# fix entries already filed as prize figures only because of "Prize on the Table" in the name
+for x in kept:
+    if x.get("l") == "Prize figure" and "prize on the table" in x.get("n", "").lower():
+        x["l"] = x["sc"] = "Scale figure"
+
 # descriptions from Good Smile product pages (the whole "Product Description" section)
 def cut_notes(t):
     """Keep only the description: stop at purchase, consideration and order notes."""
