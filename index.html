@@ -249,6 +249,10 @@ var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"
 function key(r){var m=r.match(/([A-Z][a-z]{2}) (\d{4})/);return m?m[2]+"-"+("0"+(MON.indexOf(m[1])+1)).slice(-2):"9999";}
 var grid=document.getElementById("grid"),q=document.getElementById("q"),mf=document.getElementById("mf"),mo=document.getElementById("mo"),ln=document.getElementById("ln");
 FIGURES.forEach(function(x){x.l=x.l||"POP UP PARADE";});
+// Pre-order deadline: add "closes": "YYYY-MM-DD" to a figure in figures.json
+var SOON_DAYS=14;
+function daysLeft(f){var m=String(f.closes||"").match(/^(\d{4})-(\d\d)-(\d\d)$/);if(!m)return null;var t=new Date();return Math.round((Date.UTC(+m[1],m[2]-1,+m[3])-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);}
+FIGURES.forEach(function(x){var d=daysLeft(x);if(d!==null&&d<0)x.st="closed";});
 // Solaris names are long ("Series - Name - Line - 1/7 - Version"): show them like Good Smile names
 function shortName(f){
 if(!/solarisjapan/.test(f.url||""))return f.n;
@@ -346,6 +350,9 @@ grid.appendChild(c);}
 if(!browse&&view===""){var pid=function(x){var m=String(x.url||"").match(/product\/(\d+)/);return m?+m[1]:0;},now=FIGURES.filter(inView).sort(function(a,b){return (a.ad||"")<(b.ad||"")?1:(a.ad||"")>(b.ad||"")?-1:pid(b)-pid(a);}),fresh=now.slice(0,8);now=now.slice(8,24);
 function fill(items,sec){items.forEach(function(f){var c=document.createElement("div");c.className="on-card";c.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+esc(f.img||('images/'+slug(f.n)+'.jpg'))+'"><span class="on-m">'+esc(f.m||"")+'</span><span class="on-n">'+esc(f.n)+'</span><div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div>';c.querySelectorAll("button").forEach(function(b){b.onclick=function(e){e.stopPropagation();dm(f,b.getAttribute("data-w"));};});c.onclick=function(){openM(f);};sec.querySelector(".on-grid").appendChild(c);});}
 function all(){newest=true;browse=true;render();window.scrollTo({top:document.querySelector(".bar").offsetTop-12,behavior:"smooth"});}
+var soon=FIGURES.filter(function(f){var d=daysLeft(f);return inView(f)&&d!==null&&d<=SOON_DAYS;}).sort(function(a,b){return daysLeft(a)-daysLeft(b);}).slice(0,8);
+if(soon.length){var es=document.createElement("div");es.className="open-now ending";es.innerHTML='<h2>Pre-orders Ending Soon</h2><div class="on-grid"></div>';
+fill(soon,es);Array.prototype.forEach.call(es.querySelectorAll(".on-card"),function(c,i){var d=daysLeft(soon[i]),p=document.createElement("span");p.className="on-left";p.textContent=d===0?"Closes today":d===1?"Closes tomorrow":"Closes in "+d+" days";c.insertBefore(p,c.querySelector(".actions"));});grid.appendChild(es);}
 if(fresh.length){var nw=document.createElement("div");nw.className="open-now";nw.innerHTML='<h2>Newly Added</h2><div class="on-grid"></div><button type="button" class="btn primary on-all">See more</button>';
 fill(fresh,nw);nw.querySelector(".on-all").onclick=all;grid.appendChild(nw);}
 var sec=document.createElement("div");sec.className="open-now";sec.innerHTML='<h2>Pre-orders Open Now</h2><div class="on-grid"></div><button type="button" class="btn primary on-all">Ongoing Pre-orders</button>';
@@ -683,6 +690,7 @@ body #modal.on{background:#faf8f6!important}
 body .boxes div+div,body .tag.rr{background:#ffc845!important;color:#1f1a1a!important}
 body .boxes div.cl{background:#555!important;color:#fff!important}
 body #modal .box{color:#1f1a1a}
+.on-left{display:block;margin:4px 0;font-size:13px;font-weight:700;color:var(--accent)}
 </style><script>
 (function(){
 // New Year fireworks: one burst every 3 to 7 seconds
