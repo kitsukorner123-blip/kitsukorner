@@ -988,10 +988,11 @@ var src=document.querySelector("header .logo");if(src){var li=new Image();li.src
 var p=n.querySelector("#tnp"),tq=n.querySelector("#tnq");
 function el(i){return document.getElementById(i);}
 function fire(e,v){e.value=v;e.dispatchEvent(new Event("input"));}
-function show(){var b=document.querySelector(".bar");if(b)window.scrollTo({top:b.offsetTop-n.offsetHeight,behavior:"smooth"});}
+/* while browsing, the banner is hidden, so the results start at the top of the page */
+function show(){var y=0,g=el("grid");if(!document.body.classList.contains("browsing")&&document.querySelector("#grid .card"))y=g.getBoundingClientRect().top+window.scrollY-n.offsetHeight-12;window.scrollTo({top:y,behavior:"instant"});}
 function close(){p.hidden=true;cur="";n.querySelectorAll("[aria-expanded]").forEach(function(b){b.setAttribute("aria-expanded","false");});}
 function clear(){["ln","mf","mo"].forEach(function(i){el(i).value="";});el("q").value="";tq.value="";}
-function pick(k,v){clear();if(k==="s"){tq.value=v;fire(el("q"),v);}else fire(el(ID[k]),v);close();show();}
+function pick(k,v){kept=false;clear();if(k==="s"){tq.value=v;fire(el("q"),v);}else fire(el(ID[k]),v);close();show();}
 function open(k,btn){close();cur=k;btn.setAttribute("aria-expanded","true");
 p.innerHTML='<div class="tn-in"><div class="tn-tabs">'+Object.keys(T).map(function(x){return '<button type="button" data-t="'+x+'"'+(x===k?' class="on"':'')+'>'+T[x]+'<span>›</span></button>';}).join("")+'</div><div class="tn-main"><input id="tnf" type="search" aria-label="Filter list" placeholder="Find in '+T[k].toLowerCase()+'"><div class="tn-list"></div></div></div>';
 p.hidden=false;
@@ -1013,9 +1014,18 @@ n.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(e){if(b.ge
 n.onpointerenter=stay;
 n.onpointerleave=function(e){if(e.pointerType!=="mouse")return;stay();timer=setTimeout(function(){if(!(p.contains(document.activeElement)&&document.activeElement.id==="tnf"))close();},250);};
 n.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){close();clear();fire(el("q"),"");var v=document.querySelector('#views [data-v="'+b.dataset.v+'"]');if(v)v.click();show();};});
-tq.oninput=function(){close();fire(el("q"),tq.value);};
+var kept=false;
+tq.oninput=function(){close();var v=tq.value.trim();
+if(v&&!el("q").value.trim())kept=document.body.classList.contains("browsing");
+fire(el("q"),tq.value);
+if(v)show();
+else if(!kept){var h=el("home");if(h)h.click();
+/* the browser restores the old scroll position on the way back, so go to the top after it */
+setTimeout(function(){if(!tq.value)window.scrollTo({top:0,behavior:"instant"});},150);}};
 tq.onkeydown=function(e){if(e.key==="Enter")show();};
-n.querySelector("b").onclick=function(){close();tq.value="";var h=el("home");if(h)h.click();};
+n.querySelector("b").onclick=function(){close();tq.value="";var h=el("home");if(h)h.click();setTimeout(function(){window.scrollTo({top:0,behavior:"instant"});},150);};
+/* browser or page Back to the homepage also empties the top search box */
+window.addEventListener("popstate",function(){setTimeout(function(){if(!document.body.classList.contains("browsing"))tq.value="";},0);});
 document.addEventListener("click",function(e){if(!e.composedPath().includes(n))close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 })();
