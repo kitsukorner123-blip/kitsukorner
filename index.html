@@ -217,7 +217,7 @@ body.browsing #shop #grid{margin:0!important;padding:0!important;max-width:none!
 <section class="hero" id="hero"><div class="hbg" id="heroBg" aria-hidden="true"></div><div class="hpics" id="heroPics" aria-hidden="true"></div>
 <div class="hin"><p class="eyebrow">Pre-order only</p><h1>Upcoming <em>anime figures</em></h1>
 <p class="hsub">Reserve yours before they release. Send us a message on Instagram or TikTok and we’ll take your pre-order.</p>
-<div class="hbtn"><a class="hb p" id="hgo" href="#cats">Browse figures</a><span class="pw"><button type="button" class="hb" id="hpre" aria-haspopup="true" aria-expanded="false">Pre-order</button><span class="pm" id="hpm" hidden><a class="igl" target="_blank" rel="noopener" href="#">Instagram</a><a class="ttl" target="_blank" rel="noopener" href="#">TikTok</a></span></span></div></div></section>
+<div class="hbtn"><a class="hb p" id="hgo" href="#cats">Browse figures</a><span class="pw"><button type="button" class="hb" id="hpre" aria-haspopup="true" aria-expanded="false">Pre-order</button><span class="pm" id="hpm" hidden><a class="igl" target="_blank" rel="noopener" href="#">Instagram</a><a class="ttl" target="_blank" rel="noopener" href="https://www.tiktok.com/@kitsu.korner">TikTok</a></span></span></div></div></section>
 <div class="marq" id="mq1" aria-hidden="true"><div class="mt"><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span><span>Pre-order only ✦</span><span>DM us on Instagram or TikTok ✦</span><span>Reserve yours ✦</span></div></div>
 <div id="views" style="display:flex;gap:8px;max-width:420px;margin:16px auto;padding:0 16px"><button type="button" class="btn primary" data-v="">Pre-order</button><button type="button" class="btn" data-v="closed">Closed</button></div>
 <div class="bar">
@@ -244,7 +244,7 @@ body.browsing #shop #grid{margin:0!important;padding:0!important;max-width:none!
 var INSTAGRAM = "kitsukorner";
 var TIKTOK = "kitsu.korner";
 document.querySelector(".dm").href = "https://www.instagram.com/" + INSTAGRAM + "/";
-document.querySelectorAll(".igl").forEach(function(e){e.href="https://www.instagram.com/"+INSTAGRAM+"/";});document.querySelectorAll(".ttl").forEach(function(e){e.href="https://www.tiktok.com/@"+TIKTOK;});
+document.querySelectorAll(".igl").forEach(function(e){e.href="https://www.instagram.com/"+INSTAGRAM+"/";});document.querySelectorAll(".ttl").forEach(function(e){e.href="https://www.tiktok.com/@kitsu.korner";});
 // Figures and photos live in figures.json. Put photo files in an images/ folder and set "img": "images/name.jpg".
 var FIGURES = [];
 // ====================
@@ -323,7 +323,7 @@ window.KKshops=[INSTAGRAM,TIKTOK];
 function dm(fig,where){
 var msg="Hi KitsuKorner! I’d like to pre-order: "+fig.n+" ("+fig.s+"). Could you share the price?";
 try{navigator.clipboard.writeText(msg).then(function(){toast("Message copied. Paste it in the chat.");},function(){toast("Send us: "+msg);});}catch(e){toast("Send us: "+msg);}
-var url=where==="ig"?"https://www.instagram.com/"+INSTAGRAM+"/":"https://www.tiktok.com/@"+TIKTOK;
+var url=where==="ig"?"https://www.instagram.com/"+INSTAGRAM+"/":"https://www.tiktok.com/@kitsu.korner";
 window.open(url,"_blank","noopener");
 }
 function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
@@ -1044,7 +1044,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 #wl button,#wl a{text-decoration:none;font:inherit;cursor:pointer;border:1px solid #ccd;border-radius:8px;background:#fff;color:#0f1740;padding:8px 12px}
 .wl-f{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 </style>
-<div id="wl" hidden><div role="dialog" aria-modal="true" aria-label="My wishlist"><h3>My wishlist</h3><p><small>Saved on this device only. Send it to us to ask for prices.</small></p><div id="wl-l"></div><p id="wl-m" role="status"></p><div class="wl-f"><a data-s="ig" href="https://www.instagram.com/kitsukorner/" target="_blank" rel="noopener">Send on Instagram</a><a data-s="tt" href="https://www.tiktok.com/@kitsukorner" target="_blank" rel="noopener">Send on TikTok</a><button data-s="x">Close</button></div></div></div>
+<div id="wl" hidden><div role="dialog" aria-modal="true" aria-label="My wishlist"><h3>My wishlist</h3><p><small>Saved on this device only. Send it to us to ask for prices.</small></p><div id="wl-l"></div><p id="wl-m" role="status"></p><div class="wl-f"><a data-s="ig" href="https://www.instagram.com/kitsukorner/" target="_blank" rel="noopener">Send on Instagram</a><a data-s="tt" href="https://www.tiktok.com/@kitsu.korner" target="_blank" rel="noopener">Send on TikTok</a><button data-s="x">Close</button></div></div></div>
 <script>
 (function(){
 var list=[];try{list=JSON.parse(localStorage.getItem("kk_wish"))||[];}catch(e){}
@@ -1057,16 +1057,16 @@ function save(){try{localStorage.setItem("kk_wish",JSON.stringify(list));}catch(
 window.KKfigHeart=function(c,f){var old=c.querySelector(".wl-h");if(old)old.remove();var h=document.createElement("span");h.className="wl-h";h.setAttribute("role","button");h.setAttribute("aria-label","Add to wishlist");h.tabIndex=0;h.setAttribute("data-k",key(f));
 h.onclick=function(e){e.stopPropagation();e.preventDefault();var i=find(key(f));if(i>-1)list.splice(i,1);else list.push({k:key(f),n:f.n,s:f.s,img:f.img||""});save();};
 h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){h.onclick(e);}};c.appendChild(h);paint();};
-function draw(){rows.textContent=list.length?"":"No figures yet. Tap the heart on a figure to add it.";
+function draw(){rows.textContent=list.length?"":"No figures yet. Click a figure, then tap the heart to add it.";
 list.forEach(function(x){var r=document.createElement("div"),i=new Image(),t=document.createElement("span"),b=document.createElement("button");r.className="wl-r";i.alt="";i.src=x.img;t.textContent=x.n+" ("+x.s+")";b.textContent="Remove";b.onclick=function(){list.splice(find(x.k),1);save();draw();};r.append(i,t,b);rows.appendChild(r);});}
 nav.type="button";nav.onclick=function(){draw();box.hidden=false;};
 var bar=document.querySelector(".tn-b");if(bar)bar.insertBefore(nav,bar.children[1]||null);
 /* real links, so the browser does not block them; the list is copied on the same tap */
-var note=document.getElementById("wl-m"),shops=window.KKshops||["kitsukorner","kitsukorner"];
+var note=document.getElementById("wl-m"),shops=[typeof INSTAGRAM==="string"?INSTAGRAM:"kitsukorner",typeof TIKTOK==="string"?TIKTOK:"kitsu.korner"];
 box.querySelector('[data-s="ig"]').href="https://www.instagram.com/"+shops[0]+"/";
-box.querySelector('[data-s="tt"]').href="https://www.tiktok.com/@"+shops[1];
+box.querySelector('[data-s="tt"]').href="https://www.tiktok.com/@kitsu.korner";
 box.onclick=function(e){var w=e.target.getAttribute("data-s");if(e.target===box||w==="x"){box.hidden=true;note.textContent="";return;}
-if(!w)return;if(!list.length){e.preventDefault();note.textContent="Add a figure to your wishlist first.";return;}
+if(!w||!list.length)return;
 var msg="Hi KitsuKorner! My wishlist:\n"+list.map(function(x){return "- "+x.n+" ("+x.s+")";}).join("\n")+"\nCould you share the prices?";
 function byHand(){note.textContent="Copy this and send it to us:\n"+msg;}
 try{navigator.clipboard.writeText(msg).then(function(){note.textContent="Your list is copied. Paste it in the chat.";},byHand);}catch(x){byHand();}};
