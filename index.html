@@ -973,6 +973,9 @@ body{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d
 .tn-list{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .tn-list button{font-size:14px;padding:10px}.tn-list img{aspect-ratio:4/5}
 @media(max-width:600px){.tn-list{grid-template-columns:repeat(2,1fr)}}
+/* same size as the homepage pre-order cards (.hm-card) */
+@media(min-width:601px){.tn-list:has(img){grid-template-columns:repeat(auto-fill,250px);justify-content:center}}
+.tn-list:has(img) button{padding:8px;border-radius:12px}.tn-list img{object-fit:contain;object-position:center;background:#fff;border-radius:8px}
 </style>
 <script>
 (function(){
