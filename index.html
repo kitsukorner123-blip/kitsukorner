@@ -319,6 +319,7 @@ function goHome(){newest=false;q.value="";ln.value="";mf.value="";mo.value="";br
 document.getElementById("home").onclick=goHome;
 var lg=document.querySelector(".logo");if(lg){lg.title="Home";lg.onclick=goHome;}
 function toast(t){var e=document.getElementById("toast");e.textContent=t;e.className="on";setTimeout(function(){e.className="";},3200);}
+window.KKshops=[INSTAGRAM,TIKTOK];
 function dm(fig,where){
 var msg="Hi KitsuKorner! I’d like to pre-order: "+fig.n+" ("+fig.s+"). Could you share the price?";
 try{navigator.clipboard.writeText(msg).then(function(){toast("Message copied. Paste it in the chat.");},function(){toast("Send us: "+msg);});}catch(e){toast("Send us: "+msg);}
@@ -335,7 +336,7 @@ function go(){browse=true;render();window.scrollTo({top:document.querySelector("
 function sec(title){var d=document.createElement("div");d.className="hm";d.innerHTML='<div class="hm-h"><h2></h2></div><div class="hm-row"></div>';d.querySelector("h2").textContent=title;box.appendChild(d);return d;}
 Object.keys(lines).sort(function(a,b){return lines[b].length-lines[a].length;}).slice(0,3).forEach(function(l){
 var d=sec(lab(l)),a=document.createElement("button");a.type="button";a.className="btn";a.textContent="See more";a.onclick=function(){newest=true;q.value="";ln.value=l;go();};d.firstChild.appendChild(a);
-lines[l].slice().sort(byNew).slice(0,10).forEach(function(f){var c=document.createElement("button");c.type="button";c.className="hm-card";c.innerHTML='<img referrerpolicy="no-referrer" loading="lazy" alt="" src="'+esc(f.img||"")+'"><small>'+esc(f.s)+'</small><span>'+esc(f.n)+'</span>';c.onclick=function(){openM(f);};d.lastChild.appendChild(c);});});
+lines[l].slice().sort(byNew).slice(0,10).forEach(function(f){var c=document.createElement("button");c.type="button";c.className="hm-card";c.innerHTML='<img referrerpolicy="no-referrer" loading="lazy" alt="" src="'+esc(f.img||"")+'"><small>'+esc(f.s)+'</small><span>'+esc(f.n)+'</span>';c.onclick=function(){openM(f);};c.kkf=f;if(window.KKheart)KKheart(c,f);d.lastChild.appendChild(c);});});
 }
 var page=1,pageKey="";
 function pager(pages){
@@ -354,14 +355,14 @@ if(t||ln.value||mf.value||mo.value)browse=true;
 cats.style.display=browse?"none":"";document.getElementById("home").hidden=!browse;document.body.classList.toggle("browsing",browse);
 var cc={},last=null;list.forEach(function(x){cc[x.l]=(cc[x.l]||0)+1;});
 grid.innerHTML=list.length?"":'<div class="empty">No figures match your search.</div>';
-function addCard(f){var c=document.createElement("div");c.className="card";c.onclick=function(e){if(!e.target.closest("button,a,.actions"))openM(f);};
+function addCard(f){var c=document.createElement("div");c.className="card";c.kkf=f;setTimeout(function(){if(window.KKheart)KKheart(c,f);});c.onclick=function(e){if(!e.target.closest("button,a,.actions"))openM(f);};
 c.innerHTML='<div class="ph">'+tags(f)+'<img referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="'+esc(f.n)+'" src="'+esc(f.img||('images/'+slug(f.n)+'.jpg'))+'" onerror="this.replaceWith(document.createTextNode(this.getAttribute(\'data-l\')))" data-l="'+esc(f.s.charAt(0))+'">'+'</div><div class="body"><div class="series">'+esc(f.s)+'</div><div class="name">'+esc(f.n)+'</div><div class="meta">'+[f.m,f.sc].filter(Boolean).map(esc).join(' · ')+'</div><div class="meta">Release: '+esc(f.r)+'</div><div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div></div>';
 c.querySelectorAll("button").forEach(function(b){b.onclick=function(e){e.stopPropagation();dm(f,b.getAttribute("data-w"));};});
 c.style.cursor="pointer";c.onclick=function(){openM(f);};
 var warm=function(){if(c._w)return;c._w=1;var u=pics(f)[0];if(u)(new Image()).src=u;};c.addEventListener("mouseenter",warm);c.addEventListener("touchstart",warm,{passive:true});
 grid.appendChild(c);}
 if(!browse&&view===""){var pid=function(x){var m=String(x.url||"").match(/product\/(\d+)/);return m?+m[1]:0;},now=FIGURES.filter(inView).sort(function(a,b){return (a.ad||"")<(b.ad||"")?1:(a.ad||"")>(b.ad||"")?-1:pid(b)-pid(a);}),fresh=now.slice(0,8);now=now.slice(8,24);
-function fill(items,sec){items.forEach(function(f){var c=document.createElement("div");c.className="on-card";c.innerHTML='<img referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="" src="'+esc(f.img||('images/'+slug(f.n)+'.jpg'))+'"><span class="on-m">'+esc(f.m||"")+'</span><span class="on-n">'+esc(f.n)+'</span><div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div>';c.querySelectorAll("button").forEach(function(b){b.onclick=function(e){e.stopPropagation();dm(f,b.getAttribute("data-w"));};});c.onclick=function(){openM(f);};sec.querySelector(".on-grid").appendChild(c);});}
+function fill(items,sec){items.forEach(function(f){var c=document.createElement("div");c.className="on-card";c.innerHTML='<img referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="" src="'+esc(f.img||('images/'+slug(f.n)+'.jpg'))+'"><span class="on-m">'+esc(f.m||"")+'</span><span class="on-n">'+esc(f.n)+'</span><div class="actions"><button class="btn primary" data-w="ig">Instagram</button><button class="btn" data-w="tt">TikTok</button></div>';c.querySelectorAll("button").forEach(function(b){b.onclick=function(e){e.stopPropagation();dm(f,b.getAttribute("data-w"));};});c.onclick=function(){openM(f);};c.kkf=f;if(window.KKheart)KKheart(c,f);sec.querySelector(".on-grid").appendChild(c);});}
 function all(){newest=true;browse=true;render();window.scrollTo({top:document.querySelector(".bar").offsetTop-12,behavior:"smooth"});}
 var soon=FIGURES.filter(function(f){var d=daysLeft(f);return inView(f)&&d!==null&&d<=SOON_DAYS;}).sort(function(a,b){return daysLeft(a)-daysLeft(b);}).slice(0,8);
 if(soon.length){var es=document.createElement("div");es.className="open-now ending";es.innerHTML='<h2>Pre-orders Ending Soon</h2><div class="on-grid"></div>';
@@ -1028,6 +1029,43 @@ n.querySelector("b").onclick=function(){close();tq.value="";var h=el("home");if(
 window.addEventListener("popstate",function(){setTimeout(function(){if(!document.body.classList.contains("browsing"))tq.value="";},0);});
 document.addEventListener("click",function(e){if(!e.composedPath().includes(n))close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+})();
+</script>
+<style id="wishlist">
+@media(min-width:1100px) and (max-width:1280px){#tn{gap:12px}#tn .tn-b{gap:10px}#tn .tn-b button{font-size:11px}#tnq{flex-basis:190px}}
+.hm-card,.card,.on-card{position:relative}
+.wl-h{position:absolute;top:8px;right:8px;z-index:3;width:36px;height:36px;border-radius:50%;background:#fff;color:#c2185b;font-size:20px;line-height:34px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#wl{position:fixed;inset:0;z-index:2000;background:rgba(10,12,30,.65);display:flex;justify-content:center;align-items:center;padding:16px}#wl[hidden]{display:none}
+#wl>div{background:#fff;color:#0f1740;border-radius:16px;width:100%;max-width:520px;max-height:85vh;overflow:auto;padding:20px}
+.wl-r{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #eee}.wl-r img{width:64px;height:80px;object-fit:contain}.wl-r span{flex:1;font-size:14px}
+#wl button{font:inherit;cursor:pointer;border:1px solid #ccd;border-radius:8px;background:#fff;color:#0f1740;padding:8px 12px}
+.wl-f{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+</style>
+<div id="wl" hidden><div role="dialog" aria-modal="true" aria-label="My wishlist"><h3>My wishlist</h3><p><small>Saved on this device only. Send it to us to ask for prices.</small></p><div id="wl-l"></div><div class="wl-f"><button data-s="ig">Send on Instagram</button><button data-s="tt">Send on TikTok</button><button data-s="x">Close</button></div></div></div>
+<script>
+(function(){
+var list=[];try{list=JSON.parse(localStorage.getItem("kk_wish"))||[];}catch(e){}
+var box=document.getElementById("wl"),rows=document.getElementById("wl-l"),nav=document.createElement("button");
+function key(f){return f.url||f.n+"|"+f.s;}
+function find(k){for(var i=0;i<list.length;i++)if(list[i].k===k)return i;return -1;}
+function paint(){nav.textContent="\u2665 Wishlist ("+list.length+")";
+document.querySelectorAll(".wl-h").forEach(function(h){var on=find(h.getAttribute("data-k"))>-1;h.textContent=on?"\u2665":"\u2661";h.setAttribute("aria-pressed",on);});}
+function save(){try{localStorage.setItem("kk_wish",JSON.stringify(list));}catch(e){}paint();}
+window.KKheart=function(c,f){if(c.querySelector(".wl-h"))return;var h=document.createElement("span");h.className="wl-h";h.setAttribute("role","button");h.setAttribute("aria-label","Add to wishlist");h.tabIndex=0;h.setAttribute("data-k",key(f));
+h.onclick=function(e){e.stopPropagation();e.preventDefault();var i=find(key(f));if(i>-1)list.splice(i,1);else list.push({k:key(f),n:f.n,s:f.s,img:f.img||""});save();};
+h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){h.onclick(e);}};c.appendChild(h);paint();};
+function draw(){rows.textContent=list.length?"":"No figures yet. Tap the heart on a figure to add it.";
+list.forEach(function(x){var r=document.createElement("div"),i=new Image(),t=document.createElement("span"),b=document.createElement("button");r.className="wl-r";i.alt="";i.src=x.img;t.textContent=x.n+" ("+x.s+")";b.textContent="Remove";b.onclick=function(){list.splice(find(x.k),1);save();draw();};r.append(i,t,b);rows.appendChild(r);});}
+nav.type="button";nav.onclick=function(){draw();box.hidden=false;};
+var bar=document.querySelector(".tn-b");if(bar)bar.insertBefore(nav,bar.children[1]||null);
+box.onclick=function(e){var w=e.target.getAttribute("data-s");if(e.target===box||w==="x"){box.hidden=true;return;}
+if(!w||!list.length)return;var msg="Hi KitsuKorner! My wishlist:\n"+list.map(function(x){return "- "+x.n+" ("+x.s+")";}).join("\n")+"\nCould you share the prices?",S=window.KKshops||["kitsukorner","kitsukorner"];
+function open_(){window.open(w==="ig"?"https://www.instagram.com/"+S[0]+"/":"https://www.tiktok.com/@"+S[1],"_blank","noopener");}
+try{navigator.clipboard.writeText(msg).then(function(){alert("Your list is copied. Paste it in the chat.");open_();},function(){prompt("Copy your list:",msg);open_();});}catch(x){prompt("Copy your list:",msg);open_();}};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")box.hidden=true;});
+/* cards drawn before this script ran */
+document.querySelectorAll(".card,.hm-card,.on-card").forEach(function(c){if(c.kkf)window.KKheart(c,c.kkf);});
+paint();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7d2c7a595aae44ef8def8113ada623da"}'></script><!-- End Cloudflare Web Analytics -->
