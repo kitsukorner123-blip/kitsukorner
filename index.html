@@ -455,6 +455,8 @@ ds.innerHTML='<h3 style="margin:0 0 6px;font-size:15px">Product Description</h3>
 var same=FIGURES.filter(function(x){return x!==f&&f.s&&x.s===f.s&&inView(x);}).slice(0,6);
 more.innerHTML=same.length?'<h3></h3><div class="row"></div>':"";
 if(same.length){more.querySelector("h3").textContent="More from "+f.s;same.forEach(function(x){var b=document.createElement("button");b.type="button";b.innerHTML='<img referrerpolicy="no-referrer" alt="" loading="lazy" src="'+esc(x.img||"")+'"><span></span>';b.lastChild.textContent=x.n;b.onclick=function(){openM(x);};more.querySelector(".row").appendChild(b);});}
+/* the heart shows only in the view that opens when a figure is clicked */
+if(window.KKfigHeart)KKfigHeart(act,f);
 modal.scrollTop=0;};
 })();
 
@@ -1033,15 +1035,16 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 </script>
 <style id="wishlist">
 @media(min-width:1100px) and (max-width:1280px){#tn{gap:12px}#tn .tn-b{gap:10px}#tn .tn-b button{font-size:11px}#tnq{flex-basis:190px}}
-.hm-card,.card,.on-card{position:relative}
+#modal .actions .wl-h{position:static;flex:none;align-self:center;width:40px;height:40px;line-height:38px;border:1px solid #e8c9c9}
 .wl-h{position:absolute;top:8px;right:8px;z-index:3;width:36px;height:36px;border-radius:50%;background:#fff;color:#c2185b;font-size:20px;line-height:34px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 #wl{position:fixed;inset:0;z-index:2000;background:rgba(10,12,30,.65);display:flex;justify-content:center;align-items:center;padding:16px}#wl[hidden]{display:none}
 #wl>div{background:#fff;color:#0f1740;border-radius:16px;width:100%;max-width:520px;max-height:85vh;overflow:auto;padding:20px}
 .wl-r{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #eee}.wl-r img{width:64px;height:80px;object-fit:contain}.wl-r span{flex:1;font-size:14px}
-#wl button{font:inherit;cursor:pointer;border:1px solid #ccd;border-radius:8px;background:#fff;color:#0f1740;padding:8px 12px}
+#wl-m{font-size:13px;white-space:pre-line;user-select:text}
+#wl button,#wl a{text-decoration:none;font:inherit;cursor:pointer;border:1px solid #ccd;border-radius:8px;background:#fff;color:#0f1740;padding:8px 12px}
 .wl-f{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 </style>
-<div id="wl" hidden><div role="dialog" aria-modal="true" aria-label="My wishlist"><h3>My wishlist</h3><p><small>Saved on this device only. Send it to us to ask for prices.</small></p><div id="wl-l"></div><div class="wl-f"><button data-s="ig">Send on Instagram</button><button data-s="tt">Send on TikTok</button><button data-s="x">Close</button></div></div></div>
+<div id="wl" hidden><div role="dialog" aria-modal="true" aria-label="My wishlist"><h3>My wishlist</h3><p><small>Saved on this device only. Send it to us to ask for prices.</small></p><div id="wl-l"></div><p id="wl-m" role="status"></p><div class="wl-f"><a data-s="ig" href="https://www.instagram.com/kitsukorner/" target="_blank" rel="noopener">Send on Instagram</a><a data-s="tt" href="https://www.tiktok.com/@kitsukorner" target="_blank" rel="noopener">Send on TikTok</a><button data-s="x">Close</button></div></div></div>
 <script>
 (function(){
 var list=[];try{list=JSON.parse(localStorage.getItem("kk_wish"))||[];}catch(e){}
@@ -1051,20 +1054,23 @@ function find(k){for(var i=0;i<list.length;i++)if(list[i].k===k)return i;return 
 function paint(){nav.textContent="\u2665 Wishlist ("+list.length+")";
 document.querySelectorAll(".wl-h").forEach(function(h){var on=find(h.getAttribute("data-k"))>-1;h.textContent=on?"\u2665":"\u2661";h.setAttribute("aria-pressed",on);});}
 function save(){try{localStorage.setItem("kk_wish",JSON.stringify(list));}catch(e){}paint();}
-window.KKheart=function(c,f){if(c.querySelector(".wl-h"))return;var h=document.createElement("span");h.className="wl-h";h.setAttribute("role","button");h.setAttribute("aria-label","Add to wishlist");h.tabIndex=0;h.setAttribute("data-k",key(f));
+window.KKfigHeart=function(c,f){var old=c.querySelector(".wl-h");if(old)old.remove();var h=document.createElement("span");h.className="wl-h";h.setAttribute("role","button");h.setAttribute("aria-label","Add to wishlist");h.tabIndex=0;h.setAttribute("data-k",key(f));
 h.onclick=function(e){e.stopPropagation();e.preventDefault();var i=find(key(f));if(i>-1)list.splice(i,1);else list.push({k:key(f),n:f.n,s:f.s,img:f.img||""});save();};
 h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){h.onclick(e);}};c.appendChild(h);paint();};
 function draw(){rows.textContent=list.length?"":"No figures yet. Tap the heart on a figure to add it.";
 list.forEach(function(x){var r=document.createElement("div"),i=new Image(),t=document.createElement("span"),b=document.createElement("button");r.className="wl-r";i.alt="";i.src=x.img;t.textContent=x.n+" ("+x.s+")";b.textContent="Remove";b.onclick=function(){list.splice(find(x.k),1);save();draw();};r.append(i,t,b);rows.appendChild(r);});}
 nav.type="button";nav.onclick=function(){draw();box.hidden=false;};
 var bar=document.querySelector(".tn-b");if(bar)bar.insertBefore(nav,bar.children[1]||null);
-box.onclick=function(e){var w=e.target.getAttribute("data-s");if(e.target===box||w==="x"){box.hidden=true;return;}
-if(!w||!list.length)return;var msg="Hi KitsuKorner! My wishlist:\n"+list.map(function(x){return "- "+x.n+" ("+x.s+")";}).join("\n")+"\nCould you share the prices?",S=window.KKshops||["kitsukorner","kitsukorner"];
-function open_(){window.open(w==="ig"?"https://www.instagram.com/"+S[0]+"/":"https://www.tiktok.com/@"+S[1],"_blank","noopener");}
-try{navigator.clipboard.writeText(msg).then(function(){alert("Your list is copied. Paste it in the chat.");open_();},function(){prompt("Copy your list:",msg);open_();});}catch(x){prompt("Copy your list:",msg);open_();}};
+/* real links, so the browser does not block them; the list is copied on the same tap */
+var note=document.getElementById("wl-m"),shops=window.KKshops||["kitsukorner","kitsukorner"];
+box.querySelector('[data-s="ig"]').href="https://www.instagram.com/"+shops[0]+"/";
+box.querySelector('[data-s="tt"]').href="https://www.tiktok.com/@"+shops[1];
+box.onclick=function(e){var w=e.target.getAttribute("data-s");if(e.target===box||w==="x"){box.hidden=true;note.textContent="";return;}
+if(!w)return;if(!list.length){e.preventDefault();note.textContent="Add a figure to your wishlist first.";return;}
+var msg="Hi KitsuKorner! My wishlist:\n"+list.map(function(x){return "- "+x.n+" ("+x.s+")";}).join("\n")+"\nCould you share the prices?";
+function byHand(){note.textContent="Copy this and send it to us:\n"+msg;}
+try{navigator.clipboard.writeText(msg).then(function(){note.textContent="Your list is copied. Paste it in the chat.";},byHand);}catch(x){byHand();}};
 document.addEventListener("keydown",function(e){if(e.key==="Escape")box.hidden=true;});
-/* cards drawn before this script ran */
-document.querySelectorAll(".card,.hm-card,.on-card").forEach(function(c){if(c.kkf)window.KKheart(c,c.kkf);});
 paint();
 })();
 </script>
